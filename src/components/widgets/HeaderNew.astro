@@ -91,7 +91,13 @@ const navigation = links.map((link) => {
     </div>
   )}
 
-  <div class="mobile-nav">
+  <button type="button" class="hamburger" aria-expanded="false" aria-controls="mobile-navigation"
+    aria-label={isChinesePage ? '导航菜单' : 'Navigation menu'} data-navigation-toggle="toggle">
+    <span class="bar bar-top" aria-hidden="true"></span>
+    <span class="bar bar-bottom" aria-hidden="true"></span>
+  </button>
+
+  <div class="mobile-nav" id="mobile-navigation" inert>
     <div class="overlay overlay-dark" data-navigation-toggle="close"></div>
 
     <div class="mobile-nav-box">
@@ -172,15 +178,7 @@ const navigation = links.map((link) => {
     </div>
   </div>
 
-  <button
-    class="hamburger btn-floating"
-    aria-label="Open menu"
-    data-navigation-toggle="toggle"
-  >
-    <div class="hamburger-fill"></div>
-    <div class="bar bar-top"></div>
-    <div class="bar bar-bottom"></div>
-  </button>
+
 
   <div class="main-nav-bar">
     <div class="overlay nav-fill"></div>
@@ -695,37 +693,14 @@ const navigation = links.map((link) => {
     }
 
     .hamburger {
-      display: flex;
-      gap: 0.25em;
-      width: 50px;
-      height: 50px;
-      border-radius: 8px;
-      position: absolute;
-      top: 1rem;
-      right: var(--reading-edge);
-      align-items: center;
-      justify-content: center;
-      border: none;
-      background: #2b74ff;
-      cursor: pointer;
-      z-index: 50;
-      transition: transform 0.4s ease, opacity 0.4s ease;
+      display: grid; place-items: center; position: absolute; top: 1rem; right: var(--reading-edge);
+      width: 44px; height: 44px; z-index: 50; cursor: pointer; border-radius: .7rem;
+      border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+      background: transparent; color: var(--aw-color-text-heading);
     }
-
-    .hamburger .hamburger-fill {
-      position: absolute;
-      inset: 0;
-      border-radius: 8px;
-      background-color: #2b74ff;
-    }
-
-    .hamburger .bar {
-      position: absolute;
-      width: 35%;
-      height: 2px;
-      background-color: white;
-      transition: transform 0.3s ease;
-    }
+    .hamburger:focus-visible { outline: 3px solid var(--aw-color-primary); outline-offset: 3px; }
+    .hamburger .bar { grid-area: 1 / 1; width: 19px; height: 2px; border-radius: 1px; background: currentColor; }
+    @media (prefers-reduced-motion: no-preference) { .hamburger .bar { transition: transform .3s ease; } }
 
     .hamburger .bar-top {
       transform: translateY(-4px);
@@ -750,7 +725,6 @@ const navigation = links.map((link) => {
       background: rgba(0, 0, 0, 0.9);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease;
     }
 
     .mobile-nav-box {
@@ -762,8 +736,13 @@ const navigation = links.map((link) => {
       padding: 120px 2rem 80px;
       gap: 2rem;
       transform: translateY(-100%);
-      transition: transform 0.3s ease;
+      max-height: 100dvh; overflow-y: auto;
       position: relative;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mobile-nav .overlay-dark { transition: opacity .3s ease; }
+      .mobile-nav-box { transition: transform .3s ease; }
     }
 
     :global(.dark) .mobile-nav-box {
@@ -908,14 +887,6 @@ const navigation = links.map((link) => {
       }
     }, { passive: true });
 
-    // Close mobile nav on ESC key (only attach once)
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.body.dataset.navigationStatus === 'active') {
-        document.body.dataset.navigationStatus = 'not-active';
-        document.querySelector('.hamburger')?.classList.remove('is-active');
-        document.querySelector('.mobile-nav')?.classList.remove('is-active');
-      }
-    });
   })();
 
   // Initialize header functionality (runs on each page load/navigation)
@@ -928,40 +899,30 @@ const navigation = links.map((link) => {
     const hamburger = document.querySelector('.hamburger');
     const mobileNav = document.querySelector('.mobile-nav');
 
-    // Mobile navigation toggle - use onclick to replace any existing handler
-    if (hamburger) {
-      hamburger.onclick = () => {
-        const isActive = document.body.dataset.navigationStatus === 'active';
-        if (isActive) {
-          document.body.dataset.navigationStatus = 'not-active';
-          hamburger.classList.remove('is-active');
-          mobileNav?.classList.remove('is-active');
-        } else {
-          document.body.dataset.navigationStatus = 'active';
-          hamburger.classList.add('is-active');
-          mobileNav?.classList.add('is-active');
+    if (hamburger && mobileNav) {
+      const setOpen = (open) => {
+        document.body.dataset.navigationStatus = open ? 'active' : 'not-active';
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.classList.toggle('is-active', open);
+        mobileNav.classList.toggle('is-active', open);
+        mobileNav.inert = !open;
+      };
+      hamburger.onclick = () => setOpen(hamburger.getAttribute('aria-expanded') !== 'true');
+      mobileNav.onclick = (event) => {
+        if (event.target.closest('a, [data-navigation-toggle="close"]')) setOpen(false);
+      };
+      const header = hamburger.closest('header');
+      header.onkeydown = (event) => {
+        if (event.key === 'Escape' && !mobileNav.inert) {
+          setOpen(false);
+          hamburger.focus();
         }
       };
-    }
-
-    // Close mobile nav when clicking overlay
-    const overlay = document.querySelector('.overlay-dark');
-    if (overlay) {
-      overlay.onclick = () => {
-        document.body.dataset.navigationStatus = 'not-active';
-        hamburger?.classList.remove('is-active');
-        mobileNav?.classList.remove('is-active');
+      header.onfocusout = (event) => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
       };
+      setOpen(false);
     }
-
-    // Close mobile nav when clicking a link
-    document.querySelectorAll('.mobile-nav-box .link a, .mobile-nav-box .link button').forEach(link => {
-      link.onclick = () => {
-        document.body.dataset.navigationStatus = 'not-active';
-        hamburger?.classList.remove('is-active');
-        mobileNav?.classList.remove('is-active');
-      };
-    });
 
     // Initial scroll state check
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
