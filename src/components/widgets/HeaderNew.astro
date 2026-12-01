@@ -183,7 +183,7 @@ const slug = Astro.url.pathname;
 
   <div class="main-nav-bar">
     <div class="overlay nav-fill"></div>
-    <div class="row">
+    <div class="row reading-width">
       <div class="border-bottom"></div>
 
       <div class="logo">
@@ -307,7 +307,7 @@ const slug = Astro.url.pathname;
     top: 0;
     left: 0;
     width: 100%;
-    padding: 2.5rem 2rem;
+    padding-block: 2.5rem;
     pointer-events: all;
     transform: translateY(0%) rotate(0.001deg);
     transition: transform 0.4s ease, background 0.4s ease;
@@ -323,8 +323,6 @@ const slug = Astro.url.pathname;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1400px;
-    margin: 0 auto;
     position: relative;
     z-index: 1;
   }
@@ -346,9 +344,7 @@ const slug = Astro.url.pathname;
   }
 
   .main-nav-bar nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    position: relative;
   }
 
   .main-nav-bar ul {
@@ -643,7 +639,6 @@ const slug = Astro.url.pathname;
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin-left: 2rem;
     flex-shrink: 0;
   }
 
@@ -651,12 +646,15 @@ const slug = Astro.url.pathname;
   .floating-ticket-button {
     position: fixed;
     top: 0.875rem;
-    right: max(2rem, calc((100vw - 1440px) / 2 + 1rem));
+    right: var(--reading-edge);
     z-index: 41;
     opacity: 0;
     transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease, right 0.3s ease;
     pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .floating-ticket-button { transition: opacity 0.3s ease, transform 0.3s ease; }
   }
 
   /* Show floating button when header is hidden */
@@ -770,7 +768,7 @@ const slug = Astro.url.pathname;
       border-radius: 8px;
       position: absolute;
       top: 1rem;
-      right: 2rem;
+      right: var(--reading-edge);
       align-items: center;
       justify-content: center;
       border: none;

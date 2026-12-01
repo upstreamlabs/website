@@ -21,9 +21,15 @@
   --canvas-warm: rgb(187 115 71 / 0.07);
 }
 
+:root {
+  --reading-gutter: clamp(1.5rem, 5vw, 4.5rem);
+  --reading-max: 68rem;
+  --reading-edge: max(var(--reading-gutter), calc((100% - var(--reading-max)) / 2));
+}
+
 .reading-width {
-  width: calc(100% - 2 * clamp(1.5rem, 5vw, 4.5rem));
-  max-width: 68rem;
+  width: calc(100% - 2 * var(--reading-gutter));
+  max-width: var(--reading-max);
   margin-inline: auto;
 }
 
