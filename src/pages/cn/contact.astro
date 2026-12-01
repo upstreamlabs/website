@@ -4,9 +4,9 @@ import HeroText from '~/components/widgets/HeroText.astro';
 import CopyEmail from '~/components/ui/CopyEmail.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 
+import { campUrl, githubOrgUrl } from '~/navigation';
+
 const email = 'info@upstreamlabs.org';
-const camp = 'https://camp.upstreamlabs.org';
-// TODO(A1/C5): Add the official GitHub organization once its URL is confirmed.
 const metadata = {
   title: '联系我们',
 };
@@ -16,7 +16,7 @@ const metadata = {
   <!-- HeroText Widget ******************* -->
 
   <HeroText tagline="联系方式" title="与我们联系！">
-    <Fragment slot="subtitle">我们很高兴收到您的来信。无论您是想<a href={camp} class="inline-hit-link underline underline-offset-4 focus-visible:outline">加入我们的项目</a>、成为导师，还是探索合作机会。</Fragment>
+    <Fragment slot="subtitle">我们很高兴收到您的来信。无论您是想<a href={campUrl} class="inline-hit-link underline underline-offset-4 focus-visible:outline">加入我们的项目</a>、成为导师，还是探索合作机会。</Fragment>
   </HeroText>
 
   <!-- FeaturesCards Widget ************** -->
@@ -29,7 +29,7 @@ const metadata = {
         title: '项目申请',
         description: '有兴趣加入 Upstream 训练营或提交项目进行孵化。',
         icon: 'tabler:rocket',
-        href: camp,
+        href: campUrl,
       },
       {
         title: '成为导师',
@@ -61,6 +61,7 @@ const metadata = {
         description: '在 X (Twitter) 上关注我们',
         icon: 'tabler:brand-x',
         href: 'https://x.com/UpstreamLabs_X',
+        links: [{ text: 'GitHub', href: githubOrgUrl }],
       },
     ]}
   >

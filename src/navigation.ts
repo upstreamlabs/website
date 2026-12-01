@@ -1,5 +1,5 @@
-// TODO (C9): confirm final bilingual names. Both menus use the site's existing About labels.
 const campName = (locale: string) => locale === 'cn' ? 'Upstream 训练营' : 'Upstream Training Camp';
+export const githubOrgUrl = 'https://github.com/upstreamlabs';
 export const campUrl = 'https://camp.upstreamlabs.org';
 
 // Helper to add locale prefix to paths
@@ -90,8 +90,8 @@ export const getFooterData = (locale: string = 'en') => ({
     },
   ],
   secondaryLinks: [],
-  // TODO (A1, C5): add GitHub beside X when the official organization URL is confirmed.
   socialLinks: [
+    { ariaLabel: 'GitHub', icon: 'tabler:brand-github', href: githubOrgUrl },
     { ariaLabel: 'X', icon: 'tabler:brand-x', href: 'https://x.com/UpstreamLabs_X' },
   ],
   footNote: `

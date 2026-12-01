@@ -1,21 +1,34 @@
 ---
 interface Props { names: string[]; locale: 'en' | 'cn' }
 const { names, locale } = Astro.props;
+const cn = locale === 'cn';
+const captions = cn
+  ? [['项目触达开发者'], ['社区成为伙伴'], ['所有提交，', '回到源头']]
+  : [['projects reach', 'developers'], ['communities', 'become partners'], ['all commits', 'return upstream']];
+const captionText = captions.map(lines => lines.join(cn ? '' : ' '));
+const description = names.map((name, i) => `${name} → ${names[(i + 1) % names.length]} — ${captionText[i]}`).join(cn ? '。' : '. ');
 const layouts = [
-  { id: 'wide', view: '0 0 960 245', centers: [[150,86],[480,86],[810,86]], paths: ['M206 86H421','M536 86H751','M810 142C810 196 718 217 480 217S150 196 150 144'] },
-  { id: 'narrow', view: '0 0 340 452', centers: [[85,66],[85,224],[85,384]], paths: ['M85 121V165','M85 279V325','M141 384C253 384 284 340 284 224S253 66 143 66'] },
+  { id: 'wide', view: '0 0 960 264', labels: [[315,70],[645,70],[480,245]], centers: [[150,86],[480,86],[810,86]], paths: ['M206 86H421','M536 86H751','M810 142C810 196 718 217 480 217S150 196 150 144'] },
+  { id: 'narrow', view: '0 0 340 452', labels: [[103,140],[103,299],[151,216]], centers: [[85,66],[85,224],[85,384]], paths: ['M85 121V165','M85 279V325','M141 384C253 384 284 340 284 224S253 66 143 66'] },
 ];
 const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。` : `${names.join(' → ')} → ${names[0]}`;
 ---
-<!-- TODO (C4): publish the suggested water metaphors and arrow captions only after bilingual sign-off. -->
 <div class="mission-cycle" data-water-loop>
-  {layouts.map(({ id, view, centers, paths }) => (
-    <svg class={id} viewBox={view} role="img" aria-label={label}>
+  <p id="mission-connections" class="sr-only">{description}</p>
+  {layouts.map(({ id, view, centers, paths, labels }) => (
+    <svg class={id} viewBox={view} role="img" aria-label={label} aria-describedby="mission-connections">
       <defs><marker id={`cycle-tip-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor" /></marker></defs>
       {paths.map(d => <path class="flow" d={d} marker-end={`url(#cycle-tip-${id})`} />)}
       <g class="traveller" aria-hidden="true">
         <path transform="translate(-8 -12) scale(.88)" fill="var(--aw-color-primary)" d="M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z" />
       </g>
+      {labels.map(([x, y], i) => (
+        <text class="caption" x={x} y={y} text-anchor={id === 'wide' ? 'middle' : 'start'}>
+          {id === 'wide' ? captionText[i] : captions[i].map((line, j) => (
+            <tspan x={x} dy={j ? '1.2em' : 0}>{line}</tspan>
+          ))}
+        </text>
+      ))}
       {centers.map(([x,y],i) => <g><circle cx={x} cy={y} r="52" /><text x={x} y={y} dy=".34em" text-anchor="middle">{names[i]}</text></g>)}
     </svg>
   ))}
@@ -30,6 +43,7 @@ const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。`
   circle { fill: var(--water-50); stroke: color-mix(in srgb, var(--aw-color-primary) 55%, transparent); stroke-width: 1.5; }
   :global(.dark) circle { fill: var(--deep-800); }
   text { fill: currentColor; font-size: 20px; font-weight: 750; }
+  .caption { fill: var(--aw-color-text-muted); font-size: 16px; font-weight: 600; }
   .traveller { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     .traveller { display: inline; }
