@@ -2,10 +2,8 @@
 import HeroSplash from '~/components/widgets/HeroSplash.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 import Stats from '~/components/widgets/Stats.astro';
-import Steps from '~/components/widgets/Steps.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Layout from '~/layouts/PageLayout.astro';
-import { valuesSvgCn } from '~/data/homeIllustrations';
 
 const metadata = {
   title: '关于我们',
@@ -118,12 +116,13 @@ const metadata = {
     ]}
   />
 
-  <!-- Steps Widget ****************** -->
+  <!-- Values -->
 
-  <Steps
+  <FeaturesCards
+    id="values"
+    boxed
     title="我们的价值观"
     subtitle="Upstream 植根于开源精神，以公共产品为中心。商业化并非终点，而是维系生态信任与活力的支撑力量，让协作文明得以长期生长。"
-    isReversed={true}
     items={[
       {
         title: '开放协作',
@@ -141,7 +140,6 @@ const metadata = {
         icon: 'tabler:chart-line',
       },
     ]}
-    image={valuesSvgCn}
   />
 
   <!-- Features Widget (Our Mentorship Network) - Hidden

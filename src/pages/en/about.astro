@@ -2,10 +2,8 @@
 import HeroSplash from '~/components/widgets/HeroSplash.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 import Stats from '~/components/widgets/Stats.astro';
-import Steps from '~/components/widgets/Steps.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Layout from '~/layouts/PageLayout.astro';
-import { valuesSvgEn } from '~/data/homeIllustrations';
 
 const metadata = {
   title: 'About Us',
@@ -129,12 +127,13 @@ const metadata = {
     ]}
   />
 
-  <!-- Steps Widget ****************** -->
+  <!-- Values -->
 
-  <Steps
+  <FeaturesCards
+    id="values"
+    boxed
     title="Our Values"
     subtitle="Upstream is rooted in open-source spirit and centered on public goods. Commercial momentum is never the destination—it is the sustaining force that preserves trust, vitality, and shared stewardship across the ecosystem."
-    isReversed={true}
     items={[
       {
         title: 'Open Collaboration',
@@ -155,7 +154,6 @@ const metadata = {
         icon: 'tabler:chart-line',
       },
     ]}
-    image={valuesSvgEn}
   />
 
   <!-- Features Widget (Our Mentorship Network) - Hidden
