@@ -54,12 +54,39 @@
     color: var(--aw-color-text-muted);
   }
 
-  /* Text gradient utility */
   .text-gradient {
-    background: linear-gradient(135deg, var(--aw-gradient-start), var(--aw-gradient-end));
+    --flow-start: var(--aw-gradient-start);
+    --flow-end: var(--aw-gradient-mid);
+    --flow-mid: color-mix(in oklab, var(--flow-start), var(--flow-end));
+    position: relative;
+    display: inline-block;
+    background-image: linear-gradient(100deg, var(--flow-start), var(--flow-end));
+    background-image: linear-gradient(100deg in oklab, var(--flow-start), var(--flow-mid), var(--flow-end));
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .text-gradient[data-flow-text]::after {
+      /* Empty alternative text keeps this decorative layer out of the accessible name. */
+      content: attr(data-flow-text) / '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(100deg in oklab, var(--flow-end), var(--flow-mid), var(--flow-start));
+      -webkit-background-clip: text;
+      background-clip: text;
+      opacity: 0;
+      animation: text-flow 9s ease-in-out infinite alternate paused;
+    }
+    .text-gradient[data-flow-visible]::after { animation-play-state: running; }
+    @keyframes text-flow { to { opacity: 1; } }
+  }
+
+  @media (forced-colors: active) {
+    .text-gradient { background: none; -webkit-text-fill-color: CanvasText; }
+    .text-gradient::after { display: none; }
   }
 
   /* Timeline gradient connector */
