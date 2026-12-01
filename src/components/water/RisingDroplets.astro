@@ -1,0 +1,58 @@
+---
+interface Props {
+  count?: number;
+  seed?: number;
+}
+const { count = 10, seed = 7 } = Astro.props;
+const length = Number.isFinite(count) ? Math.max(0, Math.min(12, Math.trunc(count))) : 10;
+const modulus = 2147483647;
+let state = Number.isFinite(seed) ? Math.trunc(seed) % modulus : 7;
+if (state <= 0) state += modulus - 1;
+function random() {
+  state = (state * 16807) % modulus;
+  return state / modulus;
+}
+const drops = Array.from({ length }, () => ({
+  '--x': `${(4 + random() * 92).toFixed(1)}%`,
+  '--duration': `${(6 + random() * 6).toFixed(1)}s`,
+  '--delay': `${(-random() * 12).toFixed(1)}s`,
+  '--size': `${(5 + random() * 8).toFixed(1)}px`,
+  '--sway': `${Math.round((random() - 0.5) * 24)}px`,
+}));
+---
+
+<div class="rising-droplets" aria-hidden="true" data-water-loop>
+  {drops.map((style) => <i style={style}></i>)}
+</div>
+
+<style>
+  .rising-droplets {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+  }
+  i {
+    position: absolute;
+    left: var(--x);
+    bottom: -24px;
+    width: var(--size);
+    height: calc(1.5 * var(--size));
+    background: linear-gradient(180deg, var(--water-300), var(--water-600));
+    -webkit-mask: var(--droplet) center / contain no-repeat;
+    mask: var(--droplet) center / contain no-repeat;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    i { animation: droplet-rise var(--duration) linear var(--delay) infinite; }
+    @keyframes droplet-rise {
+      0% { transform: translate(0, 0); opacity: 0; }
+      12% { opacity: 0.55; }
+      50% { transform: translate(var(--sway), -55cqh); }
+      85% { opacity: 0.3; }
+      100% { transform: translate(0, calc(-100cqh - 24px)); opacity: 0; }
+    }
+  }
+</style>
