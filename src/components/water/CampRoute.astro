@@ -1,0 +1,66 @@
+---
+import Droplet from './Droplet.astro';
+interface Props { locale: 'en' | 'cn' }
+const { locale } = Astro.props;
+const cn = locale === 'cn';
+// Program descriptions: https://camp.upstreamlabs.org/en/ and /cn/
+const stages = cn ? [
+  ['大本营', '通过四周线上课程与同伴练习，制定开源项目的生态发展计划。'],
+  ['挺进营', '在北京参与为期三天的集中共创，通过项目配对、方案设计和路演完善计划。'],
+  ['登顶营', '优胜团队获得资助，与开源项目团队合作六个月，推进实际开发。'],
+] : [
+  ['Base Camp', 'Four weeks of online workshops and peer practice lead to an ecosystem plan for an open-source project.'],
+  ['Ascend Camp', 'Teams meet in Beijing for three days of project pairing, design workshops, and presentations.'],
+  ['Summit Camp', 'Selected teams receive funding and spend six months developing their work with an open-source project.'],
+];
+const river = 'M70 346C170 338 236 300 300 274S420 230 470 214S590 160 640 130S750 82 800 70';
+---
+<section class="camp" aria-labelledby="camp-title">
+  <h3 id="camp-title">{cn ? 'Upstream 训练营' : 'Upstream Training Camp'}</h3>
+  <svg class="route" viewBox="0 0 960 380" data-water-loop role="img" aria-label={cn ? '沿河上行，从大本营经过挺进营，到达山顶的登顶营。' : 'A river climbs from Base Camp through Ascend Camp to Summit Camp at the spring.'}>
+    <path class="ridge" d="M0 380V250C110 220 190 168 290 176S500 104 600 92S740 40 812 46S920 112 960 132V380Z" />
+    <path class="foothills" d="M0 380V312C150 292 290 262 410 254S630 214 750 188S900 204 960 222V380Z" />
+    <path d={river} fill="none" stroke="var(--water-300)" stroke-opacity=".65" stroke-width="12" stroke-linecap="round" />
+    <path class="river-still" d={river} fill="none" stroke="var(--water-600)" stroke-dasharray="4 10" stroke-width="2.5" />
+    <g class="flowing" aria-hidden="true">
+      {Array.from({length: 28}, (_, i) => <path class="current" style={{'--delay': `-${i/4}s`}} d="M-3 1L3 -1" stroke="var(--water-600)" stroke-width="2.5" stroke-linecap="round" />)}
+      <g class="climber"><g transform="translate(-7 -10) scale(.8)"><Droplet /></g></g>
+    </g>
+    <g class="summit" transform="translate(791 25)"><g class="bob"><Droplet /></g></g>
+    {[[70,346],[470,214],[800,70]].map(([x,y]) => <circle cx={x} cy={y} r="8" />)}
+    <g class="labels"><text x="48" y="310">{stages[0][0]}</text><text x="470" y="255">{stages[1][0]}</text><text x="930" y="105" text-anchor="end">{stages[2][0]}</text></g>
+  </svg>
+  <dl>{stages.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+  <a class="camp-link" href={`https://camp.upstreamlabs.org/${locale}/`}>{cn ? '了解更多' : 'Learn More'}<span class="sr-only"> · {cn ? 'Upstream 训练营' : 'Upstream Training Camp'}</span></a>
+</section>
+<style>
+  .camp { margin-top: clamp(2rem, 5vw, 4rem); }
+  h3 { color: var(--aw-color-text-heading); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+  .route { display: block; width: 100%; height: auto; margin-block: 1rem 1.25rem; border-radius: 1rem; background: color-mix(in srgb, var(--water-50) 50%, transparent); }
+  .ridge { fill: var(--ridge-far); } .foothills { fill: var(--ridge-near); }
+  :global(.dark) .route { background: rgb(255 255 255 / 3%); }
+  circle { fill: var(--aw-color-bg-page); stroke: var(--water-600); stroke-width: 3; }
+  .summit, .climber { color: var(--aw-color-primary); }
+  .labels { fill: var(--aw-color-text-heading); font-size: 22px; font-weight: 700; }
+  dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.45rem, 2vw, 2rem); }
+  dt { font-weight: 700; font-size: clamp(.875rem, 2vw, 1.14rem); }
+  dd { color: var(--aw-color-text-muted); font-size: clamp(.875rem, 1.6vw, 1rem); line-height: 1.65; margin-top: .4rem; }
+  .camp-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--aw-color-primary); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 599px) { .labels { display: none; } }
+  @media (min-width: 600px) and (max-width: 850px) { .labels { font-size: 27px; } }
+  .flowing { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flowing { display: inline; } .river-still { opacity: 0; }
+    .climber, .current { animation: upstream-route 7s linear infinite; }
+    .current { animation-direction: reverse; animation-delay: var(--delay); }
+    .bob { animation: source-bob 3.2s ease-in-out infinite alternate; }
+    @keyframes source-bob { to { transform: translateY(-3px); } }
+    @keyframes upstream-route {
+      0% { transform: translate(70px,346px); } 12% { transform: translate(166px,326px); }
+      24% { transform: translate(253px,294px); } 32% { transform: translate(300px,274px); }
+      44% { transform: translate(397px,237px); } 54% { transform: translate(470px,214px); }
+      66% { transform: translate(566px,167px); } 78% { transform: translate(640px,130px); }
+      90% { transform: translate(731px,91px); } 100% { transform: translate(800px,70px); }
+    }
+  }
+</style>

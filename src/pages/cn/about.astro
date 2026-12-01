@@ -1,4 +1,5 @@
 ---
+import CampRoute from '~/components/water/CampRoute.astro';
 import HeroSplash from '~/components/widgets/HeroSplash.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 import Stats from '~/components/widgets/Stats.astro';
@@ -13,7 +14,7 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- Hero Widget ******************* -->
 
-  <HeroSplash tagline="关于 Upstream Labs">
+  <HeroSplash compact tagline="关于 Upstream Labs">
     <Fragment slot="title">
       <span class="block">构建可持续的</span>
       <span class="text-gradient">开源生态系统</span>
@@ -193,15 +194,6 @@ const metadata = {
         icon: 'tabler:heart',
       },
       {
-        title: 'Upstream 训练营',
-        description: '三阶段开发者培养项目：基础营 → 攀登营 → 登顶营。',
-        icon: 'tabler:school',
-        callToAction: {
-          text: '了解更多',
-          href: 'https://camp.upstreamlabs.org',
-        },
-      },
-      {
         title: 'GOBI 大会',
         description: '全球开源商业创新大会——连接开发者、企业和政策伙伴。',
         icon: 'tabler:speakerphone',
@@ -211,7 +203,9 @@ const metadata = {
         },
       },
     ]}
-  />
+  >
+    <CampRoute locale="cn" />
+  </FeaturesCards>
 
   <!-- CallToAction Widget *********** -->
 

@@ -2,9 +2,12 @@
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
 
-import type { Hero as Props } from '~/types';
+import type { Hero } from '~/types';
+
+interface Props extends Hero { compact?: boolean }
 
 const {
+  compact = false,
   title = await Astro.slots.render('title'),
   subtitle = await Astro.slots.render('subtitle'),
   tagline,
@@ -25,13 +28,13 @@ const imageSource =
     : image;
 ---
 
-<section class="relative md:-mt-[76px] not-prose overflow-hidden z-0" {...id ? { id } : {}}>
+<section class:list={["relative not-prose overflow-hidden z-0", compact ? "compact-hero" : "md:-mt-[76px]"]} {...id ? { id } : {}}>
   {bg && <div class="pointer-events-none absolute inset-0" aria-hidden="true" set:html={bg} />}
 
   <div class="relative">
-    <div class="pt-10 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-16 md:py-24 lg:py-32">
-      <div class="text-center pb-12 md:pb-20 max-w-5xl mx-auto">
+    <div class:list={[!compact && "pt-10 md:pt-[76px]", "pointer-events-none"]}></div>
+    <div class:list={[compact ? "compact-content" : "py-16 md:py-24 lg:py-32"]}>
+      <div class:list={["text-center max-w-5xl mx-auto", !compact && "pb-12 md:pb-20"]}>
         {
           tagline && (
             <p
@@ -112,6 +115,8 @@ const imageSource =
 </section>
 
 <style>
+  .compact-content { padding-block: clamp(6.5rem, 9vw, 8rem) 1rem; }
+  .compact-hero .hero-subtitle { margin-bottom: 0; }
   /* Tagline badge */
   .hero-tagline {
     display: inline-block;

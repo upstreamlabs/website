@@ -1,4 +1,5 @@
 ---
+import CampRoute from '~/components/water/CampRoute.astro';
 import HeroSplash from '~/components/widgets/HeroSplash.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 import Stats from '~/components/widgets/Stats.astro';
@@ -13,7 +14,7 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- Hero Widget ******************* -->
 
-  <HeroSplash tagline="About Upstream Labs">
+  <HeroSplash compact tagline="About Upstream Labs">
     <Fragment slot="title">
       <span class="block">Building Sustainable</span>
       <span class="text-gradient">Open-Source Ecosystems</span>
@@ -207,15 +208,6 @@ const metadata = {
         icon: 'tabler:heart',
       },
       {
-        title: 'Upstream Training Camp',
-        description: 'Our 3-stage developer program: Base Camp → Ascend Camp → Summit Camp.',
-        icon: 'tabler:school',
-        callToAction: {
-          text: 'Learn More',
-          href: 'https://camp.upstreamlabs.org',
-        },
-      },
-      {
         title: 'GOBI Conference',
         description: 'Global Open Source Business Innovation — connecting developers, businesses, and policy partners.',
         icon: 'tabler:speakerphone',
@@ -225,7 +217,9 @@ const metadata = {
         },
       },
     ]}
-  />
+  >
+    <CampRoute locale="en" />
+  </FeaturesCards>
 
   <!-- CallToAction Widget *********** -->
 
