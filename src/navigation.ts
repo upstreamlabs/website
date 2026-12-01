@@ -1,4 +1,6 @@
-import { getPermalink } from './utils/permalinks';
+// TODO (C9): confirm final bilingual names. Both menus use the site's existing About labels.
+const campName = (locale: string) => locale === 'cn' ? 'Upstream 训练营' : 'Upstream Training Camp';
+export const campUrl = 'https://camp.upstreamlabs.org';
 
 // Helper to add locale prefix to paths
 const localizePath = (path: string, locale: string) => {
@@ -28,8 +30,8 @@ export const getHeaderData = (locale: string = 'en') => ({
       link: '#',
       submenu: [
         {
-          text: locale === 'cn' ? '源起之道' : 'Upstream 2025',
-          link: 'https://camp.upstreamlabs.org',
+          text: campName(locale),
+          link: campUrl,
           openInNewTab: true,
         },
         {
@@ -61,8 +63,8 @@ export const getFooterData = (locale: string = 'en') => ({
           href: localizePath('/projects', locale),
         },
         {
-          text: locale === 'cn' ? 'Upstream 训练营' : 'Upstream 2025',
-          href: 'https://camp.upstreamlabs.org'
+          text: campName(locale),
+          href: campUrl
         },
         {
           text: locale === 'cn' ? 'GOBI 大会' : 'GOBI Conference',

@@ -6,6 +6,7 @@ import Droplet from '~/components/water/Droplet.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import HeroProjects from '~/components/widgets/HeroProjects.astro';
 import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
+import { campUrl } from '~/navigation';
 import { getPortfolio } from '~/data/portfolio';
 
 interface Props { locale: 'en' | 'cn' }
@@ -57,7 +58,7 @@ const groups = [
       <p>{copy.intro}</p>
       <div class="actions">
         <a class="btn-primary" href="#latest-projects">{copy.browse}<Icon name="tabler:arrow-down" aria-hidden="true" class="size-4" /></a>
-        <a class="inline-link" href={`/${locale}/contact/`}>{copy.join}</a>
+        <a class="inline-link" href={campUrl}>{copy.join}</a>
       </div>
     </div>
     </div>
