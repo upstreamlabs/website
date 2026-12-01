@@ -1,5 +1,4 @@
 ---
-import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
 import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 ---
@@ -9,9 +8,9 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
 <style is:inline>
   :root {
     /* Font Families */
-    --aw-font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --aw-font-sans: 'Manrope Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
     --aw-font-serif: 'Noto Serif SC', 'Source Han Serif SC', serif;
-    --aw-font-heading: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --aw-font-heading: var(--aw-font-sans);
 
     /* Brand Colors - refreshed Upstream palette */
     --aw-color-primary: rgb(37 99 235); /* Cobalt #2563EB */
@@ -64,10 +63,6 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
   .dark {
     --ridge-far: #11223B;
     --ridge-near: #0C1A2E;
-    /* Font Families (same in dark mode) */
-    --aw-font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-    --aw-font-serif: 'Noto Serif SC', 'Source Han Serif SC', serif;
-    --aw-font-heading: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
 
     /* Dark mode palette */
     --aw-color-primary: rgb(96 165 250);
