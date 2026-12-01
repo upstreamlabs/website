@@ -299,13 +299,17 @@ const navigation = links.map((link) => {
     padding-block: 2.5rem;
     pointer-events: all;
     transform: translateY(0%) rotate(0.001deg);
-    transition: transform 0.4s ease, background 0.4s ease;
     z-index: 40;
   }
 
   /* Auto-hide on scroll down */
   :global(body[data-scrolling-started="true"][data-scrolling-direction="down"]) .main-nav-bar {
     transform: translateY(calc(-100% + -2px)) rotate(0.001deg);
+  }
+
+  :global(body[data-scrolling-started="true"]) .main-nav-bar:focus-within {
+    transform: none;
+    transition: none;
   }
 
   .main-nav-bar .row {
@@ -324,7 +328,6 @@ const navigation = links.map((link) => {
     height: 1px;
     background: rgba(255, 255, 255, 0.15);
     opacity: 0;
-    transition: opacity 0.4s ease;
   }
 
   /* Show border when scrolled */
@@ -364,12 +367,14 @@ const navigation = links.map((link) => {
     text-decoration: none;
   }
 
+  .logo-click, .box-row-logo a { position: relative; display: inline-flex; }
+  .logo-click::before, .box-row-logo a::before { content: ''; position: absolute; inset: -2px 0; }
+
   /* Nav fill - fully transparent initially, gets background when scrolled */
   .main-nav-bar .nav-fill {
     position: absolute;
     inset: 0;
     background: transparent;
-    transition: background 0.4s ease;
     backdrop-filter: blur(0px);
     pointer-events: none; /* Allow clicks to pass through to buttons */
   }
@@ -455,6 +460,13 @@ const navigation = links.map((link) => {
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .main-nav-bar { transition: transform .4s ease; }
+    .main-nav-bar .border-bottom { transition: opacity .4s ease; }
+    :global(.theme-toggle-btn) { transition: opacity .2s ease; }
+    .dropdown-arrow { transition: transform .3s ease; }
+    .dropdown-menu { transition: opacity .25s ease, transform .25s ease; }
+    .dropdown-link { transition: transform .2s ease; }
+    .dropdown-link:is(:hover, :focus-visible) { transform: translateY(-1px); }
     .nav-link::after { transition: transform 350ms var(--ease-spring), opacity 180ms ease; }
   }
 
@@ -467,7 +479,6 @@ const navigation = links.map((link) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.2s ease;
   }
 
   :global(.dark .theme-toggle-btn) {
@@ -478,9 +489,11 @@ const navigation = links.map((link) => {
     color: rgb(28, 29, 36);
   }
 
-  :global(.theme-toggle-btn:hover) {
+  :global(.theme-toggle-btn:is(:hover, :focus-visible)) {
     opacity: 0.7;
   }
+
+  :global(.theme-toggle-btn), .lang-switcher a { min-width: 44px; min-height: 44px; }
 
   /* Language switcher */
   .lang-switcher a {
@@ -488,7 +501,6 @@ const navigation = links.map((link) => {
     font-size: 0.85rem;
     font-weight: 500;
     padding: 0.5em 0;
-    transition: color 0.2s ease;
   }
 
   :global(.dark) .lang-switcher a span {
@@ -499,11 +511,11 @@ const navigation = links.map((link) => {
     color: rgb(28, 29, 36);
   }
 
-  :global(.dark) .lang-switcher:hover a span {
+  :global(.dark) .lang-switcher:is(:hover, :focus-within) a span {
     color: white;
   }
 
-  :global(html:not(.dark)) .lang-switcher:hover a span {
+  :global(html:not(.dark)) .lang-switcher:is(:hover, :focus-within) a span {
     color: rgb(43, 116, 255);
   }
 
@@ -513,7 +525,6 @@ const navigation = links.map((link) => {
   }
 
   .dropdown-arrow {
-    transition: transform 0.3s ease, color 0.3s ease;
     flex-shrink: 0;
   }
 
@@ -543,7 +554,6 @@ const navigation = links.map((link) => {
     visibility: hidden;
     pointer-events: none;
     transform: translate(-50%, -10px) scale(0.98);
-    transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
     z-index: 1000;
     list-style: none;
   }
@@ -574,8 +584,6 @@ const navigation = links.map((link) => {
     text-decoration: none;
     font-size: 0.95rem;
     line-height: 1.35;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
-      box-shadow 0.2s ease;
     font-weight: 600;
     border-radius: 0.95rem;
   }
@@ -592,14 +600,13 @@ const navigation = links.map((link) => {
     color: rgba(241, 245, 249, 0.92);
   }
 
-  .dropdown-link:hover {
+  .dropdown-link:is(:hover, :focus-visible) {
     color: #2563eb;
     background: rgba(255, 255, 255, 0.56);
     box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.08);
-    transform: translateY(-1px);
   }
 
-  .dark .dropdown-link:hover {
+  .dark .dropdown-link:is(:hover, :focus-visible) {
     color: #93c5fd;
     background: rgba(255, 255, 255, 0.08);
     box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.16);
@@ -619,6 +626,7 @@ const navigation = links.map((link) => {
     top: 0.875rem;
     right: var(--reading-edge);
     z-index: 41;
+    visibility: hidden;
     opacity: 0;
     transform: translateY(-10px);
     pointer-events: none;
@@ -630,6 +638,7 @@ const navigation = links.map((link) => {
 
   /* Show floating button when header is hidden */
   :global(body[data-scrolling-started="true"][data-scrolling-direction="down"]) .floating-ticket-button {
+    visibility: visible;
     opacity: 1;
     transform: translateY(0);
     pointer-events: all;
@@ -638,6 +647,7 @@ const navigation = links.map((link) => {
   /* Hide floating button when header is visible */
   :global(body[data-scrolling-started="false"]) .floating-ticket-button,
   :global(body[data-scrolling-direction="up"]) .floating-ticket-button {
+    visibility: hidden;
     opacity: 0;
     transform: translateY(-10px);
     pointer-events: none;
@@ -669,12 +679,6 @@ const navigation = links.map((link) => {
     .floating-cta-btn:is(:hover, :focus-visible), .header-cta-btn:is(:hover, :focus-visible) {
       transform: translateY(-1px);
     }
-  }
-
-  /* Hamburger & Mobile Nav */
-  .hamburger,
-  .mobile-nav {
-    display: none;
   }
 
   /* Mobile Navigation */
@@ -719,6 +723,9 @@ const navigation = links.map((link) => {
       z-index: 45;
     }
 
+    /* A closed drawer must not participate in layout while fonts load. */
+    .mobile-nav[inert] { display: none; }
+
     .mobile-nav .overlay-dark {
       position: absolute;
       inset: 0;
@@ -743,6 +750,10 @@ const navigation = links.map((link) => {
     @media (prefers-reduced-motion: no-preference) {
       .mobile-nav .overlay-dark { transition: opacity .3s ease; }
       .mobile-nav-box { transition: transform .3s ease; }
+      @starting-style {
+        .mobile-nav.is-active .overlay-dark { opacity: 0; }
+        .mobile-nav.is-active .mobile-nav-box { transform: translateY(-100%); }
+      }
     }
 
     :global(.dark) .mobile-nav-box {
@@ -809,12 +820,12 @@ const navigation = links.map((link) => {
       color: rgba(255, 255, 255, 0.9);
     }
 
-    .mobile-nav-box .dropdown-link:hover {
+    .mobile-nav-box .dropdown-link:is(:hover, :focus-visible) {
       background: rgba(255, 255, 255, 0.52);
       color: #2b74ff;
     }
 
-    .dark .mobile-nav-box .dropdown-link:hover {
+    .dark .mobile-nav-box .dropdown-link:is(:hover, :focus-visible) {
       background: rgba(255, 255, 255, 0.08);
     }
 

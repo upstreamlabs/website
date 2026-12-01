@@ -37,10 +37,9 @@ const switchText = isEnglish ? 'CN' : 'EN';
     color: var(--aw-color-text-default);
     text-decoration: none;
     border-radius: 0.5rem;
-    transition: all 0.2s ease;
   }
 
-  .lang-switch:hover {
+  .lang-switch:is(:hover, :focus-visible) {
     color: var(--aw-color-primary);
     background-color: rgba(43, 116, 255, 0.08);
   }
@@ -49,7 +48,7 @@ const switchText = isEnglish ? 'CN' : 'EN';
     color: rgba(255, 255, 255, 0.9);
   }
 
-  :global(.dark) .lang-switch:hover {
+  :global(.dark) .lang-switch:is(:hover, :focus-visible) {
     color: rgb(139, 210, 255);
     background-color: rgba(77, 142, 255, 0.15);
   }

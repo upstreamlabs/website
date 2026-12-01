@@ -4,6 +4,8 @@ import typographyPlugin from '@tailwindcss/typography';
 
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,json,md,mdx,svelte,ts,tsx,vue}'],
+  // The bare utility also transitions paint properties. Components opt in to transform or opacity.
+  blocklist: ['transition'],
   theme: {
     extend: {
       colors: {

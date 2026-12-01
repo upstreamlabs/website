@@ -51,7 +51,6 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
     position: relative;
     z-index: 2;
     padding: 12px 28px;
-    transition: all 0.3s ease;
   }
 
   .btn-content span {
@@ -66,7 +65,6 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
     inset: 0;
     transform: scaleY(0);
     transform-origin: center;
-    transition: transform 0.3s ease;
   }
 
   .border-box {
@@ -92,7 +90,7 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
     background: linear-gradient(135deg, #4d8eff 0%, #00dc8a 100%);
   }
 
-  .btn.primary:hover .btn-fill {
+  .btn.primary:is(:hover, :focus-within) .btn-fill {
     transform: scaleY(1);
   }
 
@@ -117,11 +115,11 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
     border-radius: 6px;
   }
 
-  .btn.outline:hover .btn-fill {
+  .btn.outline:is(:hover, :focus-within) .btn-fill {
     transform: scaleY(1);
   }
 
-  .btn.outline:hover {
+  .btn.outline:is(:hover, :focus-within) {
     border-color: rgba(255, 255, 255, 0.6);
   }
 
@@ -139,12 +137,13 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
   }
 
   /* Hover effect class */
-  .btn-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-fill { transition: transform .3s ease; }
+    .btn-hover { transition: transform .2s ease; }
+    .btn-hover:is(:hover, :focus-within) { transform: translateY(-2px); }
   }
 
-  .btn-hover:hover {
-    transform: translateY(-2px);
+  .btn-hover:is(:hover, :focus-within) {
     box-shadow: 0 8px 24px rgba(43, 116, 255, 0.3);
   }
 

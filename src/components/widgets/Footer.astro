@@ -35,7 +35,7 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[2fr_repeat(3,minmax(0,1fr))] gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
       <div class="col-span-full lg:col-span-1">
         <div class="mb-2">
-          <a class="inline-block" href={getHomePermalink()}>
+          <a class="brand-link inline-block" href={getHomePermalink()}>
             <Logo />
           </a>
         </div>
@@ -108,9 +108,11 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
 </footer>
 
 <style>
+  .brand-link { position: relative; }
+  .brand-link::before { content: ''; position: absolute; inset: -2px 0; }
   footer.dark { background: var(--deep-900); color: var(--footer-copy); }
   .dark .footer-heading, .dark .footer-note { color: var(--footer-copy); }
-  .dark .footer-link { color: var(--footer-link); min-height: 44px; }
+  .dark .footer-link { color: var(--footer-link); min-height: 44px; min-width: 44px; }
   .dark .footer-link:is(:hover, :focus-visible) { color: var(--panel-heading); }
   .footer-link:focus-visible { outline: 2px solid var(--water-300); outline-offset: 2px; }
 </style>

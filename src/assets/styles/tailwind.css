@@ -56,7 +56,7 @@
 
   .text-gradient {
     --flow-start: var(--aw-gradient-start);
-    --flow-end: var(--aw-gradient-mid);
+    --flow-end: var(--headline-teal);
     --flow-mid: color-mix(in oklab, var(--flow-start), var(--flow-end));
     position: relative;
     display: inline-block;
@@ -100,26 +100,28 @@
   .timeline-marker {
     position: relative;
   }
-  .timeline-marker::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(15, 183, 154, 0.3));
-    opacity: 0;
-    animation: pulse-ring 2s ease-in-out infinite;
-    z-index: -1;
-  }
-
-  @keyframes pulse-ring {
-    0%,
-    100% {
-      transform: scale(1);
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-marker::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(15, 183, 154, 0.3));
       opacity: 0;
+      animation: pulse-ring 2s ease-in-out infinite;
+      z-index: -1;
     }
-    50% {
-      transform: scale(1.4);
-      opacity: 0.4;
+
+    @keyframes pulse-ring {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.4);
+        opacity: 0.4;
+      }
     }
   }
 }
@@ -202,12 +204,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Pause the loop on its root, children and decorative pseudo-elements. */
-  [data-water-loop].is-offscreen,
-  [data-water-loop].is-offscreen *,
-  [data-water-loop].is-offscreen::before,
-  [data-water-loop].is-offscreen::after,
-  [data-water-loop].is-offscreen *::before,
-  [data-water-loop].is-offscreen *::after {
+  [data-water-loop]:not(.is-in-view),
+  [data-water-loop]:not(.is-in-view) *,
+  [data-water-loop]:not(.is-in-view)::before,
+  [data-water-loop]:not(.is-in-view)::after,
+  [data-water-loop]:not(.is-in-view) *::before,
+  [data-water-loop]:not(.is-in-view) *::after {
     animation-play-state: paused !important;
   }
 
@@ -252,7 +254,7 @@
 }
 
 [data-aw-toggle-menu] path {
-  @apply transition;
+  @apply motion-safe:transition-transform;
 }
 [data-aw-toggle-menu].expanded g > path:first-child {
   @apply -rotate-45 translate-y-[15px] translate-x-[-3px];
@@ -302,3 +304,14 @@
 .chip-logo { display: inline-grid; width: 22px; height: 22px; place-items: center; }
 .chip-logo img { width: 100%; height: 100%; object-fit: contain; }
 .dark [data-project='dora'] .chip-logo img { filter: brightness(0) invert(1); }
+
+/* Extend the inline link's hit area without moving the surrounding text. */
+.inline-hit-link { display: inline-block; position: relative; }
+.inline-hit-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
+}

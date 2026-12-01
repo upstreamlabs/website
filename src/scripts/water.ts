@@ -25,14 +25,13 @@ motionAllowed.addEventListener('change', () => {
 
 const loopObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    target.classList.toggle('is-offscreen', !isIntersecting);
+    target.classList.toggle('is-in-view', isIntersecting);
   }
 });
 
 document.addEventListener('astro:page-load', () => {
   for (const headline of document.querySelectorAll<HTMLElement>('.text-gradient')) {
     headline.dataset.flowText = headline.textContent?.trim();
-    headline.dataset.waterLoop = '';
   }
   for (const loop of document.querySelectorAll('[data-water-loop]')) loopObserver.observe(loop);
 });

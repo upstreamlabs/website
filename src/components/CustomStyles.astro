@@ -6,6 +6,10 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
 <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin="anonymous" />
 
 <style is:inline>
+  /* Match the responsive shell before the external stylesheets finish loading. */
+  body { margin: 0; }
+  :where(.hamburger, .mobile-nav) { display: none; }
+
   :root {
     /* Font Families */
     --aw-font-sans: 'Manrope Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
@@ -13,8 +17,8 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
     --aw-font-heading: var(--aw-font-sans);
 
     /* Brand Colors - refreshed Upstream palette */
-    --aw-color-primary: rgb(37 99 235); /* Cobalt #2563EB */
-    --aw-color-secondary: rgb(15 183 154); /* Mint teal #0FB79A */
+    --aw-color-primary: #1D4ED8; /* Cobalt foreground on the light canvas */
+    --aw-color-secondary: #0B7163; /* Teal foreground on the light canvas */
     --aw-color-accent: rgb(255 138 76); /* Apricot #FF8A4C */
 
     --water-50: #EFF6FF;
@@ -53,6 +57,7 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
     /* Gradient Color Stops */
     --aw-gradient-start: rgb(37 99 235);
     --aw-gradient-mid: rgb(15 183 154);
+    --headline-teal: #0B8676;
     --aw-gradient-end: rgb(255 138 76);
 
     ::selection {
@@ -84,6 +89,7 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
     /* Gradient Color Stops */
     --aw-gradient-start: rgb(96 165 250);
     --aw-gradient-mid: rgb(52 211 153);
+    --headline-teal: var(--aw-gradient-mid);
     --aw-gradient-end: rgb(253 186 116);
 
     ::selection {
