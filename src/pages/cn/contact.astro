@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
 import CopyEmail from '~/components/ui/CopyEmail.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 
@@ -13,19 +12,14 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
-  <HeroText tagline="联系方式" title="与我们联系！">
-    <Fragment slot="subtitle">我们很高兴收到您的来信。无论您是想<a href={campUrl} class="inline-hit-link underline underline-offset-4 focus-visible:outline">加入我们的项目</a>、成为导师，还是探索合作机会。</Fragment>
-  </HeroText>
-
-  <!-- FeaturesCards Widget ************** -->
-
+  <h1 class="sr-only">{metadata.title}</h1>
   <FeaturesCards
     title="我们可以如何帮助您？"
+    classes={{ container: 'pt-28 md:pt-36 lg:pt-40', headline: { container: 'sr-only' } }}
     columns={3}
     items={[
       {
+        id: 'incubation',
         title: '项目申请',
         description: '有兴趣加入 Upstream 训练营或提交项目进行孵化。',
         icon: 'tabler:rocket',
@@ -38,6 +32,7 @@ const metadata = {
         href: `mailto:${email}?subject=Mentoring`,
       },
       {
+        id: 'partnership',
         title: '合作机会',
         description: '为您的组织或项目探索合作机会。',
         icon: 'tabler:heart-handshake',

@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
 import CopyEmail from '~/components/ui/CopyEmail.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 
@@ -13,19 +12,14 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
-  <HeroText tagline="Contact" title="Let's Connect!">
-    <Fragment slot="subtitle">We'd love to hear from you. Whether you're interested in <a href={campUrl} class="inline-hit-link underline underline-offset-4 focus-visible:outline">joining our programs</a>, becoming a mentor, or exploring partnership opportunities.</Fragment>
-  </HeroText>
-
-  <!-- FeaturesCards Widget ************** -->
-
+  <h1 class="sr-only">{metadata.title}</h1>
   <FeaturesCards
     title="How can we help?"
+    classes={{ container: 'pt-28 md:pt-36 lg:pt-40', headline: { container: 'sr-only' } }}
     columns={3}
     items={[
       {
+        id: 'incubation',
         title: 'Program Applications',
         description: 'Interested in joining the Upstream Training Camp or submitting a project for incubation.',
         icon: 'tabler:rocket',
@@ -38,6 +32,7 @@ const metadata = {
         href: `mailto:${email}?subject=Mentoring`,
       },
       {
+        id: 'partnership',
         title: 'Partnership Opportunities',
         description: 'Explore collaboration opportunities for your organization or project.',
         icon: 'tabler:heart-handshake',

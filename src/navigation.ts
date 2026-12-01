@@ -1,4 +1,4 @@
-const campName = (locale: string) => locale === 'cn' ? 'Upstream 训练营' : 'Upstream Training Camp';
+export const campName = (locale: string) => locale === 'cn' ? 'Upstream 训练营' : 'Upstream Training Camp';
 export const githubOrgUrl = 'https://github.com/upstreamlabs';
 export const campUrl = 'https://camp.upstreamlabs.org';
 
