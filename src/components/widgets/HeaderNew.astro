@@ -62,7 +62,18 @@ if (isChinesePage) {
 }
 const langSwitchText = isChinesePage ? 'EN' : '中文';
 
-const slug = Astro.url.pathname;
+function isCurrentPage(href: string) {
+  if (!href || href.startsWith('#')) return false;
+  const url = new URL(href, Astro.url);
+  return url.origin === Astro.url.origin && trimSlash(url.pathname) === trimSlash(pathname);
+}
+
+const navigation = links.map((link) => {
+  const submenu = link.submenu?.map((item) => ({ ...item, current: isCurrentPage(item.link) }));
+  const hash = link.link.indexOf('#');
+  const href = hash !== -1 && isCurrentPage(link.link) ? link.link.slice(hash) : link.link;
+  return { ...link, submenu, href, current: isCurrentPage(link.link) || submenu?.some((item) => item.current) };
+});
 ---
 
 <header>
@@ -90,23 +101,13 @@ const slug = Astro.url.pathname;
       </div>
       <nav class="box-row box-row-nav" aria-label="Navigation Mobile">
         <ul>
-          {links.map((link) => {
-            const hashIndex = link.link.indexOf('#');
-            const isAnchorLink = hashIndex !== -1;
-
-            const linkPath = isAnchorLink ? link.link.slice(0, hashIndex) : link.link;
-            const normalizedLinkPath = linkPath.replace(/\/$/, "");
-            const normalizedSlug = slug.replace(/\/$/, "");
-
-            const isCurrentPageAnchor = isAnchorLink && (normalizedLinkPath === normalizedSlug || (normalizedLinkPath === "" && normalizedSlug === "/"));
-            const anchorTarget = isAnchorLink ? link.link.slice(hashIndex) : null;
-            const linkHref = isCurrentPageAnchor ? anchorTarget : link.link;
-
+          {navigation.map((link) => {
             if (link.submenu) {
               return (
-                <li class="link dropdown" data-link-status="not-active">
+                <li class="link dropdown">
                   <button
-                    class="dropdown-toggle"
+                    class="nav-link dropdown-toggle"
+                    aria-current={link.current ? 'page' : undefined}
                     data-dropdown-toggle="dropdown"
                   >
                     <span>{link.text}</span>
@@ -119,6 +120,7 @@ const slug = Astro.url.pathname;
                       <li>
                         <a
                           href={subitem.link}
+                          aria-current={subitem.current ? 'page' : undefined}
                           target={subitem.openInNewTab ? '_blank' : '_self'}
                           rel={subitem.openInNewTab ? 'noopener noreferrer' : ''}
                           class="dropdown-link flex items-center gap-1"
@@ -134,16 +136,14 @@ const slug = Astro.url.pathname;
             }
 
             return (
-              <li
-                class="link"
-                data-link-status={link.link === slug ? 'active' : 'not-active'}
-              >
+              <li class="link">
                 <a
-                  href={linkHref}
+                  href={link.href}
+                  aria-current={link.current ? 'page' : undefined}
                   target={link.openInNewTab ? '_blank' : '_self'}
                   rel={link.openInNewTab ? 'noopener noreferrer' : ''}
                   download={link.download ? true : undefined}
-                  class="inline-flex items-center gap-1"
+                  class="nav-link inline-flex items-center gap-1"
                 >
                   <span>{link.text}</span>
                   {link.openInNewTab && <Icon name="tabler:external-link" class="w-3.5 h-3.5 opacity-70" />}
@@ -194,23 +194,13 @@ const slug = Astro.url.pathname;
 
       <nav aria-label="Navigation Desktop">
         <ul>
-          {links.map((link) => {
-            const hashIndex = link.link.indexOf('#');
-            const isAnchorLink = hashIndex !== -1;
-
-            const linkPath = isAnchorLink ? link.link.slice(0, hashIndex) : link.link;
-            const normalizedLinkPath = linkPath.replace(/\/$/, "");
-            const normalizedSlug = slug.replace(/\/$/, "");
-
-            const isCurrentPageAnchor = isAnchorLink && (normalizedLinkPath === normalizedSlug || (normalizedLinkPath === "" && normalizedSlug === "/"));
-            const anchorTarget = isAnchorLink ? link.link.slice(hashIndex) : null;
-            const linkHref = isCurrentPageAnchor ? anchorTarget : link.link;
-
+          {navigation.map((link) => {
             if (link.submenu) {
               return (
-                <li class="link dropdown" data-link-status="not-active">
+                <li class="link dropdown">
                   <button
-                    class="dropdown-toggle"
+                    class="nav-link dropdown-toggle"
+                    aria-current={link.current ? 'page' : undefined}
                     data-dropdown-toggle="dropdown"
                   >
                     <span>{link.text}</span>
@@ -223,6 +213,7 @@ const slug = Astro.url.pathname;
                       <li>
                         <a
                           href={subitem.link}
+                          aria-current={subitem.current ? 'page' : undefined}
                           target={subitem.openInNewTab ? '_blank' : '_self'}
                           rel={subitem.openInNewTab ? 'noopener noreferrer' : ''}
                           class="dropdown-link flex items-center gap-1"
@@ -238,16 +229,14 @@ const slug = Astro.url.pathname;
             }
 
             return (
-              <li
-                class="link"
-                data-link-status={link.link === slug ? 'active' : 'not-active'}
-              >
+              <li class="link">
                 <a
-                  href={linkHref}
+                  href={link.href}
+                  aria-current={link.current ? 'page' : undefined}
                   target={link.openInNewTab ? '_blank' : '_self'}
                   rel={link.openInNewTab ? 'noopener noreferrer' : ''}
                   download={link.download ? true : undefined}
-                  class="inline-flex items-center gap-1"
+                  class="nav-link inline-flex items-center gap-1"
                 >
                   <span>{link.text}</span>
                   {link.openInNewTab && <Icon name="tabler:external-link" class="w-3.5 h-3.5 opacity-70" />}
@@ -410,22 +399,6 @@ const slug = Astro.url.pathname;
     position: relative;
   }
 
-  .link > a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: rgb(43, 116, 255);
-    transition: width 0.3s ease;
-  }
-
-  .link:hover > a::after,
-  .link[data-link-status="active"] > a::after {
-    width: 100%;
-  }
-
   .link button {
     background: none;
     border: none;
@@ -439,52 +412,50 @@ const slug = Astro.url.pathname;
     position: relative;
   }
 
-  .link button::after {
+  .link > .nav-link {
+    position: relative;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--aw-color-text-heading);
+  }
+
+  .nav-link::after {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: rgb(43, 116, 255);
-    transition: width 0.3s ease;
+    left: 50%;
+    bottom: -0.2rem;
+    width: 0.5rem;
+    height: 0.75rem;
+    transform: translate(-50%, 4px) scale(0.2);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--water-300), var(--water-600));
+    -webkit-mask: var(--droplet) center / contain no-repeat;
+    mask: var(--droplet) center / contain no-repeat;
   }
 
-  .link:hover button::after,
-  .link[data-link-status="active"] button::after {
-    width: 100%;
+  .nav-link:is(:hover, :focus-visible)::after {
+    transform: translate(-50%, 0) scale(0.7);
+    opacity: 0.45;
   }
 
-  /* Dark mode - white text */
-  :global(.dark) .link a span,
-  :global(.dark) .link button span {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 500;
-    transition: color 0.3s ease;
+  .link > .nav-link[aria-current='page'] { color: var(--aw-color-primary); }
+  .nav-link[aria-current='page']::after {
+    transform: translate(-50%, -2px) scale(1);
+    opacity: 1;
+  }
+  .nav-link:focus-visible {
+    outline: 2px solid var(--aw-color-primary);
+    outline-offset: 3px;
+    border-radius: 0.2rem;
   }
 
-  :global(.dark) .link:hover a span,
-  :global(.dark) .link:hover button span,
-  :global(.dark) .link[data-link-status="active"] a span,
-  :global(.dark) .link[data-link-status="active"] button span {
-    color: white;
-  }
-
-  /* Light mode - dark text */
-  :global(html:not(.dark)) .link a span,
-  :global(html:not(.dark)) .link button span {
-    font-size: 0.9rem;
-    color: rgb(28, 29, 36);
-    font-weight: 500;
-    transition: color 0.3s ease;
-  }
-
-  :global(html:not(.dark)) .link:hover a span,
-  :global(html:not(.dark)) .link:hover button span,
-  :global(html:not(.dark)) .link[data-link-status="active"] a span,
-  :global(html:not(.dark)) .link[data-link-status="active"] button span {
-    color: rgb(43, 116, 255);
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link::after { transition: transform 350ms var(--ease-spring), opacity 180ms ease; }
   }
 
   /* Theme toggle button - must be global since it's from ToggleTheme component */
@@ -793,7 +764,7 @@ const slug = Astro.url.pathname;
       position: relative;
     }
 
-    .dark .mobile-nav-box {
+    :global(.dark) .mobile-nav-box {
       background: rgba(28, 29, 36, 0.98);
     }
 
@@ -812,16 +783,9 @@ const slug = Astro.url.pathname;
       padding: 1rem 0;
     }
 
-    .mobile-nav-box .link a span,
-    .mobile-nav-box .link button span {
-      color: #0d1c3a;
-      font-size: 1.5rem;
-    }
-
-    .dark .mobile-nav-box .link a span,
-    .dark .mobile-nav-box .link button span {
-      color: white;
-    }
+    .mobile-nav-box .nav-link > span { font-size: 1.5rem; }
+    .mobile-nav:not(.is-active) .box-row-nav,
+    .mobile-nav:not(.is-active) .box-row-nav .dropdown-menu { visibility: hidden; }
 
     .mobile-nav-box .dropdown-menu {
       position: static;
