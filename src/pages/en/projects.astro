@@ -1,6 +1,6 @@
 ---
 import HeroText from '~/components/widgets/HeroText.astro';
-import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
+import PortfolioBrowser from '~/components/widgets/PortfolioBrowser.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPortfolio } from '~/data/portfolio';
 import Layout from '~/layouts/PageLayout.astro';
@@ -22,20 +22,17 @@ const metadata = {
     <Fragment slot="subtitle">
       Upstream Labs supports open-source projects in Rust, AI, and systems infrastructure. Explore tools for local inference, agent development, robotics, and collaboration over Matrix.
     </Fragment>
-    <nav slot="content" aria-label="Featured projects" class="mt-6 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
+    <nav slot="content" aria-label="Featured projects" class="featured-chips mt-6 flex flex-wrap items-center justify-center gap-2">
       <span class="font-semibold text-ink-700 dark:text-white">Featured projects</span>
-      {portfolio.featured.map(({ id, title }) => (
-        <a class="text-azure-700 underline underline-offset-4 dark:text-azure-300" href={`#${id}`}>{title}</a>
+      {portfolio.featured.map(({ id, title, image }) => (
+        <a class="project-chip" data-project={id} href={`#${id}`}><span class="chip-logo"><img src={image.src} alt="" width="22" height="22" /></span>{title}</a>
       ))}
     </nav>
   </HeroText>
 
 
 
-  <div class="py-10 md:py-16">
-    <ProjectDirectory id="infrastructure" title="Infrastructure projects" items={portfolio.infrastructure} />
-    <ProjectDirectory id="applications" title="Application projects" items={portfolio.applications} />
-  </div>
+  <PortfolioBrowser locale="en" />
 
   <!-- CTA *************************** -->
 

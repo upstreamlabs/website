@@ -1,0 +1,63 @@
+---
+import ProjectDirectory from './ProjectDirectory.astro';
+import { getPortfolio } from '~/data/portfolio';
+interface Props { locale: 'en' | 'cn' }
+const { locale } = Astro.props;
+const { cards, infrastructure, applications } = getPortfolio(locale);
+const cn = locale === 'cn';
+const sections = [
+  { id: 'infrastructure', label: cn ? '基础设施' : 'Infrastructure', title: cn ? '基础设施项目' : 'Infrastructure projects', items: infrastructure },
+  { id: 'applications', label: cn ? '应用' : 'Applications', title: cn ? '应用项目' : 'Application projects', items: applications },
+];
+const filters = [{ id: 'all', label: cn ? '全部' : 'All', count: cards.length },
+  ...sections.map(({ id,label,items }) => ({ id,label,count: items.length }))];
+---
+<portfolio-browser class="block py-10 md:py-16">
+  <div class="filters" role="group" aria-label={cn ? '筛选项目' : 'Filter projects'}>
+    {filters.map(({ id,label,count }) => (
+      <button type="button" disabled class="project-chip" data-filter={id} aria-pressed={id === 'all'} aria-controls="project-results">{label} <span>({count})</span></button>
+    ))}
+  </div>
+  <div id="project-results">{sections.map(({ id,title,items }) => <ProjectDirectory {id} {title} {items} />)}</div>
+</portfolio-browser>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+  @media (scripting: none) { .filters { display: none; } }
+  button[aria-pressed="true"] { color: var(--button-ink); background: var(--grad-button); border-color: transparent; }
+  button[aria-pressed="true"]:hover { color: var(--button-ink); }
+</style>
+<script>
+  class PortfolioBrowser extends HTMLElement {
+    private events?: AbortController;
+    connectedCallback() {
+      this.events = new AbortController();
+      const options = { signal: this.events.signal };
+      const filters = this.querySelector<HTMLElement>('.filters')!;
+      const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
+      const groups = this.querySelectorAll<HTMLElement>('#project-results > section');
+      const select = (id: string) => {
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === id));
+        for (const group of groups) group.hidden = id !== 'all' && group.id !== id;
+      };
+      const reveal = (hash: string) => {
+        const target = document.getElementById(hash.slice(1));
+        if (target && this.contains(target) && target.closest('[hidden]')) select('all');
+      };
+      for (const button of buttons) {
+        button.addEventListener('click', () => select(button.dataset.filter!), options);
+        button.disabled = false;
+      }
+      document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const chip = event.target.closest<HTMLAnchorElement>('.featured-chips a');
+        if (chip) reveal(chip.hash);
+      }, options);
+      window.addEventListener('hashchange', () => {
+        reveal(location.hash);
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }, options);
+    }
+    disconnectedCallback() { this.events?.abort(); }
+  }
+  if (!customElements.get('portfolio-browser')) customElements.define('portfolio-browser', PortfolioBrowser);
+</script>
