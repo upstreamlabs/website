@@ -572,7 +572,7 @@ export async function getStars(repo: string, fallback = 0) {
 
 ### Reading layout
 
-- Home pairs the mission diagram with its stage descriptions on desktop. The diagram selects its orientation from its own available width. The vertical version can grow to 27rem tall, and the horizontal return arc has extra depth.
+- Home pairs the mission diagram with its stage descriptions on desktop. The diagram selects its orientation from its own available width. In the vertical drawing the nodes are 88 units across and their centres are 200 units apart. All three connecting captions fit on single lines in both languages. The return path runs outside the captions.
 - About focus areas, Programs offerings and FAQ answers use native disclosures. The first topic is expanded on load. Contact actions and the full project directory remain directly available.
 - Legal pages keep the full text visible, with stable section anchors and a local table of contents.
 
