@@ -78,9 +78,8 @@
       -webkit-background-clip: text;
       background-clip: text;
       opacity: 0;
-      animation: text-flow 9s ease-in-out infinite alternate paused;
+      animation: text-flow 9s ease-in-out infinite alternate;
     }
-    .text-gradient[data-flow-visible]::after { animation-play-state: running; }
     @keyframes text-flow { to { opacity: 1; } }
   }
 
@@ -202,6 +201,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Pause the loop on its root, children and decorative pseudo-elements. */
+  [data-water-loop].is-offscreen,
+  [data-water-loop].is-offscreen *,
+  [data-water-loop].is-offscreen::before,
+  [data-water-loop].is-offscreen::after,
+  [data-water-loop].is-offscreen *::before,
+  [data-water-loop].is-offscreen *::after {
+    animation-play-state: paused !important;
+  }
+
   .ripple { animation: ripple 650ms var(--ease-rise) forwards; }
   @keyframes ripple { to { transform: scale(1); opacity: 0; } }
 }

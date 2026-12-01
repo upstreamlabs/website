@@ -83,6 +83,7 @@ const navigation = links.map((link) => {
         href={cta.link}
         target={cta.openInNewTab ? '_blank' : '_self'}
         rel={cta.openInNewTab ? 'noopener noreferrer' : ''}
+        data-ripple
         class="floating-cta-btn"
       >
         {cta.text}
@@ -266,6 +267,7 @@ const navigation = links.map((link) => {
             href={cta.link}
             target={cta.openInNewTab ? '_blank' : '_self'}
             rel={cta.openInNewTab ? 'noopener noreferrer' : ''}
+            data-ripple
             class="header-cta-btn"
           >
             {cta.text}

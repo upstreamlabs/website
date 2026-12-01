@@ -272,18 +272,3 @@ import { UI } from 'astrowind:config';
     Observer.start();
   });
 </script>
-
-<script>
-  const headlineObserver = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      target.toggleAttribute('data-flow-visible', isIntersecting);
-    }
-  });
-  document.addEventListener('astro:page-load', () => {
-    for (const headline of document.querySelectorAll<HTMLElement>('.text-gradient')) {
-      headline.dataset.flowText = headline.textContent?.trim();
-      headlineObserver.observe(headline);
-    }
-  });
-  document.addEventListener('astro:before-swap', () => headlineObserver.disconnect());
-</script>
