@@ -26,43 +26,7 @@ const imageSource =
 ---
 
 <section class="relative md:-mt-[76px] not-prose overflow-hidden z-0" {...id ? { id } : {}}>
-  <!-- Animated background layer -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <slot name="bg">
-      {bg ? <Fragment set:html={bg} /> : null}
-    </slot>
-  </div>
-
-  <!-- Floating gradient orbs -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-orb hero-orb-3"></div>
-    <div class="hero-orb hero-orb-4"></div>
-    <div class="hero-orb hero-orb-center"></div>
-  </div>
-
-  <!-- Ripple effect - multiple centers -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-    <!-- Ripple center 1 - top left area -->
-    <div class="ripple-origin ripple-origin-1">
-      <div class="hero-ripple hero-ripple-a"></div>
-      <div class="hero-ripple hero-ripple-b"></div>
-    </div>
-    <!-- Ripple center 2 - bottom right area -->
-    <div class="ripple-origin ripple-origin-2">
-      <div class="hero-ripple hero-ripple-a"></div>
-      <div class="hero-ripple hero-ripple-b"></div>
-    </div>
-    <!-- Ripple center 3 - center area -->
-    <div class="ripple-origin ripple-origin-3">
-      <div class="hero-ripple hero-ripple-a"></div>
-      <div class="hero-ripple hero-ripple-b"></div>
-    </div>
-  </div>
-
-  <!-- Decorative grid pattern -->
-  <div class="absolute inset-0 pointer-events-none hero-grid" aria-hidden="true"></div>
+  {bg && <div class="pointer-events-none absolute inset-0" aria-hidden="true" set:html={bg} />}
 
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
     <div class="pt-10 md:pt-[76px] pointer-events-none"></div>
@@ -71,7 +35,7 @@ const imageSource =
         {
           tagline && (
             <p
-              class="hero-tagline intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class="hero-tagline"
               set:html={tagline}
             />
           )
@@ -79,7 +43,7 @@ const imageSource =
         {
           title && (
             <h1
-              class="hero-title intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class="hero-title"
               set:html={title}
             />
           )
@@ -88,14 +52,14 @@ const imageSource =
           {
             subtitle && (
               <p
-                class="hero-subtitle intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+                class="hero-subtitle"
                 set:html={subtitle}
               />
             )
           }
           {
             actions && (
-              <div class="hero-actions intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+              <div class="hero-actions">
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
@@ -121,7 +85,7 @@ const imageSource =
       <!-- Hero image with glow effect -->
       {
         image && (
-          <div class="intersect-once intersect-no-queue intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+          <div>
             <div class="relative m-auto max-w-5xl">
               <div class="hero-image-glow" />
               {typeof image === 'string' ? (
@@ -145,208 +109,9 @@ const imageSource =
     </div>
   </div>
 
-  <!-- Bottom gradient fade -->
-  <div class="hero-bottom-fade"></div>
 </section>
 
 <style>
-  /* Floating orbs */
-  .hero-orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(48px);
-    animation: float 12s ease-in-out infinite;
-  }
-
-  .hero-orb-1 {
-    top: -8rem;
-    left: -8rem;
-    width: 24rem;
-    height: 24rem;
-    background: linear-gradient(to bottom right, rgba(37, 99, 235, 0.35), rgba(15, 183, 154, 0.25));
-  }
-
-  .hero-orb-2 {
-    top: -5rem;
-    right: -5rem;
-    width: 18rem;
-    height: 18rem;
-    background: linear-gradient(to bottom left, rgba(255, 138, 76, 0.3), rgba(37, 99, 235, 0.2));
-    animation-delay: -2s;
-  }
-
-  .hero-orb-3 {
-    bottom: 5rem;
-    left: 25%;
-    width: 12rem;
-    height: 12rem;
-    background: linear-gradient(to top right, rgba(15, 183, 154, 0.25), rgba(37, 99, 235, 0.2));
-    filter: blur(32px);
-    animation-delay: -4s;
-  }
-
-  .hero-orb-4 {
-    bottom: -2.5rem;
-    right: 25%;
-    width: 16rem;
-    height: 16rem;
-    background: linear-gradient(to top left, rgba(255, 138, 76, 0.25), rgba(15, 183, 154, 0.2));
-    animation-delay: -3s;
-  }
-
-  .hero-orb-center {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(37, 99, 235, 0.15), transparent 70%);
-    filter: blur(32px);
-    animation: none;
-  }
-
-  /* Dark mode orbs */
-  :global(.dark) .hero-orb-1 {
-    background: linear-gradient(to bottom right, rgba(96, 165, 250, 0.45), rgba(52, 211, 153, 0.35));
-  }
-
-  :global(.dark) .hero-orb-2 {
-    background: linear-gradient(to bottom left, rgba(253, 186, 116, 0.35), rgba(96, 165, 250, 0.25));
-  }
-
-  :global(.dark) .hero-orb-3 {
-    background: linear-gradient(to top right, rgba(52, 211, 153, 0.3), rgba(96, 165, 250, 0.25));
-  }
-
-  :global(.dark) .hero-orb-4 {
-    background: linear-gradient(to top left, rgba(253, 186, 116, 0.3), rgba(52, 211, 153, 0.25));
-  }
-
-  :global(.dark) .hero-orb-center {
-    background: radial-gradient(circle, rgba(96, 165, 250, 0.2), transparent 70%);
-  }
-
-  /* Grid pattern */
-  .hero-grid {
-    opacity: 0.03;
-    background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0);
-    background-size: 40px 40px;
-  }
-
-  :global(.dark) .hero-grid {
-    opacity: 0.05;
-  }
-
-  /* Ripple effect - multiple origins */
-  .ripple-origin {
-    position: absolute;
-    width: 0;
-    height: 0;
-  }
-
-  .ripple-origin-1 {
-    top: 25%;
-    left: 20%;
-    animation: origin-fade 12s ease-in-out infinite;
-  }
-
-  .ripple-origin-2 {
-    top: 65%;
-    right: 15%;
-    left: auto;
-    animation: origin-fade 12s ease-in-out infinite;
-    animation-delay: -4s;
-  }
-
-  .ripple-origin-3 {
-    top: 45%;
-    left: 55%;
-    animation: origin-fade 12s ease-in-out infinite;
-    animation-delay: -8s;
-  }
-
-  .hero-ripple {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%) scale(0);
-    width: min(600px, 70vw);
-    height: min(600px, 70vw);
-    border-radius: 50%;
-    border: 2px solid rgba(37, 99, 235, 0.4);
-    box-shadow:
-      0 0 20px rgba(37, 99, 235, 0.2),
-      inset 0 0 20px rgba(37, 99, 235, 0.1);
-    animation: ripple-expand 6s ease-out infinite;
-  }
-
-  .hero-ripple-a {
-    animation-delay: 0s;
-  }
-
-  .hero-ripple-b {
-    animation-delay: 3s;
-    border-color: rgba(15, 183, 154, 0.35);
-    box-shadow:
-      0 0 20px rgba(15, 183, 154, 0.2),
-      inset 0 0 20px rgba(15, 183, 154, 0.1);
-  }
-
-  /* Stagger each origin's ripples differently */
-  .ripple-origin-1 .hero-ripple-a {
-    animation-delay: 0s;
-  }
-  .ripple-origin-1 .hero-ripple-b {
-    animation-delay: 3s;
-  }
-  .ripple-origin-2 .hero-ripple-a {
-    animation-delay: 2s;
-  }
-  .ripple-origin-2 .hero-ripple-b {
-    animation-delay: 5s;
-  }
-  .ripple-origin-3 .hero-ripple-a {
-    animation-delay: 4s;
-  }
-  .ripple-origin-3 .hero-ripple-b {
-    animation-delay: 1s;
-  }
-
-  :global(.dark) .hero-ripple {
-    border-color: rgba(96, 165, 250, 0.5);
-    box-shadow:
-      0 0 25px rgba(96, 165, 250, 0.3),
-      inset 0 0 25px rgba(96, 165, 250, 0.15);
-  }
-
-  :global(.dark) .hero-ripple-b {
-    border-color: rgba(52, 211, 153, 0.45);
-    box-shadow:
-      0 0 25px rgba(52, 211, 153, 0.3),
-      inset 0 0 25px rgba(52, 211, 153, 0.15);
-  }
-
-  @keyframes ripple-expand {
-    0% {
-      transform: translate(-50%, -50%) scale(0);
-      opacity: 1;
-    }
-    100% {
-      transform: translate(-50%, -50%) scale(2);
-      opacity: 0;
-    }
-  }
-
-  @keyframes origin-fade {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.3;
-    }
-  }
-
   /* Tagline badge */
   .hero-tagline {
     display: inline-block;
@@ -435,32 +200,4 @@ const imageSource =
     opacity: 0.6;
   }
 
-  /* Bottom fade */
-  .hero-bottom-fade {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 8rem;
-    background: linear-gradient(to top, rgb(255, 255, 255), transparent);
-    pointer-events: none;
-  }
-
-  :global(.dark) .hero-bottom-fade {
-    background: linear-gradient(to top, rgb(7, 17, 31), transparent);
-  }
-
-  /* Float animation */
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    33% {
-      transform: translateY(-20px) rotate(2deg);
-    }
-    66% {
-      transform: translateY(10px) rotate(-1deg);
-    }
-  }
 </style>

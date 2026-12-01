@@ -1,0 +1,119 @@
+---
+import { Icon } from 'astro-icon/components';
+import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
+import { getPortfolio } from '~/data/portfolio';
+
+interface Props { locale: 'en' | 'cn' }
+const { locale } = Astro.props;
+const portfolio = getPortfolio(locale);
+const copy = {
+  en: {
+    focus: 'Open source · AI · Public goods',
+    title: ['Where Innovation', 'Flows Open'],
+    intro: 'Upstream Labs brings researchers, maintainers, and companies together to build open-source software that communities can rely on.',
+    featured: 'Featured projects', browse: 'Explore the projects', join: 'Join our programs',
+    projects: 'Open-source projects', stars: 'Combined GitHub stars',
+    infrastructure: 'More infrastructure projects', applications: 'More application projects', directory: 'View the full project directory',
+    mission: 'How we support open source',
+    work: [
+      ['Build', 'We help maintainers develop Rust libraries, AI runtimes, and robotics tools that other projects can build on.'],
+      ['Connect', 'Through GOSIM, FOSDEM, RustWeek, and GSoC, we connect developers with researchers, mentors, and peers.'],
+      ['Sustain', 'Training, consulting, and long-term partnerships help maintainers keep their projects running.'],
+    ],
+    contact: 'Upstream to Origin, All Commits Return', invitation: 'Developing an open-source project or interested in supporting one?', action: 'Get in touch',
+  },
+  cn: {
+    focus: '开源 · AI · 公共产品',
+    title: ['让创新', '开放流动'],
+    intro: 'Upstream Labs 连接研究者、项目维护者和企业，一起开发社区能够长期依赖的开源软件。',
+    featured: '近期重点项目', browse: '浏览项目', join: '加入我们的项目',
+    projects: '个开源项目', stars: '累计 GitHub Stars',
+    infrastructure: '更多基础设施项目', applications: '更多应用项目', directory: '查看完整项目目录',
+    mission: '我们如何支持开源',
+    work: [
+      ['构建', '我们与维护者一起开发 Rust 库、AI 运行时和机器人工具，让其他项目能在这些技术上继续构建。'],
+      ['连接', '通过 GOSIM、FOSDEM、RustWeek 和 GSoC，我们让开发者有机会认识研究者、导师和同行。'],
+      ['持续', '通过培训、咨询及长期合作，帮助维护者获得持续运营项目所需的支持。'],
+    ],
+    contact: '溯本铸源，万变更新', invitation: '正在开发开源项目，或希望支持其中一个项目？', action: '联系我们',
+  },
+}[locale];
+
+const groups = [
+  { id: 'latest-projects', title: copy.featured, items: portfolio.featured },
+  { id: 'infrastructure', title: copy.infrastructure, items: portfolio.more.infrastructure },
+  { id: 'applications', title: copy.applications, items: portfolio.more.applications },
+];
+---
+
+<div class="reading-width home">
+  <section class="intro" aria-labelledby="home-title">
+    <div>
+      <p class="focus">{copy.focus}</p>
+      <h1 id="home-title">{copy.title[0]}<span class="text-gradient">{copy.title[1]}</span></h1>
+    </div>
+    <div class="intro-copy">
+      <p>{copy.intro}</p>
+      <div class="actions">
+        <a class="btn-primary" href="#latest-projects">{copy.browse}<Icon name="tabler:arrow-down" aria-hidden="true" class="size-4" /></a>
+        <a class="inline-link" href={`/${locale}/contact/`}>{copy.join}</a>
+      </div>
+    </div>
+    <dl class="metrics">
+      <div><dt>{copy.projects}</dt><dd>{portfolio.infrastructure.length + portfolio.applications.length}</dd></div>
+      <div><dt>{copy.stars}</dt><dd>15k+</dd></div>
+    </dl>
+  </section>
+
+  <div class="portfolio">
+    {groups.map(({ id, title, items }, index) => (
+      <ProjectDirectory {id} {title} featured={index === 0} items={items.map((item) => ({ ...item, description: item.summary }))} />
+    ))}
+    <a class="inline-link directory-link" href={`/${locale}/projects/`}>{copy.directory}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a>
+  </div>
+
+  <section id="mission" class="mission" aria-labelledby="mission-heading">
+    <h2 id="mission-heading">{copy.mission}</h2>
+    <dl>{copy.work.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+  </section>
+
+  <section class="join" aria-labelledby="join-heading">
+    <div><h2 id="join-heading">{copy.contact}</h2><p>{copy.invitation}</p></div>
+    <a class="btn-primary" href={`/${locale}/contact/`}>{copy.action}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a>
+  </section>
+</div>
+
+<style>
+  .home { --chapter-gap: clamp(4.5rem, 9vw, 8rem); }
+  .intro { padding-block: clamp(8.75rem, 15vw, 13rem) var(--chapter-gap); }
+  .focus { margin-bottom: 1.3rem; font-size: 0.82rem; font-weight: 700; color: var(--aw-color-primary); letter-spacing: 0.07em; text-transform: uppercase; }
+  h1 { color: var(--aw-color-text-heading); font: 720 clamp(2.8rem, 6vw, 5rem)/1.02 var(--aw-font-heading); letter-spacing: -0.058em; }
+  h1 span { display: block; width: fit-content; }
+  :global(html[lang^='zh']) h1 { letter-spacing: -0.025em; line-height: 1.13; }
+  .intro-copy { margin-top: 1.65rem; max-width: 38rem; }
+  .intro-copy p { color: var(--aw-color-text-default); font-size: clamp(1.06rem, 1.55vw, 1.3rem); line-height: 1.65; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.6rem; margin-top: 1.6rem; }
+  .btn-primary, .inline-link { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .inline-link { min-height: 2.75rem; font-size: 0.94rem; font-weight: 650; color: var(--aw-color-primary); text-underline-offset: 0.25em; }
+  .inline-link:hover, .inline-link:focus-visible { text-decoration: underline; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 1.3rem 2.8rem; margin-top: clamp(2rem, 4vw, 3.2rem); }
+  .metrics div { display: grid; gap: 0.22rem; }
+  .metrics dd { grid-row: 1; font-size: 1.75rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.045em; }
+  .metrics dt { font-size: 0.875rem; }
+  .directory-link { margin-top: 2rem; }
+  .mission, .join { margin-top: var(--chapter-gap); scroll-margin-top: 7rem; }
+  .mission h2, .join h2 { font: 650 clamp(2rem, 3.8vw, 3rem)/1.13 var(--aw-font-heading); letter-spacing: -0.045em; text-wrap: balance; }
+  .mission dl { display: grid; gap: 1.8rem 3rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
+  .mission dt { font-size: 1.25rem; font-weight: 700; }
+  .mission dd, .join p { max-width: 49ch; margin-top: 0.65rem; line-height: 1.7; }
+  .join { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; padding-bottom: var(--chapter-gap); }
+  .join .btn-primary { align-self: center; }
+  @media (min-width: 48rem) {
+    .mission dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 58rem) {
+    .intro { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: clamp(2.5rem, 6vw, 6rem); }
+    .intro-copy { margin-top: 1.5rem; }
+    .metrics { grid-column: 1 / -1; }
+  }
+</style>

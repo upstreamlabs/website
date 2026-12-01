@@ -135,10 +135,12 @@ export interface Stat {
 }
 
 export interface Item {
+  id?: string;
   title?: string;
   description?: string;
   icon?: string;
   classes?: Record<string, string>;
+  links?: Array<{ text: string; href: string }>;
   callToAction?: CallToAction;
   image?: Image;
 }

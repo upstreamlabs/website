@@ -2,6 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One background for the full document, including the navigation and footer. */
+.site-canvas {
+  --canvas-blue: rgb(58 117 222 / 0.10);
+  --canvas-mint: rgb(30 173 150 / 0.08);
+  --canvas-warm: rgb(255 155 96 / 0.07);
+  background-image:
+    radial-gradient(ellipse 70rem 50rem at 8% 0%, var(--canvas-blue), transparent 78%),
+    radial-gradient(ellipse 54rem 58rem at 100% 22%, var(--canvas-mint), transparent 80%),
+    radial-gradient(ellipse 68rem 56rem at 0% 65%, var(--canvas-blue), transparent 80%),
+    radial-gradient(ellipse 62rem 40rem at 90% 100%, var(--canvas-warm), transparent 82%);
+  background-repeat: no-repeat;
+}
+
+.dark .site-canvas {
+  --canvas-blue: rgb(61 116 199 / 0.14);
+  --canvas-mint: rgb(32 135 132 / 0.09);
+  --canvas-warm: rgb(187 115 71 / 0.07);
+}
+
+.reading-width {
+  width: calc(100% - 2 * clamp(1.5rem, 5vw, 4.5rem));
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 @layer utilities {
   .bg-page {
     background-color: var(--aw-color-bg-page);
@@ -19,177 +48,12 @@
     color: var(--aw-color-text-muted);
   }
 
-  /* Hero section gradient backgrounds */
-  .hero-gradient {
-    position: relative;
-  }
-
-  .hero-gradient::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 100% 60% at 50% -15%, rgba(37, 99, 235, 0.18), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 90% 30%, rgba(255, 138, 76, 0.14), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 10% 60%, rgba(15, 183, 154, 0.12), transparent 50%),
-      radial-gradient(ellipse 50% 35% at 70% 80%, rgba(96, 165, 250, 0.1), transparent 45%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .dark .hero-gradient::before {
-    background:
-      radial-gradient(ellipse 100% 60% at 50% -15%, rgba(96, 165, 250, 0.28), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 90% 30%, rgba(253, 186, 116, 0.18), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 10% 60%, rgba(52, 211, 153, 0.16), transparent 50%),
-      radial-gradient(ellipse 50% 35% at 70% 80%, rgba(125, 211, 252, 0.12), transparent 45%);
-  }
-
-  /* CTA section gradient */
-  .cta-gradient {
-    background:
-      linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(15, 183, 154, 0.06) 50%, rgba(255, 138, 76, 0.08) 100%),
-      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(37, 99, 235, 0.1), transparent 50%),
-      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255, 138, 76, 0.08), transparent 45%),
-      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(15, 183, 154, 0.06), transparent 40%);
-  }
-
-  .dark .cta-gradient {
-    background:
-      linear-gradient(135deg, rgba(96, 165, 250, 0.15) 0%, rgba(52, 211, 153, 0.1) 50%, rgba(253, 186, 116, 0.12) 100%),
-      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(96, 165, 250, 0.14), transparent 50%),
-      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(253, 186, 116, 0.1), transparent 45%),
-      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(52, 211, 153, 0.08), transparent 40%);
-  }
-
   /* Text gradient utility */
   .text-gradient {
     background: linear-gradient(135deg, var(--aw-gradient-start), var(--aw-gradient-end));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-  }
-
-  /* Section Background Style 1: Azure Glow - with flowing curves */
-  .section-bg-azure-glow {
-  }
-  .section-bg-azure-glow::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 120% 80% at 10% -10%, rgba(37, 99, 235, 0.22), transparent 55%),
-      radial-gradient(ellipse 80% 60% at 95% 20%, rgba(96, 165, 250, 0.15), transparent 50%),
-      radial-gradient(ellipse 70% 50% at 80% 90%, rgba(15, 183, 154, 0.12), transparent 50%),
-      radial-gradient(ellipse 50% 40% at 5% 70%, rgba(147, 197, 253, 0.14), transparent 45%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .section-bg-azure-glow::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M-50 150 Q300 50 600 200 T1250 120' fill='none' stroke='rgba(37,99,235,0.12)' stroke-width='1.5'/%3E%3Cpath d='M-50 350 Q400 250 700 400 T1250 300' fill='none' stroke='rgba(96,165,250,0.10)' stroke-width='1'/%3E%3Cpath d='M-50 550 Q350 450 650 570 T1250 500' fill='none' stroke='rgba(15,183,154,0.09)' stroke-width='1'/%3E%3C/svg%3E");
-    background-size: 100% 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 1;
-  }
-  .dark .section-bg-azure-glow::before {
-    background:
-      radial-gradient(ellipse 120% 80% at 10% -10%, rgba(96, 165, 250, 0.28), transparent 55%),
-      radial-gradient(ellipse 80% 60% at 95% 20%, rgba(125, 211, 252, 0.18), transparent 50%),
-      radial-gradient(ellipse 70% 50% at 80% 90%, rgba(52, 211, 153, 0.16), transparent 50%),
-      radial-gradient(ellipse 50% 40% at 5% 70%, rgba(147, 197, 253, 0.14), transparent 45%);
-  }
-  .dark .section-bg-azure-glow::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M-50 150 Q300 50 600 200 T1250 120' fill='none' stroke='rgba(96,165,250,0.18)' stroke-width='1.5'/%3E%3Cpath d='M-50 350 Q400 250 700 400 T1250 300' fill='none' stroke='rgba(125,211,252,0.14)' stroke-width='1'/%3E%3Cpath d='M-50 550 Q350 450 650 570 T1250 500' fill='none' stroke='rgba(52,211,153,0.12)' stroke-width='1'/%3E%3C/svg%3E");
-  }
-
-  /* Section Background Style 2: Gold Accent - with arc patterns */
-  .section-bg-gold-accent {
-  }
-  .section-bg-gold-accent::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 100% 80% at 80% 0%, rgba(255, 138, 76, 0.25), transparent 55%),
-      radial-gradient(ellipse 80% 60% at 10% 90%, rgba(255, 176, 120, 0.18), transparent 50%),
-      radial-gradient(ellipse 60% 40% at 90% 70%, rgba(253, 186, 116, 0.15), transparent 45%),
-      radial-gradient(ellipse 50% 35% at 20% 30%, rgba(255, 154, 90, 0.12), transparent 40%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .section-bg-gold-accent::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Ccircle cx='100' cy='100' r='180' fill='none' stroke='rgba(255,138,76,0.12)' stroke-width='1.5'/%3E%3Ccircle cx='1100' cy='700' r='220' fill='none' stroke='rgba(249,115,22,0.10)' stroke-width='1'/%3E%3Ccircle cx='600' cy='400' r='150' fill='none' stroke='rgba(253,186,116,0.08)' stroke-width='1'/%3E%3C/svg%3E");
-    background-size: 100% 100%;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 1;
-  }
-  .dark .section-bg-gold-accent::before {
-    background:
-      radial-gradient(ellipse 100% 80% at 80% 0%, rgba(253, 186, 116, 0.28), transparent 55%),
-      radial-gradient(ellipse 80% 60% at 10% 90%, rgba(255, 176, 120, 0.2), transparent 50%),
-      radial-gradient(ellipse 60% 40% at 90% 70%, rgba(255, 221, 181, 0.16), transparent 45%),
-      radial-gradient(ellipse 50% 35% at 20% 30%, rgba(255, 154, 90, 0.14), transparent 40%);
-  }
-  .dark .section-bg-gold-accent::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Ccircle cx='100' cy='100' r='180' fill='none' stroke='rgba(253,186,116,0.18)' stroke-width='1.5'/%3E%3Ccircle cx='1100' cy='700' r='220' fill='none' stroke='rgba(255,154,90,0.14)' stroke-width='1'/%3E%3Ccircle cx='600' cy='400' r='150' fill='none' stroke='rgba(255,221,181,0.12)' stroke-width='1'/%3E%3C/svg%3E");
-  }
-
-  /* Section Background Style 3: Aqua Flow (for Content #2) */
-  .section-bg-aqua-flow {
-    position: relative;
-  }
-  .section-bg-aqua-flow::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 100% 60% at 50% 100%, rgba(15, 183, 154, 0.18), transparent 55%),
-      radial-gradient(ellipse 60% 50% at 0% 20%, rgba(37, 99, 235, 0.14), transparent 50%),
-      radial-gradient(ellipse 50% 40% at 100% 40%, rgba(255, 138, 76, 0.1), transparent 45%),
-      radial-gradient(ellipse 80% 30% at 60% 0%, rgba(147, 197, 253, 0.12), transparent 40%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .dark .section-bg-aqua-flow::before {
-    background:
-      radial-gradient(ellipse 100% 60% at 50% 100%, rgba(52, 211, 153, 0.22), transparent 55%),
-      radial-gradient(ellipse 60% 50% at 0% 20%, rgba(96, 165, 250, 0.18), transparent 50%),
-      radial-gradient(ellipse 50% 40% at 100% 40%, rgba(253, 186, 116, 0.12), transparent 45%),
-      radial-gradient(ellipse 80% 30% at 60% 0%, rgba(125, 211, 252, 0.14), transparent 40%);
-  }
-
-  /* Section Background Style 4: Tri-Color Convergence (for Stats) */
-  .section-bg-tri-color {
-    position: relative;
-  }
-  .section-bg-tri-color::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 60% at 5% 50%, rgba(37, 99, 235, 0.16), transparent 50%),
-      radial-gradient(ellipse 50% 50% at 50% 30%, rgba(255, 138, 76, 0.14), transparent 45%),
-      radial-gradient(ellipse 60% 60% at 95% 50%, rgba(15, 183, 154, 0.16), transparent 50%),
-      radial-gradient(ellipse 40% 40% at 30% 80%, rgba(147, 197, 253, 0.1), transparent 40%),
-      radial-gradient(ellipse 40% 40% at 70% 80%, rgba(255, 176, 120, 0.08), transparent 40%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .dark .section-bg-tri-color::before {
-    background:
-      radial-gradient(ellipse 60% 60% at 5% 50%, rgba(96, 165, 250, 0.22), transparent 50%),
-      radial-gradient(ellipse 50% 50% at 50% 30%, rgba(253, 186, 116, 0.16), transparent 45%),
-      radial-gradient(ellipse 60% 60% at 95% 50%, rgba(52, 211, 153, 0.22), transparent 50%),
-      radial-gradient(ellipse 40% 40% at 30% 80%, rgba(125, 211, 252, 0.12), transparent 40%),
-      radial-gradient(ellipse 40% 40% at 70% 80%, rgba(255, 176, 120, 0.1), transparent 40%);
   }
 
   /* Timeline gradient connector */

@@ -23,17 +23,9 @@ const {
     {
       stats &&
         stats.map(({ amount, title, icon }) => (
-          <div class="p-6 md:p-8 rounded-[28px] text-center
-                      bg-white/80 dark:bg-ink-800/70 backdrop-blur-sm
-                      border border-azure-100/30 dark:border-azure-800/20
-                      shadow-[0_8px_30px_rgba(43,116,255,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.2)]
-                      transition-all duration-300 ease-out
-                      hover:shadow-[0_16px_40px_rgba(43,116,255,0.10)] hover:-translate-y-1
-                      dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.35)]
-                      intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade intersect-quarter">
+          <div class="py-2 text-center">
             {icon && (
-              <div class="flex items-center justify-center mx-auto mb-4 w-14 h-14 rounded-full
-                          bg-gradient-to-br from-azure-500 to-aqua-500 text-white shadow-md">
+              <div class="mb-3 flex justify-center text-secondary">
                 <Icon name={icon} class="w-7 h-7" />
               </div>
             )}
