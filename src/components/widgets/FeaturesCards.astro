@@ -31,7 +31,12 @@ const columnClasses: Record<number, string> = {
   {visual && <div class="mb-10 md:mb-16" set:html={visual} />}
   {items.length > 0 && (
     <div class={twMerge('grid gap-x-12 gap-y-9 lg:gap-x-16 lg:gap-y-12', columnClasses[columns], itemClasses?.container)}>
-      {items.map((item) => <FeatureItem {item} {defaultIcon} classes={itemClasses} />)}
+      {items.map(async (item) => item.id && Astro.slots.has(item.id) ? (
+        <div class="min-w-0">
+          <FeatureItem {item} {defaultIcon} classes={itemClasses} />
+          <Fragment set:html={await Astro.slots.render(item.id)} />
+        </div>
+      ) : <FeatureItem {item} {defaultIcon} classes={itemClasses} />)}
     </div>
   )}
 </WidgetWrapper>

@@ -1,8 +1,12 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
+import CopyEmail from '~/components/ui/CopyEmail.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
 
+const email = 'info@upstreamlabs.org';
+const camp = 'https://camp.upstreamlabs.org';
+// TODO(A1/C5): Add the official GitHub organization once its URL is confirmed.
 const metadata = {
   title: '联系我们',
 };
@@ -11,7 +15,9 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="联系方式" title="与我们联系！" subtitle="我们很高兴收到您的来信。无论您是想加入我们的项目、成为导师，还是探索合作机会。" />
+  <HeroText tagline="联系方式" title="与我们联系！">
+    <Fragment slot="subtitle">我们很高兴收到您的来信。无论您是想<a href={camp} class="underline underline-offset-4 focus-visible:outline">加入我们的项目</a>、成为导师，还是探索合作机会。</Fragment>
+  </HeroText>
 
   <!-- FeaturesCards Widget ************** -->
 
@@ -23,32 +29,41 @@ const metadata = {
         title: '项目申请',
         description: '有兴趣加入 Upstream 训练营或提交项目进行孵化。',
         icon: 'tabler:rocket',
+        href: camp,
       },
       {
         title: '成为导师',
         description: '与下一代开源建设者和创作者分享您的专业知识。',
         icon: 'tabler:users',
+        href: `mailto:${email}?subject=Mentoring`,
       },
       {
         title: '合作机会',
         description: '为您的组织或项目探索合作机会。',
         icon: 'tabler:heart-handshake',
+        href: `mailto:${email}?subject=Partnership`,
       },
       {
         title: '媒体咨询',
         description: '关于 Upstream Labs 及我们倡议的新闻和媒体相关问题。',
         icon: 'tabler:news',
+        href: `mailto:${email}?subject=Media%20inquiry`,
       },
       {
         title: '电子邮件',
-        description: 'info@upstreamlabs.org',
+        id: 'email',
+        description: email,
         icon: 'tabler:mail',
+        href: `mailto:${email}`,
       },
       {
         title: '社交媒体',
         description: '在 X (Twitter) 上关注我们',
         icon: 'tabler:brand-x',
+        href: 'https://x.com/UpstreamLabs_X',
       },
     ]}
-  />
+  >
+    <CopyEmail slot="email" email={email} locale="cn" />
+  </FeaturesCards>
 </Layout>

@@ -1,0 +1,33 @@
+---
+interface Props { email: string; locale: 'en' | 'cn' }
+const { email, locale } = Astro.props;
+const labels = locale === 'cn'
+  ? { copy: '复制邮箱', success: '已复制邮箱', error: '请选中邮箱地址并复制。' }
+  : { copy: 'Copy email', success: 'Email copied', error: 'Select the email address to copy it.' };
+---
+
+<copy-email class="mt-1 flex flex-wrap items-center gap-x-3 text-sm">
+  <button type="button" data-email={email} data-success={labels.success} data-error={labels.error}
+    class="min-h-11 rounded px-2 font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+    {labels.copy}
+  </button>
+  <span role="status"></span>
+</copy-email>
+
+<script>
+  class CopyEmail extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      const status = this.querySelector('[role="status"]')!;
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.email!);
+          status.textContent = button.dataset.success!;
+        } catch {
+          status.textContent = button.dataset.error!;
+        }
+      };
+    }
+  }
+  if (!customElements.get('copy-email')) customElements.define('copy-email', CopyEmail);
+</script>

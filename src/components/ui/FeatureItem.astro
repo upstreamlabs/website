@@ -10,12 +10,12 @@ interface Props {
 }
 
 const { item, defaultIcon, classes = {} } = Astro.props;
-const { id, title, description, icon = defaultIcon, image, links, callToAction, classes: itemClasses = {} } = item;
+const { id, href, title, description, icon = defaultIcon, image, links, callToAction, classes: itemClasses = {} } = item;
 const project = Boolean(image && links?.length);
 const actionTarget = callToAction?.target ?? (String(callToAction?.href ?? '').startsWith('http') ? '_blank' : undefined);
 ---
 
-<article id={id} class={twMerge('feature', project && 'project', classes.panel, itemClasses.panel)}>
+<article id={id} class={twMerge('feature', href && 'linked-feature', project && 'project', classes.panel, itemClasses.panel)}>
   <header>
     {image ? (
       <span class="project-mark" data-project={id}>
@@ -24,7 +24,9 @@ const actionTarget = callToAction?.target ?? (String(callToAction?.href ?? '').s
     ) : icon && (
       <Icon name={icon} aria-hidden="true" class={twMerge('size-6 shrink-0 text-secondary dark:text-azure-300', classes.icon, itemClasses.icon)} />
     )}
-    {title && <h3 class={twMerge(id === 'rapier' && 'sr-only', classes.title, itemClasses.title)}>{title}</h3>}
+    {title && <h3 class={twMerge(id === 'rapier' && 'sr-only', classes.title, itemClasses.title)}>
+      {href ? <a class="card-link" href={href}>{title}</a> : title}
+    </h3>}
   </header>
   {description && <p class={twMerge(classes.description, itemClasses.description)} set:html={description} />}
   {links && (
@@ -45,6 +47,11 @@ const actionTarget = callToAction?.target ?? (String(callToAction?.href ?? '').s
 
 <style>
   .feature { min-width: 0; scroll-margin-top: 7rem; }
+  .linked-feature { position: relative; padding: 1.2rem; border: 1px solid rgb(128 148 175 / 40%); border-radius: 1rem; }
+  .linked-feature p { overflow-wrap: anywhere; }
+  .card-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
+  .card-link:hover, .card-link:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
+  .card-link:focus-visible::after { outline: 3px solid var(--aw-color-primary); outline-offset: 3px; }
   header { display: flex; gap: 0.9rem; align-items: center; }
   h3 { color: var(--aw-color-text-heading); font-size: 1.35rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; }
   p { margin-top: 0.9rem; max-width: 61ch; color: rgb(65 80 102); line-height: 1.68; }
