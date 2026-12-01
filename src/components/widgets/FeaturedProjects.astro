@@ -1,0 +1,55 @@
+---
+import { Icon } from 'astro-icon/components';
+import ProjectCard from '~/components/ui/ProjectCard.astro';
+import type { PortfolioProject } from '~/data/portfolio';
+import { getStars } from '~/data/github-stars';
+
+interface Props { items: PortfolioProject[]; title: string; directory: string; locale: 'en' | 'cn' }
+const { items, title, directory, locale } = Astro.props;
+const stars = await Promise.all(items.map(item => getStars(item.repo)));
+---
+
+<section id="latest-projects" aria-labelledby="latest-projects-heading">
+  <header>
+    <h2 id="latest-projects-heading">{title}</h2>
+    <a class="directory-link" href={`/${locale}/projects/`}>{directory}<Icon name="tabler:arrow-right" aria-hidden="true" /></a>
+  </header>
+  <fieldset>
+    <legend class="sr-only">{title}</legend>
+    <div class="choices" style={`--project-count: ${items.length}`}>
+      {items.map((project, i) => (
+        <Fragment>
+          <label class="choice">
+            <input class="sr-only" type="radio" name="featured-project" checked={i === 0} aria-controls={`featured-${project.id}`} />
+            <span>{project.title}</span>
+          </label>
+          <div class="selection" id={`featured-${project.id}`}>
+            <ProjectCard {project} stars={stars[i]} compact />
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  </fieldset>
+</section>
+
+<style>
+  section { scroll-margin-top: 7rem; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 2rem; margin-bottom: clamp(1.1rem, 3vw, 2rem); }
+  h2 { font: 680 clamp(1.85rem, 3.5vw, 2.7rem)/1.12 var(--aw-font-heading); letter-spacing: -.04em; }
+  .directory-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .94rem; font-weight: 650; color: var(--aw-color-primary); }
+  .directory-link:hover, .directory-link:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+  .directory-link svg { width: 1em; height: 1em; }
+  fieldset { min-width: 0; }
+  .choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .2rem .65rem; }
+  .choice { position: relative; display: flex; align-items: center; min-height: 44px; padding: .45rem .6rem; border-bottom: 1px solid color-mix(in srgb,currentColor 16%,transparent); color: var(--aw-color-text-muted); font-weight: 600; cursor: pointer; }
+  .choice:hover, .choice:has(:checked) { color: var(--aw-color-primary); }
+  .choice:has(:checked) { border-color: currentColor; background: color-mix(in srgb, currentColor 5%, transparent); }
+  .choice:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  .selection { display: none; grid-column: 1/-1; order: 1; margin-top: 1rem; min-width: 0; }
+  .choice:has(:checked) + .selection { display: block; }
+  @media (min-width: 44rem) {
+    .choices { grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr); grid-template-rows: repeat(var(--project-count),auto); gap: 0 clamp(2.5rem,7vw,6rem); }
+    .choice { grid-column: 1; padding-inline: 1rem; }
+    .selection { grid-column: 2; grid-row: 1/-1; margin: 0; }
+  }
+</style>

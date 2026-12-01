@@ -80,7 +80,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 | Header | Logo stays exactly as it is; a small droplet marks the current page | B2 |
 | Hero | A decorative halftone river spans the hero background; "Flows Open" blue → teal | C1, A3 |
 | Metrics | One stats set, counts up once | C2 |
-| Projects | Six cards with ripple on the logo tile; other six as chips | C3 |
+| Projects | Six featured projects selectable by name, one card visible at a time; link to the full directory | C3 |
 | Mission | Build → Connect → Sustain as a water cycle | C4 |
 | Join | Deep-water panel, rising droplets, idle ring on the button | C5 |
 | Footer | Wave edge into the deep pool; add GitHub | C5, A2 |
@@ -105,7 +105,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 
 #### A2 · One container
 - **Files:** `src/components/widgets/HeaderNew.astro`, `src/components/widgets/Footer.astro`, `src/assets/styles/tailwind.css`
-- **Change:** header row, `main` and footer all use `.reading-width` (`width: calc(100% - 2 * clamp(1.5rem, 5vw, 4.5rem)); max-width: 68rem; margin-inline: auto`). In `Footer.astro` replace `max-w-7xl mx-auto px-4 sm:px-6` with `reading-width`, and remove `lg:text-center` / `lg:justify-center` from the logo column.
+- **Change:** header row, `main` and footer all use `.reading-width` (`width: calc(100% - 2 * clamp(1.5rem, 5vw, 4.5rem)); max-width: min(64rem, 1088px); margin-inline: auto`). In `Footer.astro` replace `max-w-7xl mx-auto px-4 sm:px-6` with `reading-width`, and remove `lg:text-center` / `lg:justify-center` from the logo column.
 - **Note:** only the containers change. `Logo.astro` is not edited, so the logo keeps the spacing it has inside its own box today.
 - **Done when:** header row, content, first footer column and copyright share one left edge (±1px) at 375, 1024 and 1440px; right edges of the Join button and the last footer item also line up.
 
@@ -387,7 +387,7 @@ if (!reduce) {
 
 #### C3 · Project cards
 - **Files:** new `src/components/ui/ProjectCard.astro`, `src/components/widgets/ProjectDirectory.astro`, `src/components/ui/FeatureItem.astro` (remove project/Rapier special cases), `src/data/portfolio.ts`, new `src/data/github-stars.ts`
-- **Change:** Home: the 6 featured projects as cards (3 columns ≥ 760px, 1 below) + the other 6 as droplet chips linking to `/projects#<id>`. `portfolio.ts` gains `id`, `repo` (main repo for org URLs like `octos-org`, `hagency-org`), `tags` (from each project's own description, e.g. Dora: Robotics, Rust, ROS 2), and build-time `stars`. Get a square Rapier mark instead of the wordmark image.
+- **Change:** Home: show all six featured project names in editorial order, with one project card visible at a time. Use native radio selection and link to the complete Projects directory. `portfolio.ts` gains `id`, `repo` (main repo for org URLs like `octos-org`, `hagency-org`), `tags` (from each project's own description, e.g. Dora: Robotics, Rust, ROS 2), and build-time `stars`. Get a square Rapier mark instead of the wordmark image.
 - **Code:**
 
 ```astro
@@ -569,6 +569,12 @@ export async function getStars(repo: string, fallback = 0) {
 - **Touch:** targets ≥ 44px; hover effects also on `:focus-visible`.
 - **The logo is off limits:** no edits to `Logo.astro`, `upstream-white-logo.svg`, the favicons or the logo's dark-mode colours.
 - **Both languages:** check every component with CN text lengths.
+
+### Reading layout
+
+- Home pairs the mission diagram with its stage descriptions on desktop. The diagram selects its orientation from its own available width.
+- About focus areas, Programs offerings and FAQ answers use native disclosures. The first topic is expanded on load. Contact actions and the full project directory remain directly available.
+- Legal pages keep the full text visible, with stable section anchors and a local table of contents.
 
 ### QA before merging each phase
 

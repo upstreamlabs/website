@@ -34,11 +34,11 @@ const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。`
   ))}
 </div>
 <style>
-  .mission-cycle { margin-top: 1.5rem; color: var(--aw-color-text-heading); }
+  .mission-cycle { container-type: inline-size; color: var(--aw-color-text-heading); }
   svg { display: block; width: 100%; height: auto; }
   .wide { display: none; }
   .narrow { max-height: 24rem; }
-  @media (min-width: 640px) { .wide { display: block; } .narrow { display: none; } }
+  @container (min-width: 38rem) { .wide { display: block; } .narrow { display: none; } }
   .flow { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 3 8; stroke-linecap: round; }
   circle { fill: var(--water-50); stroke: color-mix(in srgb, var(--aw-color-primary) 55%, transparent); stroke-width: 1.5; }
   :global(.dark) circle { fill: var(--deep-800); }

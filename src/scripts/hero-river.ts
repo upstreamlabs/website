@@ -1,7 +1,9 @@
 type RGB = [number, number, number];
 
-const hex = (h: string): RGB => {
-  const n = parseInt(h.trim().replace('#', ''), 16);
+const readHex = (value: string, fallback: RGB): RGB => {
+  const match = /^#([0-9a-f]{6})$/i.exec(value.trim());
+  if (!match) return fallback;
+  const n = parseInt(match[1], 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 const mix = (a: RGB, b: RGB, k: number) =>
@@ -23,8 +25,9 @@ export function mountRiver(canvas: HTMLCanvasElement) {
   const now = () => motion.matches ? (performance.now() - start) / 1000 : 0;
   const readColors = () => {
     const cs = getComputedStyle(canvas);
-    deep = hex(cs.getPropertyValue('--river-deep'));
-    source = hex(cs.getPropertyValue('--river-source'));
+    const dark = document.documentElement.classList.contains('dark');
+    deep = readHex(cs.getPropertyValue('--river-deep'), dark ? [96, 165, 250] : [37, 99, 235]);
+    source = readHex(cs.getPropertyValue('--river-source'), dark ? [52, 211, 153] : [15, 183, 154]);
     bank = cs.getPropertyValue('--river-bank').trim();
   };
   // The channel sweeps across the lower hero, with a tributary entering from the right.

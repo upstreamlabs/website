@@ -1,7 +1,7 @@
 ---
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Content from '~/components/widgets/Content.astro';
-import Features2 from '~/components/widgets/Features2.astro';
+import TopicList from '~/components/widgets/TopicList.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import Layout from '~/layouts/PageLayout.astro';
@@ -29,10 +29,9 @@ const metadata = {
 
   <!-- Features2 Widget ************** -->
 
-  <Features2
+  <TopicList id="programs"
     title="Our Programs"
     subtitle="Comprehensive support for every stage of your open-source journey"
-    columns={3}
     items={[
       {
         title: 'Training Camps',

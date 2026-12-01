@@ -1,8 +1,7 @@
 ---
-import FAQs from '~/components/widgets/FAQs.astro';
+import TopicList from '~/components/widgets/TopicList.astro';
 import HeroSplash from '~/components/widgets/HeroSplash.astro';
 import Layout from '~/layouts/PageLayout.astro';
-import heroImage from '~/assets/images/hero-image-3.jpg';
 
 const metadata = {
   title: '常见问题',
@@ -12,9 +11,8 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- Hero Widget ******************* -->
 
-  <HeroSplash
+  <HeroSplash compact
     tagline="常见问题"
-    image={heroImage}
   >
     <Fragment slot="title">
       <span class="block">常见</span>
@@ -29,11 +27,10 @@ const metadata = {
 
   <!-- FAQs Widget ******************* -->
 
-  <FAQs
+  <TopicList id="common-questions"
     title="常见问题"
     subtitle="查找关于 Upstream Labs、我们的项目以及我们如何支持开源生态系统的常见问题解答。"
     tagline="常见问题"
-    classes={{ container: 'max-w-4xl' }}
     items={[
       {
         title: '什么是 Upstream Labs？',

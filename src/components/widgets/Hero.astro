@@ -19,13 +19,12 @@ const {
 const image = Astro.props.image;
 ---
 
-<section class="relative md:-mt-[76px] not-prose overflow-hidden z-0" {...id ? { id } : {}}>
+<section class="relative not-prose" {...id ? { id } : {}}>
   {bg && <div class="pointer-events-none absolute inset-0" aria-hidden="true" set:html={bg} />}
 
   <div class="relative">
-    <div class="pt-10 md:pt-[120px] pointer-events-none"></div>
-    <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
+    <div class:list={['program-intro', { illustrated: image }]}>
+      <div class="min-w-0">
         {
           tagline && (
             <p
@@ -53,7 +52,7 @@ const image = Astro.props.image;
           }
           {
             actions && (
-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
+              <div class="flex flex-wrap gap-4">
                 {Array.isArray(actions) ? (
                   actions.map((action) => (
                     <div class="flex w-full sm:w-auto">
@@ -77,9 +76,9 @@ const image = Astro.props.image;
                 <Fragment set:html={image} />
               ) : (
                 <Image
-                  class="mx-auto rounded-xl w-full"
+                  class="program-photo rounded-xl w-full"
                   widths={[400, 768, 1024, 2040]}
-                  sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
+                  sizes="(min-width: 768px) 34vw, 90vw"
                   loading="eager"
                   src={image?.src}
                   alt={image?.alt}
@@ -95,3 +94,12 @@ const image = Astro.props.image;
   </div>
 
 </section>
+
+<style>
+  .program-intro { display: grid; align-items: center; gap: 1.6rem; padding-block: clamp(7.5rem, 11vw, 10rem) var(--section-padding); }
+  .program-intro :global(.program-photo) { aspect-ratio: 16/7; object-fit: cover; }
+  @media (min-width: 48rem) {
+    .illustrated { grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+    .program-intro :global(.program-photo) { aspect-ratio: 4/3; }
+  }
+</style>

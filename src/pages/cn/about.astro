@@ -2,6 +2,7 @@
 import CampRoute from '~/components/water/CampRoute.astro';
 import HeroSplash from '~/components/widgets/HeroSplash.astro';
 import FeaturesCards from '~/components/widgets/FeaturesCards.astro';
+import TopicList from '~/components/widgets/TopicList.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Layout from '~/layouts/PageLayout.astro';
@@ -67,11 +68,10 @@ const metadata = {
 
   <!-- Features Widget *************** -->
 
-  <FeaturesCards
+  <TopicList id="focus-areas"
     title="我们的关注领域"
     tagline="构建数字公共产品"
     subtitle="我们支持多个领域的开源项目，这些项目作为数字公共产品服务社会。"
-    columns={3}
     items={[
       {
         title: 'AI 与机器学习',

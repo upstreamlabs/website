@@ -1,4 +1,5 @@
 ---
+import LegalContents from '~/components/widgets/LegalContents.astro';
 import Layout from '~/layouts/PageLayout.astro';
 
 const metadata = {
@@ -7,7 +8,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="py-16 lg:py-20 max-w-4xl">
+  <section class="legal-document">
     <header class="mb-8">
       <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading">
         Terms of Service
@@ -17,13 +18,14 @@ const metadata = {
       </p>
     </header>
 
-    <div class="prose prose-lg dark:prose-invert max-w-none">
-      <h2>Agreement to Terms</h2>
+    <LegalContents locale="en" />
+    <div class="prose dark:prose-invert">
+      <h2 id="agreement-to-terms">Agreement to Terms</h2>
       <p>
         By accessing or using the Upstream Labs website and participating in our programs, you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not access our services.
       </p>
 
-      <h2>Program Participation</h2>
+      <h2 id="program-participation">Program Participation</h2>
       <h3>Eligibility</h3>
       <p>
         To participate in Upstream Labs programs, you must:
@@ -52,7 +54,7 @@ const metadata = {
         <li>Adhere to open-source principles and community standards</li>
       </ul>
 
-      <h2>Grants and Funding</h2>
+      <h2 id="grants-and-funding">Grants and Funding</h2>
       <p>
         Ecosystem grants are subject to:
       </p>
@@ -67,7 +69,7 @@ const metadata = {
         Grants are awarded at our discretion and may be modified or terminated if program requirements are not met.
       </p>
 
-      <h2>Intellectual Property</h2>
+      <h2 id="intellectual-property">Intellectual Property</h2>
       <h3>Your Content</h3>
       <p>
         You retain ownership of intellectual property rights in projects and content you create. By participating in our programs, you grant us a license to:
@@ -94,7 +96,7 @@ const metadata = {
         All content on the Upstream Labs website, including text, graphics, logos, and images, is our property or that of our licensors and is protected by copyright laws.
       </p>
 
-      <h2>Code of Conduct</h2>
+      <h2 id="code-of-conduct">Code of Conduct</h2>
       <p>
         All participants must:
       </p>
@@ -109,7 +111,7 @@ const metadata = {
         Violations of our code of conduct may result in removal from programs without refund or compensation.
       </p>
 
-      <h2>Termination</h2>
+      <h2 id="termination">Termination</h2>
       <p>
         We reserve the right to:
       </p>
@@ -119,7 +121,7 @@ const metadata = {
         <li>Refuse service to anyone for any reason</li>
       </ul>
 
-      <h2>Disclaimers</h2>
+      <h2 id="disclaimers">Disclaimers</h2>
       <p>
         Our programs and website are provided "as is" without warranties of any kind. We do not guarantee:
       </p>
@@ -131,32 +133,32 @@ const metadata = {
         <li>Continuous availability of programs or services</li>
       </ul>
 
-      <h2>Limitation of Liability</h2>
+      <h2 id="limitation-of-liability">Limitation of Liability</h2>
       <p>
         To the fullest extent permitted by law, Upstream Labs shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your participation in our programs or use of our website.
       </p>
 
-      <h2>Indemnification</h2>
+      <h2 id="indemnification">Indemnification</h2>
       <p>
         You agree to indemnify and hold harmless Upstream Labs, its officers, directors, employees, and partners from any claims, damages, or expenses arising from your violation of these terms or your participation in our programs.
       </p>
 
-      <h2>Third-Party Links</h2>
+      <h2 id="third-party-links">Third-Party Links</h2>
       <p>
         Our website may contain links to third-party websites. We are not responsible for the content, privacy practices, or terms of service of external sites.
       </p>
 
-      <h2>Governing Law</h2>
+      <h2 id="governing-law">Governing Law</h2>
       <p>
         These Terms of Service shall be governed by and construed in accordance with applicable laws, without regard to conflict of law principles.
       </p>
 
-      <h2>Changes to Terms</h2>
+      <h2 id="changes-to-terms">Changes to Terms</h2>
       <p>
         We reserve the right to modify these terms at any time. Continued use of our services after changes constitutes acceptance of the modified terms. Material changes will be communicated to active program participants.
       </p>
 
-      <h2>Contact Information</h2>
+      <h2 id="contact-information">Contact Information</h2>
       <p>
         For questions about these Terms of Service, please contact us at:
       </p>
@@ -165,7 +167,7 @@ const metadata = {
         Email: <a href="mailto:legal@upstreamlabs.org" class="inline-hit-link">legal@upstreamlabs.org</a>
       </p>
 
-      <h2>Severability</h2>
+      <h2 id="severability">Severability</h2>
       <p>
         If any provision of these terms is found to be unenforceable, the remaining provisions shall continue in full force and effect.
       </p>

@@ -2,10 +2,9 @@
 import { Icon } from 'astro-icon/components';
 import JoinPanel from '~/components/widgets/JoinPanel.astro';
 import MissionCycle from '~/components/water/MissionCycle.astro';
-import Droplet from '~/components/water/Droplet.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import HeroRiver from '~/components/widgets/HeroRiver.astro';
-import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
+import FeaturedProjects from './FeaturedProjects.astro';
 import { getPortfolio } from '~/data/portfolio';
 
 interface Props { locale: 'en' | 'cn' }
@@ -17,7 +16,7 @@ const copy = {
     title: ['Where Innovation', 'Flows Open'],
     intro: 'Upstream Labs brings researchers, maintainers, and companies together to build open-source software that communities can rely on.',
     featured: 'Featured projects', browse: 'Explore the projects',
-    infrastructure: 'More infrastructure projects', applications: 'More application projects', directory: 'View the full project directory',
+    directory: 'View the full project directory',
     mission: 'How we support open source',
     work: [
       ['Build', 'We help maintainers develop Rust libraries, AI runtimes, and robotics tools that other projects can build on.'],
@@ -31,7 +30,7 @@ const copy = {
     title: ['让创新', '开放流动'],
     intro: 'Upstream Labs 连接研究者、项目维护者和企业，一起开发社区能够长期依赖的开源软件。',
     featured: '近期重点项目', browse: '浏览项目',
-    infrastructure: '更多基础设施项目', applications: '更多应用项目', directory: '查看完整项目目录',
+    directory: '查看完整项目目录',
     mission: '我们如何支持开源',
     work: [
       ['构建', '我们与维护者一起开发 Rust 库、AI 运行时和机器人工具，让其他项目能在这些技术上继续构建。'],
@@ -41,11 +40,6 @@ const copy = {
     contact: '溯本铸源，万变更新', invitation: '正在开发开源项目，或希望支持其中一个项目？', action: '联系我们',
   },
 }[locale];
-
-const groups = [
-  { id: 'infrastructure', title: copy.infrastructure, items: portfolio.more.infrastructure },
-  { id: 'applications', title: copy.applications, items: portfolio.more.applications },
-];
 ---
 
 <div class="home">
@@ -65,20 +59,13 @@ const groups = [
   </section>
 
   <div class="portfolio reading-width">
-    <ProjectDirectory id="latest-projects" title={copy.featured} featured items={portfolio.featured} />
-    {groups.map(({ id, title, items }) => (
-      <section class="more-projects" aria-labelledby={id}>
-        <h2 id={id}>{title}</h2>
-        <ul role="list">{items.map(item => <li><a class="project-chip" href={`/${locale}/projects/#${item.id}`}><Droplet />{item.title}</a></li>)}</ul>
-      </section>
-    ))}
-    <a class="inline-link directory-link" href={`/${locale}/projects/`}>{copy.directory}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a>
+    <FeaturedProjects {locale} title={copy.featured} directory={copy.directory} items={portfolio.featured} />
   </div>
 
   <section id="mission" class="mission reading-width" aria-labelledby="mission-heading">
     <h2 id="mission-heading">{copy.mission}</h2>
-    <MissionCycle {locale} names={copy.work.map(([name]) => name)} />
     <dl>{copy.work.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+    <MissionCycle {locale} names={copy.work.map(([name]) => name)} />
   </section>
 
   <section class="join reading-width" aria-labelledby="join-heading">
@@ -90,14 +77,14 @@ const groups = [
 </div>
 
 <style>
-  .home { --chapter-gap: clamp(4.5rem, 9vw, 8rem); }
+  .home { --chapter-gap: clamp(3.75rem, 7vw, 6.5rem); }
   .intro {
     position: relative;
     isolation: isolate;
     display: grid;
     align-items: center;
-    min-height: clamp(37rem, 85svh, 49rem);
-    padding-block: clamp(8rem, 12vw, 11rem) clamp(5.5rem, 9vw, 9rem);
+    min-height: min(82svh, 43rem);
+    padding-block: clamp(7.5rem, 10vw, 9.5rem) clamp(4.25rem, 7vw, 6.5rem);
   }
   .hero-content { position: relative; }
   .focus { margin-bottom: clamp(1rem, 2vw, 1.6rem); font-size: 0.82rem; font-weight: 700; color: var(--aw-color-primary); letter-spacing: 0.07em; text-transform: uppercase; }
@@ -105,23 +92,20 @@ const groups = [
   h1 span { display: block; width: fit-content; }
   :global(html[lang^='zh']) h1 { letter-spacing: -0.025em; line-height: 1.13; }
   .intro-copy { margin-top: clamp(1.4rem, 2.3vw, 2rem); max-width: 34rem; }
-  .intro-copy p { color: var(--aw-color-text-default); font-size: clamp(1.06rem, 1.55vw, 1.3rem); line-height: 1.65; text-wrap: pretty; }
-  .browse { margin-top: 1.6rem; }
+  .intro-copy p { color: var(--aw-color-text-default); font-size: clamp(1.05rem, 1.45vw, 20px); line-height: 1.65; text-wrap: pretty; }
+  .browse { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.6rem; }
   .hero-metrics { margin-top: clamp(1.8rem, 3vw, 2.75rem); max-width: 26rem; }
   .hero-metrics :global(dl) { align-items: start; }
-  .btn-primary, .inline-link { display: inline-flex; align-items: center; gap: 0.55rem; }
-  .inline-link { min-height: 2.75rem; font-size: 0.94rem; font-weight: 650; color: var(--aw-color-primary); text-underline-offset: 0.25em; }
-  .inline-link:hover, .inline-link:focus-visible { text-decoration: underline; }
-  .more-projects { margin-top: 2rem; }
-  .more-projects h2 { margin-bottom: .65rem; font-weight: 700; }
-  .more-projects ul { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .more-projects :global(svg) { width: .6rem; height: .9rem; color: var(--aw-color-primary); }
-  .directory-link { margin-top: 2rem; }
   .mission, .join { margin-top: var(--chapter-gap); scroll-margin-top: 7rem; }
   .mission h2, .join h2 { font: 650 clamp(2rem, 3.8vw, 3rem)/1.13 var(--aw-font-heading); letter-spacing: -0.045em; text-wrap: balance; }
-  .mission dl { display: grid; gap: 1.8rem 3rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
+  .mission { display: grid; gap: 1.6rem; }
+  .mission dl { display: grid; gap: 1.1rem; }
+  .mission dl > div { border-inline-start: 2px solid var(--water-300); padding-inline-start: 1rem; }
+  .mission dd { margin-top: .3rem; }
+
   .mission dt { font-size: 1.25rem; font-weight: 700; }
-  .mission dd, .join p { max-width: 49ch; margin-top: 0.65rem; line-height: 1.7; }
+  .mission dd, .join p { max-width: 49ch; line-height: 1.65; }
+  .join p { margin-top: .65rem; }
   .join { margin-bottom: var(--chapter-gap); }
   .join-row { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; }
   .ring-cta { position: relative; display: inline-flex; align-self: center; border-radius: 999px; }
@@ -131,9 +115,11 @@ const groups = [
     @keyframes join-ring { from { transform: scale(1); opacity: .5; } to { transform: scale(1.24); opacity: 0; } }
   }
   @media (min-width: 48rem) {
-    .mission dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mission { grid-template-columns: 1.08fr 1fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; }
+    .mission h2, .mission dl { grid-column: 1; }
+    .mission :global(.mission-cycle) { grid-column: 2; grid-row: 1 / span 2; }
   }
   @media (min-width: 40rem) {
-    h1 { font-size: clamp(3.9rem, 6.4vw, 5.4rem); }
+    h1 { font-size: clamp(3.5rem, 5.45vw, min(5rem, 82px)); }
   }
 </style>
