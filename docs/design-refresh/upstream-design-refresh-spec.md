@@ -80,7 +80,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 | Header | Logo stays exactly as it is; a small droplet marks the current page | B2 |
 | Hero | A decorative halftone river spans the hero background; "Flows Open" blue → teal | C1, A3 |
 | Metrics | One stats set, counts up once | C2 |
-| Projects | Six featured projects selectable by name, one card visible at a time; link to the full directory | C3 |
+| Projects | Six individual project cards in a responsive grid with a link to the full directory | C3 |
 | Mission | Build → Connect → Sustain as a water cycle | C4 |
 | Join | Deep-water panel, rising droplets, idle ring on the button | C5 |
 | Footer | Wave edge into the deep pool; add GitHub | C5, A2 |
@@ -387,7 +387,7 @@ if (!reduce) {
 
 #### C3 · Project cards
 - **Files:** new `src/components/ui/ProjectCard.astro`, `src/components/widgets/ProjectDirectory.astro`, `src/components/ui/FeatureItem.astro` (remove project/Rapier special cases), `src/data/portfolio.ts`, new `src/data/github-stars.ts`
-- **Change:** Home: show all six featured project names in editorial order, with one project card visible at a time. Use native radio selection and link to the complete Projects directory. `portfolio.ts` gains `id`, `repo` (main repo for org URLs like `octos-org`, `hagency-org`), `tags` (from each project's own description, e.g. Dora: Robotics, Rust, ROS 2), and build-time `stars`. Get a square Rapier mark instead of the wordmark image.
+- **Change:** Home shows all six featured projects as individual cards in editorial order. Use one column on phones, two from 42rem and three from 64rem. Each summary, website link and GitHub link is directly accessible. Keep the link to the complete Projects directory. `portfolio.ts` gains `id`, `repo` (main repo for org URLs like `octos-org`, `hagency-org`), `tags` (from each project's own description, e.g. Dora: Robotics, Rust, ROS 2), and build-time `stars`. Get a square Rapier mark instead of the wordmark image.
 - **Code:**
 
 ```astro
@@ -572,7 +572,7 @@ export async function getStars(repo: string, fallback = 0) {
 
 ### Reading layout
 
-- Home pairs the mission diagram with its stage descriptions on desktop. The diagram selects its orientation from its own available width.
+- Home pairs the mission diagram with its stage descriptions on desktop. The diagram selects its orientation from its own available width. The vertical version can grow to 27rem tall, and the horizontal return arc has extra depth.
 - About focus areas, Programs offerings and FAQ answers use native disclosures. The first topic is expanded on load. Contact actions and the full project directory remain directly available.
 - Legal pages keep the full text visible, with stable section anchors and a local table of contents.
 

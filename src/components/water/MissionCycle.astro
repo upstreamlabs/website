@@ -8,7 +8,7 @@ const captions = cn
 const captionText = captions.map(lines => lines.join(cn ? '' : ' '));
 const description = names.map((name, i) => `${name} → ${names[(i + 1) % names.length]} — ${captionText[i]}`).join(cn ? '。' : '. ');
 const layouts = [
-  { id: 'wide', view: '0 0 960 264', labels: [[315,70],[645,70],[480,245]], centers: [[150,86],[480,86],[810,86]], paths: ['M206 86H421','M536 86H751','M810 142C810 196 718 217 480 217S150 196 150 144'] },
+  { id: 'wide', view: '0 0 960 288', labels: [[315,54],[645,54],[480,269]], centers: [[150,86],[480,86],[810,86]], paths: ['M206 86H421','M536 86H751','M810 142C810 211 718 241 480 241S150 211 150 144'] },
   { id: 'narrow', view: '0 0 340 452', labels: [[103,140],[103,299],[151,216]], centers: [[85,66],[85,224],[85,384]], paths: ['M85 121V165','M85 279V325','M141 384C253 384 284 340 284 224S253 66 143 66'] },
 ];
 const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。` : `${names.join(' → ')} → ${names[0]}`;
@@ -24,7 +24,7 @@ const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。`
       </g>
       {labels.map(([x, y], i) => (
         <text class="caption" x={x} y={y} text-anchor={id === 'wide' ? 'middle' : 'start'}>
-          {id === 'wide' ? captionText[i] : captions[i].map((line, j) => (
+          {id === 'wide' && i === 2 ? captionText[i] : captions[i].map((line, j) => (
             <tspan x={x} dy={j ? '1.2em' : 0}>{line}</tspan>
           ))}
         </text>
@@ -37,7 +37,7 @@ const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。`
   .mission-cycle { container-type: inline-size; color: var(--aw-color-text-heading); }
   svg { display: block; width: 100%; height: auto; }
   .wide { display: none; }
-  .narrow { max-height: 24rem; }
+  .narrow { max-height: 27rem; }
   @container (min-width: 38rem) { .wide { display: block; } .narrow { display: none; } }
   .flow { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 3 8; stroke-linecap: round; }
   circle { fill: var(--water-50); stroke: color-mix(in srgb, var(--aw-color-primary) 55%, transparent); stroke-width: 1.5; }
@@ -52,10 +52,10 @@ const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。`
     @keyframes across-cycle {
       0%,100% { transform: translate(150px,86px); }
       45% { transform: translate(810px,86px); } 50% { transform: translate(810px,142px); }
-      55% { transform: translate(794px,175px); } 61% { transform: translate(742px,199px); }
-      69% { transform: translate(625px,214px); } 76% { transform: translate(480px,217px); }
-      83% { transform: translate(307px,212px); } 89% { transform: translate(203px,194px); }
-      94% { transform: translate(159px,165px); } 97% { transform: translate(150px,142px); }
+      55% { transform: translate(794px,185px); } 61% { transform: translate(742px,218px); }
+      69% { transform: translate(625px,237px); } 76% { transform: translate(480px,241px); }
+      83% { transform: translate(307px,234px); } 89% { transform: translate(203px,211px); }
+      94% { transform: translate(159px,172px); } 97% { transform: translate(150px,142px); }
     }
     @keyframes down-cycle {
       0%,100% { transform: translate(85px,66px); } 40% { transform: translate(85px,384px); }

@@ -5,7 +5,7 @@ interface Props { project: PortfolioProject; stars?: number; compact?: boolean }
 const { project: p, stars, compact } = Astro.props;
 const starLabel = stars === undefined ? '' : new Intl.NumberFormat(Astro.url.pathname.startsWith('/cn') ? 'zh-CN' : 'en').format(stars);
 ---
-<article id={p.id} class:list={['pcard project-surface', { spotlight: compact }]} data-project={p.id}>
+<article id={p.id} class="pcard project-surface" data-project={p.id}>
   <header><span class="project-mark"><img src={p.image.src} alt="" width="34" height="34" decoding="async" /></span>
   <h3><a class="card-link" href={p.website} target="_blank" rel="noopener noreferrer">{p.title}</a></h3></header>
   <p>{compact ? p.summary : p.description}</p>
@@ -18,9 +18,6 @@ const starLabel = stars === undefined ? '' : new Intl.NumberFormat(Astro.url.pat
 <style>
   .pcard { height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; gap: .7rem; padding: clamp(1rem, 2vw, 1.4rem); scroll-margin-top: 7rem; }
   header { display: flex; align-items: center; gap: .8rem; }
-  .pcard.spotlight { padding: clamp(1.4rem, 3.2vw, 2.6rem); gap: 1rem; }
-  .spotlight h3 { font-size: clamp(1.65rem, 3vw, 2.15rem); }
-  .spotlight p { max-width: 42ch; font-size: 1.08rem; }
   .project-mark { flex: none; width: 52px; height: 52px; border-radius: .95rem; background: var(--water-50); }
   :global(.dark) .project-mark { background: rgb(96 165 250 / 12%); }
   .project-mark img { width: 34px; height: 34px; }
