@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import JoinPanel from '~/components/widgets/JoinPanel.astro';
 import MissionCycle from '~/components/water/MissionCycle.astro';
 import Droplet from '~/components/water/Droplet.astro';
 import Stats from '~/components/widgets/Stats.astro';
@@ -82,8 +83,10 @@ const groups = [
   </section>
 
   <section class="join" aria-labelledby="join-heading">
-    <div><h2 id="join-heading">{copy.contact}</h2><p>{copy.invitation}</p></div>
-    <a class="btn-primary" href={`/${locale}/contact/`}>{copy.action}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a>
+    <JoinPanel>
+    <div class="join-row"><div><h2 id="join-heading">{copy.contact}</h2><p>{copy.invitation}</p></div>
+    <span class="ring-cta" data-water-loop><a class="btn-primary" href={`/${locale}/contact/`}>{copy.action}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a></span></div>
+    </JoinPanel>
   </section>
 </div>
 
@@ -110,8 +113,14 @@ const groups = [
   .mission dl { display: grid; gap: 1.8rem 3rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
   .mission dt { font-size: 1.25rem; font-weight: 700; }
   .mission dd, .join p { max-width: 49ch; margin-top: 0.65rem; line-height: 1.7; }
-  .join { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; padding-bottom: var(--chapter-gap); }
-  .join .btn-primary { align-self: center; }
+  .join { margin-bottom: var(--chapter-gap); }
+  .join-row { display: flex; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 2rem; }
+  .ring-cta { position: relative; display: inline-flex; align-self: center; border-radius: 999px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ring-cta::before, .ring-cta::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; border: 1.5px solid var(--water-300); opacity: 0; animation: join-ring 3.2s var(--ease-rise) infinite; }
+    .ring-cta::after { animation-delay: 1.6s; }
+    @keyframes join-ring { from { transform: scale(1); opacity: .5; } to { transform: scale(1.24); opacity: 0; } }
+  }
   @media (min-width: 48rem) {
     .mission dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }

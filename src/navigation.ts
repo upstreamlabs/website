@@ -88,6 +88,7 @@ export const getFooterData = (locale: string = 'en') => ({
     },
   ],
   secondaryLinks: [],
+  // TODO (A1, C5): add GitHub beside X when the official organization URL is confirmed.
   socialLinks: [
     { ariaLabel: 'X', icon: 'tabler:brand-x', href: 'https://x.com/UpstreamLabs_X' },
   ],

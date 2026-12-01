@@ -1,0 +1,13 @@
+---
+import RisingDroplets from '~/components/water/RisingDroplets.astro';
+---
+<div class="join-panel dark">
+  <RisingDroplets />
+  <div class="join-content"><slot /></div>
+</div>
+<style>
+  .join-panel { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.5rem; padding: clamp(2rem, 5vw, 4rem) clamp(1.35rem, 5vw, 4rem); background: var(--grad-deep); color: var(--panel-heading); }
+  .join-content { position: relative; }
+  .join-content :global(h2) { color: var(--panel-heading); }
+  .join-content :global(p) { color: var(--panel-copy); }
+</style>

@@ -1,10 +1,12 @@
 ---
+import JoinPanel from './JoinPanel.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { CallToAction, Widget } from '~/types';
 import Headline from '~/components/ui/Headline.astro';
 import Button from '~/components/ui/Button.astro';
 
 interface Props extends Widget {
+  deep?: boolean;
   title?: string;
   subtitle?: string;
   tagline?: string;
@@ -18,14 +20,17 @@ const {
   tagline = await Astro.slots.render('tagline'),
   actions = await Astro.slots.render('actions'),
 
+  deep = false,
   id,
   isDark = false,
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+const Panel = deep ? JoinPanel : Fragment;
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Panel>
   <div class="mx-auto max-w-3xl text-center">
     <Headline
       title={title}
@@ -53,4 +58,5 @@ const {
       )
     }
   </div>
+  </Panel>
 </WidgetWrapper>
