@@ -28,12 +28,12 @@ export default defineConfig({
     defaultLocale: 'en',
     locales: ['en', 'cn'],
     routing: {
-      prefixDefaultLocale: true,  // All locales get prefix: /en/ and /cn/
-    }
+      prefixDefaultLocale: true, // All locales get prefix: /en/ and /cn/
+    },
   },
 
   redirects: {
-    '/': '/en/',  // Redirect root to English
+    '/': '/en/', // Redirect root to English
   },
 
   integrations: [

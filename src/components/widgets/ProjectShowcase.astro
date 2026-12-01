@@ -16,13 +16,7 @@ interface Props {
   stats?: ShowcaseStat[];
 }
 
-const {
-  eyebrow = '',
-  title = '',
-  description = '',
-  image,
-  stats = [],
-} = Astro.props;
+const { eyebrow = '', title = '', description = '', image, stats = [] } = Astro.props;
 
 const toneClasses = {
   azure: 'text-azure-700 dark:text-azure-300',
@@ -36,22 +30,35 @@ const toneClasses = {
     {eyebrow && <p class="mb-2 font-semibold text-secondary">{eyebrow}</p>}
     {title && <h3 class="text-2xl font-bold tracking-tight text-heading md:text-3xl">{title}</h3>}
     {description && <p class="mt-3 max-w-prose leading-relaxed text-slate-700 dark:text-slate-300">{description}</p>}
-    {stats.length > 0 && (
-      <dl class="mt-7 flex flex-wrap gap-x-7 gap-y-4">
-        {stats.map((stat) => (
-          <div class="flex flex-col-reverse gap-1">
-            <dt class="text-sm text-slate-600 dark:text-slate-300">{stat.label}</dt>
-            <dd class={`text-xl font-bold ${toneClasses[stat.tone ?? 'azure']}`}>{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
-    )}
+    {
+      stats.length > 0 && (
+        <dl class="mt-7 flex flex-wrap gap-x-7 gap-y-4">
+          {stats.map((stat) => (
+            <div class="flex flex-col-reverse gap-1">
+              <dt class="text-sm text-slate-600 dark:text-slate-300">{stat.label}</dt>
+              <dd class={`text-xl font-bold ${toneClasses[stat.tone ?? 'azure']}`}>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
   </div>
-  {image && (
-    <div class="mx-auto w-full max-w-sm">
-      {typeof image === 'string' ? <div aria-hidden="true" set:html={image} /> : (
-        <Image width={500} height={500} widths={[400, 768]} sizes="(max-width: 768px) 100vw, 384px" layout="responsive" {...image} />
-      )}
-    </div>
-  )}
+  {
+    image && (
+      <div class="mx-auto w-full max-w-sm">
+        {typeof image === 'string' ? (
+          <div aria-hidden="true" set:html={image} />
+        ) : (
+          <Image
+            width={500}
+            height={500}
+            widths={[400, 768]}
+            sizes="(max-width: 768px) 100vw, 384px"
+            layout="responsive"
+            {...image}
+          />
+        )}
+      </div>
+    )
+  }
 </div>

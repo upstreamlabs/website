@@ -9,5 +9,12 @@ module.exports = {
 
   plugins: [require.resolve('prettier-plugin-astro')],
 
-  overrides: [{ files: '*.astro', options: { parser: 'astro' } }],
+  overrides: [
+    { files: '*.astro', options: { parser: 'astro' } },
+    // These documents include config fragments and excerpts from multiple components.
+    {
+      files: ['README.md', 'Plan.md', 'docs/design-refresh/upstream-design-refresh-spec.md'],
+      options: { embeddedLanguageFormatting: 'off' },
+    },
+  ],
 };

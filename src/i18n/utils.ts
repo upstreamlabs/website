@@ -41,19 +41,12 @@ export function getLangFromUrl(url: URL): string {
 }
 
 /**
- * Convert path to localized URL
+ * Return the other language version only for pages under a locale prefix.
  */
-export function getLocalizedPath(path: string, lang: string): string {
-  // Preserve trailing slash
-  const hasTrailingSlash = path.endsWith('/') && path !== '/';
-  const cleanPath = path.replace(/\/$/, '') || '/';
-
-  if (lang === defaultLang) {
-    return hasTrailingSlash && cleanPath !== '/' ? `${cleanPath}/` : cleanPath;
-  }
-
-  const localizedPath = `/${lang}${cleanPath}`;
-  return hasTrailingSlash ? `${localizedPath}/` : localizedPath;
+export function getLocalizedPath(path: string, lang: keyof typeof languages): string | undefined {
+  if (!Object.prototype.hasOwnProperty.call(languages, path.split('/')[1])) return undefined;
+  const page = stripLangFromPath(path).replace(/\/$/, '');
+  return `/${lang}${page}/`;
 }
 
 /**

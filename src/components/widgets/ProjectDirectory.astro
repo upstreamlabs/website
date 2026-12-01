@@ -2,20 +2,48 @@
 import ProjectCard from '~/components/ui/ProjectCard.astro';
 import type { PortfolioProject } from '~/data/portfolio';
 import { getStars } from '~/data/github-stars';
-interface Props { id: string; title: string; items: PortfolioProject[] }
+interface Props {
+  id: string;
+  title: string;
+  items: PortfolioProject[];
+}
 const { id, title, items } = Astro.props;
-const counts = await Promise.all(items.map(item => getStars(item.repo)));
+const counts = await Promise.all(items.map((item) => getStars(item.repo)));
 ---
+
 <section {id} aria-labelledby={`${id}-heading`} class="directory">
   <h2 id={`${id}-heading`}>{title}</h2>
   <ul class="cards" role="list">
-    {items.map((project, i) => <li><ProjectCard {project} stars={counts[i]} /></li>)}
+    {
+      items.map((project, i) => (
+        <li>
+          <ProjectCard {project} stars={counts[i]} />
+        </li>
+      ))
+    }
   </ul>
 </section>
 <style>
-  .directory { scroll-margin-top: 7rem; }
-  .directory + .directory { margin-top: clamp(2.75rem, 6vw, 5rem); }
-  h2 { margin-bottom: clamp(1.25rem, 3vw, 2rem); color: var(--aw-color-text-heading); font: 650 clamp(1.5rem, 3vw, 2.15rem)/1.18 var(--aw-font-heading); letter-spacing: -.035em; }
-  .cards { display: grid; gap: clamp(1.1rem, 2.4vw, 1.8rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem),1fr)); }
-  @media (min-width: 64rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .directory {
+    scroll-margin-top: 7rem;
+  }
+  .directory + .directory {
+    margin-top: clamp(2.75rem, 6vw, 5rem);
+  }
+  h2 {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    color: var(--aw-color-text-heading);
+    font: 650 clamp(1.5rem, 3vw, 2.15rem) / 1.18 var(--aw-font-heading);
+    letter-spacing: -0.035em;
+  }
+  .cards {
+    display: grid;
+    gap: clamp(1.1rem, 2.4vw, 1.8rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  @media (min-width: 64rem) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 </style>

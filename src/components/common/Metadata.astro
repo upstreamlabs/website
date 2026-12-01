@@ -7,7 +7,7 @@ import type { Props as AstroSeoProps } from '@astrolib/seo';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import type { MetaData } from '~/types';
 import { getCanonical } from '~/utils/permalinks';
-import { getLangFromUrl, getLocalizedPath, languages, stripLangFromPath } from '~/i18n';
+import { getLangFromUrl, getLocalizedPath } from '~/i18n';
 
 import { adaptOpenGraphImages } from '~/utils/images';
 
@@ -67,7 +67,8 @@ const seoProps: AstroSeoProps = merge(
 
 // Generate hreflang links for bilingual support
 const currentLang = getLangFromUrl(Astro.url);
-const currentPath = stripLangFromPath(Astro.url.pathname);
+const english = getLocalizedPath(Astro.url.pathname, 'en');
+const chinese = getLocalizedPath(Astro.url.pathname, 'cn');
 const baseUrl = Astro.site?.toString().replace(/\/$/, '') || '';
 
 // Update OpenGraph locale to match current language
@@ -81,16 +82,11 @@ seoProps.openGraph = {
 
 <!-- Hreflang tags for bilingual SEO -->
 {
-  Object.keys(languages).map((lang) => (
-    <link
-      rel="alternate"
-      hreflang={lang}
-      href={`${baseUrl}${getLocalizedPath(currentPath, lang)}`}
-    />
-  ))
+  english && chinese && (
+    <>
+      <link rel="alternate" hreflang="en" href={`${baseUrl}${english}`} />
+      <link rel="alternate" hreflang="zh-CN" href={`${baseUrl}${chinese}`} />
+      <link rel="alternate" hreflang="x-default" href={`${baseUrl}${english}`} />
+    </>
+  )
 }
-<link
-  rel="alternate"
-  hreflang="x-default"
-  href={`${baseUrl}${currentPath}`}
-/>

@@ -1,10 +1,21 @@
 ---
-interface Props { names: string[]; locale: 'en' | 'cn' }
+interface Props {
+  names: string[];
+  locale: 'en' | 'cn';
+}
 const { names, locale } = Astro.props;
 const cn = locale === 'cn';
 const captions = cn
-  ? [['项目触达', '开发者'], ['社区成为', '伙伴'], ['所有提交，', '回到源头']]
-  : [['projects reach', 'developers'], ['communities', 'become partners'], ['all commits', 'return upstream']];
+  ? [
+      ['项目触达', '开发者'],
+      ['社区成为', '伙伴'],
+      ['所有提交，', '回到源头'],
+    ]
+  : [
+      ['projects reach', 'developers'],
+      ['communities', 'become partners'],
+      ['all commits', 'return upstream'],
+    ];
 
 // Each edge starts at its node and runs clockwise to the next node.
 const edges = [
@@ -13,54 +24,114 @@ const edges = [
   { nodeX: 61, nodeY: 248.5, labelX: 54, labelY: 176, anchor: 'start' },
 ];
 const label = [...names, names[0]].join(' → ');
-const description = names.map((name, i) =>
-  `${name} → ${names[(i + 1) % names.length]} — ${captions[i].join(cn ? '' : ' ')}`
-).join(cn ? '。' : '. ');
+const description = names
+  .map((name, i) => `${name} → ${names[(i + 1) % names.length]} — ${captions[i].join(cn ? '' : ' ')}`)
+  .join(cn ? '。' : '. ');
 ---
+
 <div class="mission-cycle" data-water-loop>
   <svg viewBox="0 0 360 377" role="img" aria-label={label} aria-describedby="mission-connections">
     <desc id="mission-connections">{description}</desc>
     <defs>
       <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-        <path d="M0 0L10 5L0 10Z" fill="currentColor" />
+        <path d="M0 0L10 5L0 10Z" fill="currentColor"></path>
       </marker>
     </defs>
-    {edges.map(({ labelX, labelY, anchor }, i) => (
-      <g class="edge">
-        <path class="flow" d="M222.34 49.71A137 137 0 0 1 314.01 208.48"
-          transform={`rotate(${120 * i} 180 180)`} marker-end="url(#cycle-arrow)" />
-        <text class="caption" text-anchor={anchor}>
-          {captions[i].map((line, j) => <tspan x={labelX} y={labelY + j * 20}>{line}</tspan>)}
-        </text>
-      </g>
-    ))}
+    {
+      edges.map(({ labelX, labelY, anchor }, i) => (
+        <g class="edge">
+          <path
+            class="flow"
+            d="M222.34 49.71A137 137 0 0 1 314.01 208.48"
+            transform={`rotate(${120 * i} 180 180)`}
+            marker-end="url(#cycle-arrow)"
+          />
+          <text class="caption" text-anchor={anchor}>
+            {captions[i].map((line, j) => (
+              <tspan x={labelX} y={labelY + j * 20}>
+                {line}
+              </tspan>
+            ))}
+          </text>
+        </g>
+      ))
+    }
     <g class="traveller" aria-hidden="true">
       <g transform="translate(180 43)">
         <g class="upright">
-          <path transform="translate(-7 -10) scale(.76)" fill="var(--aw-color-primary)" d="M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z" />
+          <path
+            transform="translate(-7 -10) scale(.76)"
+            fill="var(--aw-color-primary)"
+            d="M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z"></path>
         </g>
       </g>
     </g>
-    {edges.map(({ nodeX, nodeY }, i) => (
-      <g class="node">
-        <circle cx={nodeX} cy={nodeY} r="38" />
-        <text x={nodeX} y={nodeY} dy=".34em" text-anchor="middle">{names[i]}</text>
-      </g>
-    ))}
+    {
+      edges.map(({ nodeX, nodeY }, i) => (
+        <g class="node">
+          <circle cx={nodeX} cy={nodeY} r="38" />
+          <text x={nodeX} y={nodeY} dy=".34em" text-anchor="middle">
+            {names[i]}
+          </text>
+        </g>
+      ))
+    }
   </svg>
 </div>
 <style>
-  .mission-cycle { min-width: 0; color: var(--aw-color-text-heading); }
-  svg { display: block; width: 100%; max-width: 416px; height: auto; margin-inline: auto; }
-  .flow { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
-  circle { fill: var(--water-50); stroke: color-mix(in srgb, var(--aw-color-primary) 55%, transparent); stroke-width: 1.5; }
-  :global(.dark) circle { fill: var(--deep-800); }
-  text { fill: currentColor; font-size: 17px; font-weight: 750; }
-  .caption { fill: var(--aw-color-text-muted); font-size: 16.5px; font-weight: 600; }
-  .traveller { display: none; }
+  .mission-cycle {
+    min-width: 0;
+    color: var(--aw-color-text-heading);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 416px;
+    height: auto;
+    margin-inline: auto;
+  }
+  .flow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-dasharray: 3 7;
+    stroke-linecap: round;
+  }
+  circle {
+    fill: var(--water-50);
+    stroke: color-mix(in srgb, var(--aw-color-primary) 55%, transparent);
+    stroke-width: 1.5;
+  }
+  :global(.dark) circle {
+    fill: var(--deep-800);
+  }
+  text {
+    fill: currentColor;
+    font-size: 17px;
+    font-weight: 750;
+  }
+  .caption {
+    fill: var(--aw-color-text-muted);
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+  .traveller {
+    display: none;
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .traveller { display: inline; transform-origin: 180px 180px; animation: orbit 10s linear infinite; }
-    .upright { transform-origin: 0 0; animation: orbit 10s linear infinite reverse; }
-    @keyframes orbit { to { transform: rotate(1turn); } }
+    .traveller {
+      display: inline;
+      transform-origin: 180px 180px;
+      animation: orbit 10s linear infinite;
+    }
+    .upright {
+      transform-origin: 0 0;
+      animation: orbit 10s linear infinite reverse;
+    }
+    @keyframes orbit {
+      to {
+        transform: rotate(1turn);
+      }
+    }
   }
 </style>

@@ -1,7 +1,10 @@
 ---
-interface Props { locale: 'en' | 'cn' }
+interface Props {
+  locale: 'en' | 'cn';
+}
 const label = Astro.props.locale === 'cn' ? '本页目录' : 'On this page';
 ---
+
 <legal-contents hidden>
   <details>
     <summary>{label}</summary>
@@ -16,7 +19,7 @@ const label = Astro.props.locale === 'cn' ? '本页目录' : 'On this page';
       const list = this.querySelector('ul');
       if (!article || !list) return;
       list.replaceChildren();
-      article.querySelectorAll<HTMLHeadingElement>('h2[id]').forEach(heading => {
+      article.querySelectorAll<HTMLHeadingElement>('h2[id]').forEach((heading) => {
         const link = document.createElement('a');
         link.href = `#${heading.id}`;
         link.textContent = heading.textContent;
@@ -31,8 +34,24 @@ const label = Astro.props.locale === 'cn' ? '本页目录' : 'On this page';
 </script>
 
 <style>
-  summary { cursor: pointer; padding-block: .75rem; font-weight: 650; color: var(--aw-color-primary); }
-  nav { padding-bottom: .75rem; }
-  nav :global(a) { display: flex; align-items: center; min-height: 44px; line-height: 1.35; color: var(--aw-color-text-muted); }
-  nav :global(a:hover), nav :global(a:focus-visible) { text-decoration: underline; }
+  summary {
+    cursor: pointer;
+    padding-block: 0.75rem;
+    font-weight: 650;
+    color: var(--aw-color-primary);
+  }
+  nav {
+    padding-bottom: 0.75rem;
+  }
+  nav :global(a) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.35;
+    color: var(--aw-color-text-muted);
+  }
+  nav :global(a:hover),
+  nav :global(a:focus-visible) {
+    text-decoration: underline;
+  }
 </style>

@@ -4,10 +4,18 @@ import { resolve } from 'node:path';
 
 // GitHub API fallback snapshot last refreshed on 2026-11-30.
 const snapshot: Record<string, number> = {
-  'octos-org/octos': 770, 'hagency-org/hagency': 5, 'dora-rs/dora': 4116,
-  'palpo-im/palpo': 147, 'makepad/makepad': 7628, 'OminiX-ai/OminiX-MLX': 65,
-  'project-robius/robrix': 531, 'mofa-org/mofa': 304, 'project-robius/robius': 44,
-  'dimforge/rapier': 6155, 'moly-ai/moly-ai': 427, 'moxin-org/Moxin-LLM': 527,
+  'octos-org/octos': 770,
+  'hagency-org/hagency': 5,
+  'dora-rs/dora': 4116,
+  'palpo-im/palpo': 147,
+  'makepad/makepad': 7628,
+  'OminiX-ai/OminiX-MLX': 65,
+  'project-robius/robrix': 531,
+  'mofa-org/mofa': 304,
+  'project-robius/robius': 44,
+  'dimforge/rapier': 6155,
+  'moly-ai/moly-ai': 427,
+  'moxin-org/Moxin-LLM': 527,
 };
 const requests = new Map<string, Promise<number | undefined>>();
 const cache = resolve('node_modules/.cache/upstream-stars');
@@ -28,13 +36,17 @@ async function fetchStars(repo: string) {
       const temp = file + '.' + randomUUID();
       await writeFile(temp, String(stars));
       await rename(temp, file);
-    } catch { /* Read-only builds can still use the fresh count. */ }
+    } catch {
+      /* Read-only builds can still use the fresh count. */
+    }
     return stars as number;
   } catch {
     try {
       const saved = JSON.parse(await readFile(file, 'utf8'));
       if (Number.isSafeInteger(saved) && saved >= 0) return saved as number;
-    } catch { /* No previous online build in this checkout. */ }
+    } catch {
+      /* No previous online build in this checkout. */
+    }
     return snapshot[repo];
   }
 }

@@ -1,12 +1,14 @@
 ---
-interface Props { color?: string }
+interface Props {
+  color?: string;
+}
 const { color = 'var(--deep-900)' } = Astro.props;
 ---
 
 <div class="wave-edge" style={{ color }} aria-hidden="true" data-water-loop>
   <svg viewBox="0 0 2880 80" preserveAspectRatio="none" focusable="false">
-    <path class="back" d="M0 40C240 12 480 12 720 40S1200 68 1440 40 1920 12 2160 40 2640 68 2880 40V80H0Z" />
-    <path class="front" d="M0 50C240 26 480 26 720 50S1200 74 1440 50 1920 26 2160 50 2640 74 2880 50V80H0Z" />
+    <path class="back" d="M0 40C240 12 480 12 720 40S1200 68 1440 40 1920 12 2160 40 2640 68 2880 40V80H0Z"></path>
+    <path class="front" d="M0 50C240 26 480 26 720 50S1200 74 1440 50 1920 26 2160 50 2640 74 2880 50V80H0Z"></path>
   </svg>
 </div>
 
@@ -18,13 +20,31 @@ const { color = 'var(--deep-900)' } = Astro.props;
     overflow: hidden;
     pointer-events: none;
   }
-  svg { position: absolute; inset: 0 auto 0 0; width: 200%; height: 100%; }
-  path { fill: currentColor; transform-box: fill-box; }
-  .back { opacity: 0.35; }
+  svg {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 200%;
+    height: 100%;
+  }
+  path {
+    fill: currentColor;
+    transform-box: fill-box;
+  }
+  .back {
+    opacity: 0.35;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
-    .front { animation: wave-drift 22s linear infinite; }
-    .back { animation: wave-drift 34s linear infinite reverse; }
-    @keyframes wave-drift { to { transform: translateX(-50%); } }
+    .front {
+      animation: wave-drift 22s linear infinite;
+    }
+    .back {
+      animation: wave-drift 34s linear infinite reverse;
+    }
+    @keyframes wave-drift {
+      to {
+        transform: translateX(-50%);
+      }
+    }
   }
 </style>

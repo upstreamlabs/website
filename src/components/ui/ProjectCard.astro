@@ -1,34 +1,116 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { PortfolioProject } from '~/data/portfolio';
-interface Props { project: PortfolioProject; stars?: number; compact?: boolean }
+interface Props {
+  project: PortfolioProject;
+  stars?: number;
+  compact?: boolean;
+}
 const { project: p, stars, compact } = Astro.props;
-const starLabel = stars === undefined ? '' : new Intl.NumberFormat(Astro.url.pathname.startsWith('/cn') ? 'zh-CN' : 'en').format(stars);
+const starLabel =
+  stars === undefined ? '' : new Intl.NumberFormat(Astro.url.pathname.startsWith('/cn') ? 'zh-CN' : 'en').format(stars);
 ---
+
 <article id={p.id} class="pcard project-surface" data-project={p.id}>
-  <header><span class="project-mark"><img src={p.image.src} alt="" width="34" height="34" decoding="async" /></span>
-  <h3><a class="card-link" href={p.website} target="_blank" rel="noopener noreferrer">{p.title}</a></h3></header>
+  <header>
+    <span class="project-mark"><img src={p.image.src} alt="" width="34" height="34" decoding="async" /></span>
+    <h3><a class="card-link" href={p.website} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
+  </header>
   <p>{compact ? p.summary : p.description}</p>
   <ul class="tags" role="list">{p.tags.map((tag: string) => <li>{tag}</li>)}</ul>
   <div class="card-foot">
-    <a href={p.github} target="_blank" rel="noopener noreferrer"><Icon name="tabler:brand-github" aria-hidden="true" />GitHub<span class="sr-only"> · {p.title}</span></a>
-    {stars !== undefined && <span title={`${p.repo} · ${starLabel} GitHub Stars`}><Icon name="tabler:star" aria-hidden="true" /><span class="sr-only">GitHub Stars · </span>{starLabel}</span>}
+    <a href={p.github} target="_blank" rel="noopener noreferrer"
+      ><Icon name="tabler:brand-github" aria-hidden="true" />GitHub<span class="sr-only"> · {p.title}</span></a
+    >
+    {
+      stars !== undefined && (
+        <span title={`${p.repo} · ${starLabel} GitHub Stars`}>
+          <span class="sr-only">GitHub Stars · </span>
+          {starLabel}
+        </span>
+      )
+    }
   </div>
 </article>
 <style>
-  .pcard { height: 100%; display: grid; grid-template-rows: auto 1fr auto auto; gap: .7rem; padding: clamp(1rem, 2vw, 1.4rem); scroll-margin-top: 7rem; }
-  header { display: flex; align-items: center; gap: .8rem; }
-  .project-mark { flex: none; width: 52px; height: 52px; border-radius: .95rem; background: var(--water-50); }
-  :global(.dark) .project-mark { background: rgb(96 165 250 / 12%); }
-  .project-mark img { width: 34px; height: 34px; }
-  .card-link::after { content: ''; position: absolute; inset: 0; border-radius: 1.15rem; }
-  .card-link:focus-visible::after { outline: 3px solid var(--aw-color-primary); outline-offset: 3px; }
-  h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 720; }
-  p { line-height: 1.6; color: var(--aw-color-text-muted); }
-  .tags, .card-foot, .card-foot a, .card-foot > span { display: flex; align-items: center; gap: .4rem; }
-  .tags { flex-wrap: wrap; }
-  .tags li { font-size: .75rem; font-weight: 650; padding: .15rem .5rem; border-radius: 1rem; background: color-mix(in srgb, var(--aw-color-primary) 9%, transparent); }
-  .card-foot { justify-content: space-between; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-size: .875rem; }
-  .card-foot a { position: relative; z-index: 1; min-height: 44px; color: var(--aw-color-primary); font-weight: 650; }
-  .card-foot a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .pcard {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    gap: 0.7rem;
+    padding: clamp(1rem, 2vw, 1.4rem);
+    scroll-margin-top: 7rem;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .project-mark {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 0.95rem;
+    background: var(--water-50);
+  }
+  :global(.dark) .project-mark {
+    background: rgb(96 165 250 / 12%);
+  }
+  .project-mark img {
+    width: 34px;
+    height: 34px;
+  }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1.15rem;
+  }
+  .card-link:focus-visible::after {
+    outline: 3px solid var(--aw-color-primary);
+    outline-offset: 3px;
+  }
+  h3 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    font-weight: 720;
+  }
+  p {
+    line-height: 1.6;
+    color: var(--aw-color-text-muted);
+  }
+  .tags,
+  .card-foot,
+  .card-foot a,
+  .card-foot > span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .tags {
+    flex-wrap: wrap;
+  }
+  .tags li {
+    font-size: 0.75rem;
+    font-weight: 650;
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--aw-color-primary) 9%, transparent);
+  }
+  .card-foot {
+    justify-content: space-between;
+    border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    font-size: 0.875rem;
+  }
+  .card-foot a {
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
+    color: var(--aw-color-primary);
+    font-weight: 650;
+  }
+  .card-foot a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
 </style>

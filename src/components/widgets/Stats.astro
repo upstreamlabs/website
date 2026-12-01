@@ -1,55 +1,124 @@
 ---
 import { getStats, statsAsOf } from '~/data/stats';
-interface Props { locale: 'en' | 'cn'; compact?: boolean }
+interface Props {
+  locale: 'en' | 'cn';
+  compact?: boolean;
+}
 const { locale, compact = false } = Astro.props;
 const fmt = new Intl.NumberFormat(locale === 'cn' ? 'zh-CN' : 'en');
 ---
+
 <div class:list={['stats', { compact }]} data-as-of={statsAsOf}>
-  <dl>{getStats(locale, compact).map(({ value, suffix, label }) => (
-    <div><dt>{label}</dt><dd><span class="amount" data-count={value} data-suffix={suffix}><span>{fmt.format(value)}{suffix}</span></span></dd></div>
-  ))}</dl>
+  <dl>
+    {
+      getStats(locale, compact).map(({ value, suffix, label }) => (
+        <div>
+          <>
+            <dt>{label}</dt>
+            <dd>
+              <span class="amount" data-count={value} data-suffix={suffix}>
+                <span>
+                  {fmt.format(value)}
+                  {suffix}
+                </span>
+              </span>
+            </dd>
+          </>
+        </div>
+      ))
+    }
+  </dl>
 </div>
 
 <style>
-  .stats { padding-block: clamp(2rem, 5vw, 4rem); }
-  .compact { grid-area: metrics; padding: 0; }
-  dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; }
-  dl > div { display: flex; flex-direction: column-reverse; justify-content: end; gap: .3rem; }
-  dt { color: var(--aw-color-text-muted); font-size: .875rem; }
-  dd { font-size: clamp(1.85rem, 4vw, 3.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
-  .compact dd { font-size: clamp(1.65rem, 3vw, 2rem); }
-  .amount { position: relative; display: inline-block; vertical-align: top; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-  @media (min-width: 48rem) { .stats:not(.compact) dl { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .stats {
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .compact {
+    grid-area: metrics;
+    padding: 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+    gap: 0.3rem;
+  }
+  dt {
+    color: var(--aw-color-text-muted);
+    font-size: 0.875rem;
+  }
+  dd {
+    font-size: clamp(1.85rem, 4vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .compact dd {
+    font-size: clamp(1.65rem, 3vw, 2rem);
+  }
+  .amount {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  @media (min-width: 48rem) {
+    .stats:not(.compact) dl {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .amount:has(:global(.count-frames)) > span:first-child { opacity: 0; }
-    .amount :global(.count-frames) { position: absolute; inset: 0; white-space: pre; animation: count-up 1.2s steps(30) both; }
-    @keyframes count-up { to { transform: translateY(-3000%); } }
+    .amount:has(:global(.count-frames)) > span:first-child {
+      opacity: 0;
+    }
+    .amount :global(.count-frames) {
+      position: absolute;
+      inset: 0;
+      white-space: pre;
+      animation: count-up 1.2s steps(30) both;
+    }
+    @keyframes count-up {
+      to {
+        transform: translateY(-3000%);
+      }
+    }
   }
 </style>
 
 <script>
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio < 0.6) continue;
-      const el = entry.target as HTMLElement;
-      observer.unobserve(el);
-      if (!motion.matches) continue;
-      const format = new Intl.NumberFormat(document.documentElement.lang);
-      const frames = document.createElement('span');
-      frames.className = 'count-frames';
-      frames.setAttribute('aria-hidden', 'true');
-      frames.textContent = Array.from({ length: 31 }, (_, i) => {
-        const fraction = 1 - (1 - i / 30) ** 3;
-        return format.format(Math.round(Number(el.dataset.count) * fraction)) + (el.dataset.suffix || '');
-      }).join('\n');
-      frames.addEventListener('animationend', () => frames.remove(), { once: true });
-      frames.addEventListener('animationcancel', () => frames.remove(), { once: true });
-      el.append(frames);
-    }
-  }, { threshold: 0.6 });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.6) continue;
+        const el = entry.target as HTMLElement;
+        observer.unobserve(el);
+        if (!motion.matches) continue;
+        const format = new Intl.NumberFormat(document.documentElement.lang);
+        const frames = document.createElement('span');
+        frames.className = 'count-frames';
+        frames.setAttribute('aria-hidden', 'true');
+        frames.textContent = Array.from({ length: 31 }, (_, i) => {
+          const fraction = 1 - (1 - i / 30) ** 3;
+          return format.format(Math.round(Number(el.dataset.count) * fraction)) + (el.dataset.suffix || '');
+        }).join('\n');
+        frames.addEventListener('animationend', () => frames.remove(), { once: true });
+        frames.addEventListener('animationcancel', () => frames.remove(), { once: true });
+        el.append(frames);
+      }
+    },
+    { threshold: 0.6 }
+  );
   document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
+    document.querySelectorAll('[data-count]').forEach((el) => observer.observe(el));
   });
   document.addEventListener('astro:before-swap', () => observer.disconnect());
 </script>

@@ -186,7 +186,11 @@ const projects = [
 export function getPortfolio(locale: 'en' | 'cn') {
   const cards = projects.map(({ title, category, repo, tags, logo, github, website, summary, en, cn }) => ({
     title,
-    category, repo, github, website, tags: tags[locale],
+    category,
+    repo,
+    github,
+    website,
+    tags: tags[locale],
     id: title.toLowerCase().replaceAll(' ', '-'),
     description: locale === 'cn' ? cn : en,
     summary: summary[locale],

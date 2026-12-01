@@ -17,25 +17,36 @@
 
 <style>
   .hero-river {
-    --river-deep: #2563EB;
-    --river-source: #0FB79A;
-    --river-bank: rgba(148, 163, 184, .35);
+    --river-deep: #2563eb;
+    --river-source: #0fb79a;
+    --river-bank: rgba(148, 163, 184, 0.35);
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     /* Leave a quiet area behind the copy while the current fans out below it. */
-    --reading-mask: radial-gradient(ellipse 83% 47% at 22% 47%, rgb(0 0 0 / .05) 40%, rgb(0 0 0 / .2) 73%, #000 110%);
+    --reading-mask: radial-gradient(ellipse 83% 47% at 22% 47%, rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.2) 73%, #000 110%);
     -webkit-mask-image: var(--reading-mask);
     mask-image: var(--reading-mask);
   }
   :global(.dark) .hero-river {
-    --river-deep: #60A5FA;
-    --river-source: #34D399;
-    --river-bank: rgba(148, 163, 184, .2);
+    --river-deep: #60a5fa;
+    --river-source: #34d399;
+    --river-bank: rgba(148, 163, 184, 0.2);
   }
-  .hero-river canvas { display: block; width: 100%; height: 100%; }
+  .hero-river canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
   @media (min-width: 40rem) {
-    .hero-river { --reading-mask: radial-gradient(ellipse 52% 51% at 25% 47%, rgb(0 0 0 / .04) 40%, rgb(0 0 0 / .24) 72%, #000 106%); }
+    .hero-river {
+      --reading-mask: radial-gradient(
+        ellipse 52% 51% at 25% 47%,
+        rgb(0 0 0 / 0.04) 40%,
+        rgb(0 0 0 / 0.24) 72%,
+        #000 106%
+      );
+    }
   }
 </style>

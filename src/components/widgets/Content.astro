@@ -36,19 +36,40 @@ const itemClasses = classes.items as Record<string, string> | undefined;
   <div class:list={['grid items-center gap-10 lg:gap-16', image && 'lg:grid-cols-2']}>
     <div class:list={['min-w-0', isReversed && image && 'lg:order-last']}>
       {content && <div class="mb-8 text-lg dark:text-slate-300" set:html={content} />}
-      {items.length > 0 && (
-        <div class={twMerge('grid gap-8', itemClasses?.container)}>
-          {items.map((item) => <FeatureItem {item} {defaultIcon} classes={itemClasses} />)}
-        </div>
-      )}
-      {callToAction && <div class="mt-7"><Button variant="link" {...callToAction} /></div>}
+      {
+        items.length > 0 && (
+          <div class={twMerge('grid gap-8', itemClasses?.container)}>
+            {items.map((item) => (
+              <FeatureItem {item} {defaultIcon} classes={itemClasses} />
+            ))}
+          </div>
+        )
+      }
+      {
+        callToAction && (
+          <div class="mt-7">
+            <Button variant="link" {...callToAction} />
+          </div>
+        )
+      }
     </div>
-    {image && (
-      <div class="content-visual mx-auto w-full max-w-md">
-        {typeof image === 'string' ? <div aria-hidden="true" set:html={image} /> : (
-          <Image width={500} height={500} widths={[400, 768]} sizes="(max-width: 768px) 100vw, 448px" layout="responsive" {...image} />
-        )}
-      </div>
-    )}
+    {
+      image && (
+        <div class="content-visual mx-auto w-full max-w-md">
+          {typeof image === 'string' ? (
+            <div aria-hidden="true" set:html={image} />
+          ) : (
+            <Image
+              width={500}
+              height={500}
+              widths={[400, 768]}
+              sizes="(max-width: 768px) 100vw, 448px"
+              layout="responsive"
+              {...image}
+            />
+          )}
+        </div>
+      )
+    }
   </div>
 </WidgetWrapper>

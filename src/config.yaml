@@ -11,7 +11,7 @@ metadata:
   title:
     default: Upstream Labs
     template: '%s — Upstream Labs'
-  description: "Upstream Labs: Building sustainable open-source ecosystems. We empower developers, creators, and communities to transform open collaboration into lasting public goods."
+  description: 'Upstream Labs: Building sustainable open-source ecosystems. We empower developers, creators, and communities to transform open collaboration into lasting public goods.'
   robots:
     index: true
     follow: true

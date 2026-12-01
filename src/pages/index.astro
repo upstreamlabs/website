@@ -11,7 +11,7 @@ const serverPreferred = '/en/';
     <meta name="robots" content="noindex" />
     <script is:inline>
       (function () {
-        var target = '/en/';
+        const target = '/en/';
         if (window.location.pathname !== target) {
           window.location.replace(target);
         }

@@ -24,10 +24,7 @@ const headerData = getHeaderData(locale);
   </Fragment>
   <Fragment slot="header">
     <slot name="header">
-      <HeaderNew
-        links={headerData?.links || []}
-        cta={headerData?.cta}
-      />
+      <HeaderNew links={headerData?.links || []} cta={headerData?.cta} />
     </slot>
   </Fragment>
   <slot />

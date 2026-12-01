@@ -11,32 +11,41 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <HeroText
-    tagline="Open-Source Portfolio"
-  >
+  <HeroText tagline="Open-Source Portfolio">
     <Fragment slot="title">
       <span class="block">Infrastructure &</span>
       <span class="text-gradient" data-water-loop>Application Projects</span>
     </Fragment>
 
     <Fragment slot="subtitle">
-      Upstream Labs supports open-source projects in Rust, AI, and systems infrastructure. Explore tools for local inference, agent development, robotics, and collaboration over Matrix.
+      Upstream Labs supports open-source projects in Rust, AI, and systems infrastructure. Explore tools for local
+      inference, agent development, robotics, and collaboration over Matrix.
     </Fragment>
-    <nav slot="content" aria-label="Featured projects" class="featured-chips mt-6 flex flex-wrap items-center justify-center gap-2">
+    <nav
+      slot="content"
+      aria-label="Featured projects"
+      class="featured-chips mt-6 flex flex-wrap items-center justify-center gap-2"
+    >
       <span class="font-semibold text-ink-700 dark:text-white">Featured projects</span>
-      {portfolio.featured.map(({ id, title, image }) => (
-        <a class="project-chip" data-project={id} href={`#${id}`}><span class="chip-logo"><img src={image.src} alt="" width="22" height="22" /></span>{title}</a>
-      ))}
+      {
+        portfolio.featured.map(({ id, title, image }) => (
+          <a class="project-chip" data-project={id} href={`#${id}`}>
+            <span class="chip-logo">
+              <img src={image.src} alt="" width="22" height="22" />
+            </span>
+            {title}
+          </a>
+        ))
+      }
     </nav>
   </HeroText>
-
-
 
   <PortfolioBrowser locale="en" />
 
   <!-- CTA *************************** -->
 
-  <CallToAction deep
+  <CallToAction
+    deep
     actions={[
       {
         variant: 'primary',

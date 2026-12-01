@@ -31,32 +31,32 @@ const Panel = deep ? JoinPanel : Fragment;
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   <Panel>
-  <div class="mx-auto max-w-3xl text-center">
-    <Headline
-      title={title}
-      subtitle={subtitle}
-      tagline={tagline}
-      classes={{
-        container: 'mb-0 md:mb-0',
-        title: 'text-4xl md:text-4xl font-bold tracking-tighter mb-4 font-heading',
-        subtitle: 'text-xl text-muted dark:text-slate-400',
-      }}
-    />
-    {
-      actions && (
-        <div class="mx-auto mt-6 flex max-w-xs flex-col gap-4 sm:max-w-md sm:flex-row sm:justify-center">
-          {Array.isArray(actions) ? (
-            actions.map((action) => (
-              <div class="flex w-full sm:w-auto">
-                <Button {...(action || {})} class="w-full sm:mb-0" />
-              </div>
-            ))
-          ) : (
-            <Fragment set:html={actions} />
-          )}
-        </div>
-      )
-    }
-  </div>
+    <div class="mx-auto max-w-3xl text-center">
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        tagline={tagline}
+        classes={{
+          container: 'mb-0 md:mb-0',
+          title: 'text-4xl md:text-4xl font-bold tracking-tighter mb-4 font-heading',
+          subtitle: 'text-xl text-muted dark:text-slate-400',
+        }}
+      />
+      {
+        actions && (
+          <div class="mx-auto mt-6 flex max-w-xs flex-col gap-4 sm:max-w-md sm:flex-row sm:justify-center">
+            {Array.isArray(actions) ? (
+              actions.map((action) => (
+                <div class="flex w-full sm:w-auto">
+                  <Button {...(action || {})} class="w-full sm:mb-0" />
+                </div>
+              ))
+            ) : (
+              <Fragment set:html={actions} />
+            )}
+          </div>
+        )
+      }
+    </div>
   </Panel>
 </WidgetWrapper>

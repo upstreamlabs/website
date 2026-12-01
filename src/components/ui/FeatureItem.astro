@@ -10,55 +10,148 @@ interface Props {
 }
 
 const { item, defaultIcon, classes = {} } = Astro.props;
-const { id, href, title, description, icon = defaultIcon, image, links, callToAction, classes: itemClasses = {} } = item;
-const actionTarget = callToAction?.target ?? (String(callToAction?.href ?? '').startsWith('http') ? '_blank' : undefined);
+const {
+  id,
+  href,
+  title,
+  description,
+  icon = defaultIcon,
+  image,
+  links,
+  callToAction,
+  classes: itemClasses = {},
+} = item;
+const actionTarget =
+  callToAction?.target ?? (String(callToAction?.href ?? '').startsWith('http') ? '_blank' : undefined);
 ---
 
 <article id={id} class={twMerge('feature', href && 'linked-feature', classes.panel, itemClasses.panel)}>
   <header>
-    {image ? (
-      <span class="feature-image">
-        <img src={image.src} alt={image.alt ?? ''} loading="lazy" decoding="async" />
-      </span>
-    ) : icon && (
-      <Icon name={icon} aria-hidden="true" class={twMerge('size-6 shrink-0 text-secondary dark:text-azure-300', classes.icon, itemClasses.icon)} />
-    )}
-    {title && <h3 class={twMerge(classes.title, itemClasses.title)}>
-      {href ? <a class="card-link" href={href}>{title}</a> : title}
-    </h3>}
+    {
+      image ? (
+        <span class="feature-image">
+          <img src={image.src} alt={image.alt ?? ''} loading="lazy" decoding="async" />
+        </span>
+      ) : (
+        icon && (
+          <Icon
+            name={icon}
+            aria-hidden="true"
+            class={twMerge('size-6 shrink-0 text-secondary dark:text-azure-300', classes.icon, itemClasses.icon)}
+          />
+        )
+      )
+    }
+    {
+      title && (
+        <h3 class={twMerge(classes.title, itemClasses.title)}>
+          {href ? (
+            <a class="card-link" href={href}>
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
+      )
+    }
   </header>
   {description && <p class={twMerge(classes.description, itemClasses.description)} set:html={description} />}
-  {links && (
-    <ul class="project-links" role="list">
-      {links.map(({ text, href }) => (
-        <li><a href={href} target="_blank" rel="noopener noreferrer" class="feature-link">
-          {text}<span class="sr-only"> · {title}</span>
-        </a></li>
-      ))}
-    </ul>
-  )}
-  {callToAction && (
-    <a href={callToAction.href} target={actionTarget} rel={callToAction.rel ?? (actionTarget === '_blank' ? 'noopener noreferrer' : undefined)} class={twMerge('feature-link', classes.action, itemClasses.action)}>
-      {callToAction.text}
-    </a>
-  )}
+  {
+    links && (
+      <ul class="project-links" role="list">
+        {links.map(({ text, href }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer" class="feature-link">
+              {text}
+              <span class="sr-only"> · {title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    callToAction && (
+      <a
+        href={callToAction.href}
+        target={actionTarget}
+        rel={callToAction.rel ?? (actionTarget === '_blank' ? 'noopener noreferrer' : undefined)}
+        class={twMerge('feature-link', classes.action, itemClasses.action)}
+      >
+        {callToAction.text}
+      </a>
+    )
+  }
 </article>
 
 <style>
-  .feature { min-width: 0; scroll-margin-top: 7rem; }
-  .linked-feature { position: relative; padding: 1.2rem; border: 1px solid rgb(128 148 175 / 40%); border-radius: 1rem; }
-  .linked-feature p { overflow-wrap: anywhere; }
-  .card-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
-  .card-link:hover, .card-link:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
-  .card-link:focus-visible::after { outline: 3px solid var(--aw-color-primary); outline-offset: 3px; }
-  header { display: flex; gap: 0.9rem; align-items: center; }
-  h3 { color: var(--aw-color-text-heading); font-size: 1.35rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; }
-  p { margin-top: 0.9rem; max-width: 61ch; color: rgb(65 80 102); line-height: 1.68; }
-  :global(.dark) p { color: rgb(193 205 221); }
-  .feature-image { flex: none; width: 2.65rem; }
-  .feature-image img { width: 100%; object-fit: contain; }
-  .project-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .linked-feature .feature-link { position: relative; z-index: 1; }
+  .feature {
+    min-width: 0;
+    scroll-margin-top: 7rem;
+  }
+  .linked-feature {
+    position: relative;
+    padding: 1.2rem;
+    border: 1px solid rgb(128 148 175 / 40%);
+    border-radius: 1rem;
+  }
+  .linked-feature p {
+    overflow-wrap: anywhere;
+  }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+  }
+  .card-link:hover,
+  .card-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .card-link:focus-visible::after {
+    outline: 3px solid var(--aw-color-primary);
+    outline-offset: 3px;
+  }
+  header {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+  }
+  h3 {
+    color: var(--aw-color-text-heading);
+    font-size: 1.35rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  p {
+    margin-top: 0.9rem;
+    max-width: 61ch;
+    color: rgb(65 80 102);
+    line-height: 1.68;
+  }
+  :global(.dark) p {
+    color: rgb(193 205 221);
+  }
+  .feature-image {
+    flex: none;
+    width: 2.65rem;
+  }
+  .feature-image img {
+    width: 100%;
+    object-fit: contain;
+  }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .linked-feature .feature-link {
+    position: relative;
+    z-index: 1;
+  }
   .feature-link {
     @apply inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-azure-700 underline underline-offset-4 decoration-azure-300/80 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-azure-300 dark:decoration-azure-400/50;
   }

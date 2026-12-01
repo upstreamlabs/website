@@ -4,39 +4,81 @@ import ProjectCard from '~/components/ui/ProjectCard.astro';
 import type { PortfolioProject } from '~/data/portfolio';
 import { getStars } from '~/data/github-stars';
 
-interface Props { items: PortfolioProject[]; title: string; directory: string; locale: 'en' | 'cn' }
+interface Props {
+  items: PortfolioProject[];
+  title: string;
+  directory: string;
+  locale: 'en' | 'cn';
+}
 const { items, title, directory, locale } = Astro.props;
-const stars = await Promise.all(items.map(item => getStars(item.repo)));
+const stars = await Promise.all(items.map((item) => getStars(item.repo)));
 ---
 
 <section id="latest-projects" aria-labelledby="latest-projects-heading">
   <header>
     <h2 id="latest-projects-heading">{title}</h2>
-    <a class="directory-link" href={`/${locale}/projects/`}>{directory}<Icon name="tabler:arrow-right" aria-hidden="true" /></a>
+    <a class="directory-link" href={`/${locale}/projects/`}
+      >{directory}<Icon name="tabler:arrow-right" aria-hidden="true" /></a
+    >
   </header>
   <ul class="featured-grid" role="list">
-    {items.map((project, i) => (
-      <li><ProjectCard {project} stars={stars[i]} compact /></li>
-    ))}
+    {
+      items.map((project, i) => (
+        <li>
+          <ProjectCard {project} stars={stars[i]} compact />
+        </li>
+      ))
+    }
   </ul>
 </section>
 
 <style>
-  section { scroll-margin-top: 7rem; }
-  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 2rem; margin-bottom: clamp(1.1rem, 3vw, 2rem); }
-  h2 { font: 680 clamp(1.85rem, 3.5vw, 2.7rem)/1.12 var(--aw-font-heading); letter-spacing: -.04em; }
-  .directory-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .94rem; font-weight: 650; color: var(--aw-color-primary); }
-  .directory-link:hover, .directory-link:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
-  .directory-link svg { width: 1em; height: 1em; }
+  section {
+    scroll-margin-top: 7rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 2rem;
+    margin-bottom: clamp(1.1rem, 3vw, 2rem);
+  }
+  h2 {
+    font: 680 clamp(1.85rem, 3.5vw, 2.7rem) / 1.12 var(--aw-font-heading);
+    letter-spacing: -0.04em;
+  }
+  .directory-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: 0.94rem;
+    font-weight: 650;
+    color: var(--aw-color-primary);
+  }
+  .directory-link:hover,
+  .directory-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .directory-link svg {
+    width: 1em;
+    height: 1em;
+  }
   .featured-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1rem, 2vw, 1.6rem);
   }
   @media (min-width: 42rem) {
-    .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .featured-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (min-width: 64rem) {
-    .featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .featured-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

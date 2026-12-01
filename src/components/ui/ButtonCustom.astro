@@ -16,12 +16,7 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
 ---
 
 <div class={className || 'btn outline btn-hover xl'}>
-  <a
-    href={link}
-    class="btn-click"
-    target={targetAttr}
-    rel={relAttr}
-  >
+  <a href={link} class="btn-click" target={targetAttr} rel={relAttr}>
     <div class="btn-content duplicate">
       <div class="btn-fill"></div>
       <span>{text}</span>
@@ -138,9 +133,15 @@ const relAttr = openInNewTab ? 'noopener noreferrer' : undefined;
 
   /* Hover effect class */
   @media (prefers-reduced-motion: no-preference) {
-    .btn-fill { transition: transform .3s ease; }
-    .btn-hover { transition: transform .2s ease; }
-    .btn-hover:is(:hover, :focus-within) { transform: translateY(-2px); }
+    .btn-fill {
+      transition: transform 0.3s ease;
+    }
+    .btn-hover {
+      transition: transform 0.2s ease;
+    }
+    .btn-hover:is(:hover, :focus-within) {
+      transform: translateY(-2px);
+    }
   }
 
   .btn-hover:is(:hover, :focus-within) {

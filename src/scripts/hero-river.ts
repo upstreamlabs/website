@@ -6,8 +6,7 @@ const readHex = (value: string, fallback: RGB): RGB => {
   const n = parseInt(match[1], 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
-const mix = (a: RGB, b: RGB, k: number) =>
-  a.map((v, i) => Math.round(v + (b[i] - v) * k)) as RGB;
+const mix = (a: RGB, b: RGB, k: number) => a.map((v, i) => Math.round(v + (b[i] - v) * k)) as RGB;
 
 const smoothstep = (value: number) => {
   const t = Math.max(0, Math.min(1, value));
@@ -20,9 +19,14 @@ export function mountRiver(canvas: HTMLCanvasElement) {
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const start = performance.now();
-  let W = 0, H = 0, raf = 0, visible = false;
-  let deep: RGB = [37, 99, 235], source: RGB = [15, 183, 154], bank = 'rgba(148,163,184,.35)';
-  const now = () => motion.matches ? (performance.now() - start) / 1000 : 0;
+  let W = 0,
+    H = 0,
+    raf = 0,
+    visible = false;
+  let deep: RGB = [37, 99, 235],
+    source: RGB = [15, 183, 154],
+    bank = 'rgba(148,163,184,.35)';
+  const now = () => (motion.matches ? (performance.now() - start) / 1000 : 0);
   const readColors = () => {
     const cs = getComputedStyle(canvas);
     const dark = document.documentElement.classList.contains('dark');
@@ -31,10 +35,13 @@ export function mountRiver(canvas: HTMLCanvasElement) {
     bank = cs.getPropertyValue('--river-bank').trim();
   };
   // The channel sweeps across the lower hero, with a tributary entering from the right.
-  const center = (v: number, t: number) => W * (
-    0.83 - 0.42 * v + 0.14 * Math.sin(v * 6.28 - 0.75)
-    + 0.048 * Math.sin(v * 9 + 0.7 + t * 0.32) + 0.025 * Math.sin(v * 6 - t * 0.26)
-  );
+  const center = (v: number, t: number) =>
+    W *
+    (0.83 -
+      0.42 * v +
+      0.14 * Math.sin(v * 6.28 - 0.75) +
+      0.048 * Math.sin(v * 9 + 0.7 + t * 0.32) +
+      0.025 * Math.sin(v * 6 - t * 0.26));
 
   const draw = (t: number) => {
     ctx.clearRect(0, 0, W, H);
@@ -51,8 +58,7 @@ export function mountRiver(canvas: HTMLCanvasElement) {
 
       // A transparent margin plus a gradual loss of both ink and dot size
       // lets individual dots disappear before any side of the canvas.
-      const verticalFade = smoothstep((v - 0.08) / 0.17)
-        * smoothstep((H - pitch - y) / (H * 0.23));
+      const verticalFade = smoothstep((v - 0.08) / 0.17) * smoothstep((H - pitch - y) / (H * 0.23));
       const bankWidth = mainWidth + 4 * pitch;
       const startX = Math.max(pitch, Math.floor((mainX - bankWidth) / pitch) * pitch);
       const endX = Math.min(W - pitch, Math.max(mainX + bankWidth, branchX + branchWidth + 4 * pitch));
@@ -68,7 +74,7 @@ export function mountRiver(canvas: HTMLCanvasElement) {
 
         const fade = verticalFade * smoothstep((Math.min(x, W - x) - pitch) / (W * 0.08));
         const distance = branch > main && branch > 0 ? branchDistance : mainDistance;
-        const crest = 0.5 + 0.5 * Math.cos(y / pitch * 0.62 - distance / pitch * 0.32 + t * 2.8);
+        const crest = 0.5 + 0.5 * Math.cos((y / pitch) * 0.62 - (distance / pitch) * 0.32 + t * 2.8);
         const ink = strength * (0.27 + 0.73 * crest);
         ctx.fillStyle = ink > 0.02 ? water : bank;
         ctx.globalAlpha = fade * bankFade * (ink > 0.02 ? 0.28 + 0.67 * ink : 1);
@@ -81,8 +87,10 @@ export function mountRiver(canvas: HTMLCanvasElement) {
   };
 
   const resize = () => {
-    const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-    const width = Math.round(r.width * d), height = Math.round(r.height * d);
+    const r = canvas.getBoundingClientRect(),
+      d = Math.min(2, devicePixelRatio || 1);
+    const width = Math.round(r.width * d),
+      height = Math.round(r.height * d);
     if (W === r.width && H === r.height && canvas.width === width && canvas.height === height) return;
     W = r.width;
     H = r.height;
@@ -109,7 +117,7 @@ export function mountRiver(canvas: HTMLCanvasElement) {
       draw(0);
     }
   };
-  const onVis = () => document.hidden ? pause() : play();
+  const onVis = () => (document.hidden ? pause() : play());
 
   readColors();
   resize();
@@ -117,7 +125,8 @@ export function mountRiver(canvas: HTMLCanvasElement) {
   ro.observe(canvas);
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    visible ? play() : pause();
+    if (visible) play();
+    else pause();
   });
   io.observe(canvas);
   const mo = new MutationObserver(() => {

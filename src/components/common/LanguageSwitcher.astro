@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, stripLangFromPath, defaultLang } from '~/i18n';
+import { getLangFromUrl, getLocalizedPath, defaultLang } from '~/i18n';
 
 export interface Props {
   class?: string;
@@ -8,20 +8,17 @@ export interface Props {
 const { class: className = '' } = Astro.props;
 
 const currentLang = getLangFromUrl(Astro.url);
-const currentPath = stripLangFromPath(Astro.url.pathname);
 
 // Determine switch target: if on English, go to Chinese; if on Chinese, go to English
 const isEnglish = currentLang === defaultLang;
-const switchLink = isEnglish ? `/cn${currentPath}` : currentPath;
+const otherLocale = isEnglish ? 'cn' : 'en';
+const switchLink = getLocalizedPath(Astro.url.pathname, otherLocale) ?? `/${otherLocale}/`;
 const switchText = isEnglish ? 'CN' : 'EN';
 ---
 
 <a
   href={switchLink}
-  class:list={[
-    'lang-switch',
-    className,
-  ]}
+  class:list={['lang-switch', className]}
   aria-label={isEnglish ? 'Switch to Chinese' : 'Switch to English'}
 >
   {switchText}

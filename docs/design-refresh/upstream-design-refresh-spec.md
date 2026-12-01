@@ -11,21 +11,21 @@
 1. Work phase by phase: **A → B → C → D**. Tickets inside a phase are independent and can run in parallel.
 2. Every copy change goes into both `/en` and `/cn`.
 3. Every animation lives inside `@media (prefers-reduced-motion: no-preference)`. The still frame must look finished.
-4. Don't change copy unless a ticket says so. Text marked *suggested copy* needs sign-off from Haochen before shipping.
+4. Don't change copy unless a ticket says so. Text marked _suggested copy_ needs sign-off from Haochen before shipping.
 5. Before closing a ticket, check its **Done when** line at 375, 768, 1024 and 1440px, in light and dark.
 
 ---
 
 ## 1. What's wrong today (measured)
 
-| ID | Problem | Measurement |
-|---|---|---|
-| A1 | Contact page is a dead end | `main` contains **0 links**. Email is plain text, "Follow us on X" isn't linked, the six help cards aren't clickable. Join Us, Get in touch, Join our programs and Become a Mentor all lead here. |
-| A2 | Five different left edges | At 1440px: copyright 97px, header logo 68px, content 169px, footer logo 247px, footer columns 518px. Content uses `.reading-width` (68rem); `Footer.astro` uses `max-w-7xl mx-auto px-4 sm:px-6` with `lg:text-center` on the logo column; the header row spans the full window. |
-| A3 | "Flows Open" turns violet | `.text-gradient` = `linear-gradient(135deg, start, end)` = blue → orange; the sRGB midpoint is greyed violet. `--aw-gradient-mid` (teal) is defined and unused. |
-| A4 | Button labels fail contrast | White on the teal end of `.btn-primary` (`#0FB79A`) = **2.54:1**. Dark mode: white on `#60A5FA` = 2.54:1, on `#34D399` = **1.92:1**. `.header-cta-btn` / `.floating-cta-btn` use `rgba(0,200,168,.85)` under white text: same problem. |
-| A5 | Muted text below AA | `--aw-color-text-muted: rgb(56 72 98 / 72%)` = **4.11:1** on `#F5F7FC`, used for 14px footer links. |
-| A6 | About "values" drawing illegible | Inline SVG in `src/pages/en/about.astro` with 10px text; the Open collaboration card overlaps the "VALUE SYSTEM" label; "Products should expand shared acc…" is clipped; content duplicates the list beside it. |
+| ID  | Problem                          | Measurement                                                                                                                                                                                                                                                                      |
+| --- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | Contact page is a dead end       | `main` contains **0 links**. Email is plain text, "Follow us on X" isn't linked, the six help cards aren't clickable. Join Us, Get in touch, Join our programs and Become a Mentor all lead here.                                                                                |
+| A2  | Five different left edges        | At 1440px: copyright 97px, header logo 68px, content 169px, footer logo 247px, footer columns 518px. Content uses `.reading-width` (68rem); `Footer.astro` uses `max-w-7xl mx-auto px-4 sm:px-6` with `lg:text-center` on the logo column; the header row spans the full window. |
+| A3  | "Flows Open" turns violet        | `.text-gradient` = `linear-gradient(135deg, start, end)` = blue → orange; the sRGB midpoint is greyed violet. `--aw-gradient-mid` (teal) is defined and unused.                                                                                                                  |
+| A4  | Button labels fail contrast      | White on the teal end of `.btn-primary` (`#0FB79A`) = **2.54:1**. Dark mode: white on `#60A5FA` = 2.54:1, on `#34D399` = **1.92:1**. `.header-cta-btn` / `.floating-cta-btn` use `rgba(0,200,168,.85)` under white text: same problem.                                           |
+| A5  | Muted text below AA              | `--aw-color-text-muted: rgb(56 72 98 / 72%)` = **4.11:1** on `#F5F7FC`, used for 14px footer links.                                                                                                                                                                              |
+| A6  | About "values" drawing illegible | Inline SVG in `src/pages/en/about.astro` with 10px text; the Open collaboration card overlaps the "VALUE SYSTEM" label; "Products should expand shared acc…" is clipped; content duplicates the list beside it.                                                                  |
 
 Also found (P1–P2, covered by tickets below):
 
@@ -57,14 +57,14 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 
 ### The six parts
 
-| Part | What it is | Where it's allowed |
-|---|---|---|
-| Channel | The U as a container | Rounded Join panel, project logo tiles |
-| Droplet | 2:3 teardrop, tip up — the only icon the site invents | Active nav marker, list bullets, chips, loading, back-to-top |
-| Rise | Droplets lift and fade | Join panel background only. Max 12 |
-| Ripple | Rings that spread and fade | Button press, tile/card hover; idle only on the main Join button |
-| Wave | A drifting edge | Only directly above deep sections (Join panel/footer) |
-| Flow line | Dashes travelling along a path | Diagrams: Mission water cycle, Training Camp route |
+| Part      | What it is                                            | Where it's allowed                                               |
+| --------- | ----------------------------------------------------- | ---------------------------------------------------------------- |
+| Channel   | The U as a container                                  | Rounded Join panel, project logo tiles                           |
+| Droplet   | 2:3 teardrop, tip up — the only icon the site invents | Active nav marker, list bullets, chips, loading, back-to-top     |
+| Rise      | Droplets lift and fade                                | Join panel background only. Max 12                               |
+| Ripple    | Rings that spread and fade                            | Button press, tile/card hover; idle only on the main Join button |
+| Wave      | A drifting edge                                       | Only directly above deep sections (Join panel/footer)            |
+| Flow line | Dashes travelling along a path                        | Diagrams: Mission water cycle, Training Camp route               |
 
 ### Rules
 
@@ -75,15 +75,15 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 
 ### Placement on Home (top → bottom)
 
-| Section | Motif | Ticket |
-|---|---|---|
-| Header | Logo stays exactly as it is; a small droplet marks the current page | B2 |
-| Hero | A decorative halftone river spans the hero background; "Flows Open" blue → teal | C1, A3 |
-| Metrics | One stats set, counts up once | C2 |
-| Projects | Six individual project cards in a responsive grid with a link to the full directory | C3 |
-| Mission | Build → Connect → Sustain as a water cycle | C4 |
-| Join | Deep-water panel, rising droplets, idle ring on the button | C5 |
-| Footer | Wave edge into the deep pool; add GitHub | C5, A2 |
+| Section  | Motif                                                                               | Ticket |
+| -------- | ----------------------------------------------------------------------------------- | ------ |
+| Header   | Logo stays exactly as it is; a small droplet marks the current page                 | B2     |
+| Hero     | A decorative halftone river spans the hero background; "Flows Open" blue → teal     | C1, A3 |
+| Metrics  | One stats set, counts up once                                                       | C2     |
+| Projects | Six individual project cards in a responsive grid with a link to the full directory | C3     |
+| Mission  | Build → Connect → Sustain as a water cycle                                          | C4     |
+| Join     | Deep-water panel, rising droplets, idle ring on the button                          | C5     |
+| Footer   | Wave edge into the deep pool; add GitHub                                            | C5, A2 |
 
 ---
 
@@ -92,6 +92,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 ### Phase A — fix first (P0)
 
 #### A1 · Contact page actions
+
 - **Files:** contact page under `src/pages/en/` and `src/pages/cn/`, `src/components/widgets/FeaturesCards.astro` (let items take an `href`)
 - **Change:**
   - Program Applications → `https://camp.upstreamlabs.org` (or `mailto:info@upstreamlabs.org?subject=Program%20application`)
@@ -104,12 +105,14 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 - **Done when:** `main` has ≥ 7 working links; every card has exactly one action; keyboard focus is visible on each.
 
 #### A2 · One container
+
 - **Files:** `src/components/widgets/HeaderNew.astro`, `src/components/widgets/Footer.astro`, `src/assets/styles/tailwind.css`
 - **Change:** header row, `main` and footer all use `.reading-width` (`width: calc(100% - 2 * clamp(1.5rem, 5vw, 4.5rem)); max-width: min(64rem, 1088px); margin-inline: auto`). In `Footer.astro` replace `max-w-7xl mx-auto px-4 sm:px-6` with `reading-width`, and remove `lg:text-center` / `lg:justify-center` from the logo column.
 - **Note:** only the containers change. `Logo.astro` is not edited, so the logo keeps the spacing it has inside its own box today.
 - **Done when:** header row, content, first footer column and copyright share one left edge (±1px) at 375, 1024 and 1440px; right edges of the Join button and the last footer item also line up.
 
 #### A3 · Headline gradient
+
 - **Files:** `src/assets/styles/tailwind.css`
 - **Code:**
 
@@ -135,6 +138,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 - **Done when:** "Flows Open" and "开放流动" show blue → teal with no violet midpoint, in light and dark.
 
 #### A4 · Button contrast (+ B1 tokens, B3 ripple CSS)
+
 - **Files:** `src/assets/styles/tailwind.css`, `src/components/widgets/HeaderNew.astro` (`.header-cta-btn`, `.floating-cta-btn` only)
 - **Code:**
 
@@ -180,11 +184,13 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 - **Done when:** every button label is ≥ 4.5:1 across its full gradient in light and dark (white on `#0E7490` = 5.36:1; `#07111F` on `#93C5FD` = 7.4:1).
 
 #### A5 · Muted text contrast
+
 - **Files:** where `--aw-color-text-muted` is defined (AstroWind keeps the `--aw-*` tokens in `src/components/CustomStyles.astro`)
 - **Change:** `--aw-color-text-muted: #4F5D75;` (solid, 6.21:1 on `#F5F7FC`, 6.66:1 on white). Leave dark mode (already 6.98:1).
 - **Done when:** footer links and stat labels are ≥ 4.5:1.
 
 #### A6 · Replace the About values drawing
+
 - **Files:** `src/pages/en/about.astro`, `src/pages/cn/about.astro`
 - **Change:** delete the inline values SVG (the one containing "VALUE SYSTEM" / "Build trust in the open"). Give the three values (Open Collaboration, Public Goods First, Sustainable Growth) the full width as three cards, or reuse the C4 water-cycle component.
 - **Done when:** no text under 14px; nothing overlaps; each value appears once.
@@ -192,6 +198,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 ### Phase B — motif foundation (P1)
 
 #### B1 · Water tokens
+
 - **Files:** `src/components/CustomStyles.astro` (or `:root` in `tailwind.css`)
 - **Code:** the `:root` token block in A4 above, plus:
 
@@ -204,6 +211,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 - **Done when:** all new components use tokens; no hard-coded hex outside the token block.
 
 #### B2 · Nav droplet + `aria-current`
+
 - **Files:** `src/components/widgets/HeaderNew.astro` — nav links only; the logo markup and styles are not touched
 - **Code:**
 
@@ -235,6 +243,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 - **Done when:** the old underline is gone; the active top-level link has `aria-current="page"` and a droplet; hover/focus shows a faint preview.
 
 #### B3 · Ripple feedback + `water.ts`
+
 - **Files:** `tailwind.css` (CSS in A4), new `src/scripts/water.ts`, `src/layouts/Layout.astro` (import it)
 - **Code:**
 
@@ -272,6 +281,7 @@ document.addEventListener('astro:page-load', () => {
 - **Done when:** ripple starts under the pointer on `.btn-primary`, `.btn-secondary`, `[data-ripple]`; no layout shift; nothing under reduced motion; loops with `data-water-loop` pause off screen.
 
 #### B4 · Water primitives
+
 - **Files:** new `src/components/water/WaveEdge.astro`, `src/components/water/RisingDroplets.astro`, `src/components/water/Droplet.astro` (inline SVG of the 18×27 droplet, `aria-hidden`, `currentColor`)
 - **Code:**
 
@@ -355,8 +365,9 @@ A broad current winds from the lower hero to a narrow teal source. A tributary m
 - **Done when.** Check 375, 768, 1024 and 1440px in both themes and locales. Verify motion preferences, pause and resume, theme changes and navigation away and back. Run Lighthouse on Home for accessibility, CLS and TBT, and check the protected logo and favicon paths.
 
 #### C2 · One stats set
+
 - **Files:** new `src/data/stats.ts` (values + "as of" date), `src/components/widgets/Stats.astro`, `HomePage.astro`, `src/pages/en/about.astro`, `src/pages/en/projects.astro` (+ `/cn`)
-- **Change:** one source; render final numbers in HTML; count up over 1.2s once when 60% visible; `font-variant-numeric: tabular-nums`. Show the block once per page (About *or* Projects carries the full set, not both). Phone: 2 columns.
+- **Change:** one source; render final numbers in HTML; count up over 1.2s once when 60% visible; `font-variant-numeric: tabular-nums`. Show the block once per page (About _or_ Projects carries the full set, not both). Phone: 2 columns.
 - **Code:**
 
 ```ts
@@ -386,6 +397,7 @@ if (!reduce) {
 - **Done when:** the same numbers appear everywhere; no width jump during counting.
 
 #### C3 · Project cards
+
 - **Files:** new `src/components/ui/ProjectCard.astro`, `src/components/widgets/ProjectDirectory.astro`, `src/components/ui/FeatureItem.astro` (remove project/Rapier special cases), `src/data/portfolio.ts`, new `src/data/github-stars.ts`
 - **Change:** Home shows all six featured projects as individual cards in editorial order. Use one column on phones, two from 42rem and three from 64rem. Each summary, website link and GitHub link is directly accessible. Keep the link to the complete Projects directory. `portfolio.ts` gains `id`, `repo` (main repo for org URLs like `octos-org`, `hagency-org`), `tags` (from each project's own description, e.g. Dora: Robotics, Rust, ROS 2), and build-time `stars`. Get a square Rapier mark instead of the wordmark image.
 - **Code:**
@@ -459,20 +471,22 @@ export async function getStars(repo: string, fallback = 0) {
 - Use the same circular diagram at all widths. Build sits at the top, Connect at the lower right and Sustain at the lower left. Three clockwise arrowed arcs connect the nodes. The existing stage descriptions remain in HTML beside or above the drawing.
 - Put each caption alongside its own arc. Set the lower caption just below the loop. Set it on two horizontal lines with these approved words:
 
-| Edge | English lines | Chinese lines |
-|---|---|---|
-| Build → Connect | projects reach / developers | 项目触达 / 开发者 |
-| Connect → Sustain | communities / become partners | 社区成为 / 伙伴 |
-| Sustain → Build | all commits / return upstream | 所有提交， / 回到源头 |
+| Edge              | English lines                 | Chinese lines         |
+| ----------------- | ----------------------------- | --------------------- |
+| Build → Connect   | projects reach / developers   | 项目触达 / 开发者     |
+| Connect → Sustain | communities / become partners | 社区成为 / 伙伴       |
+| Sustain → Build   | all commits / return upstream | 所有提交， / 回到源头 |
 
 - **Done when:** the caption is closer to its own arc than to either other arc, with clear space around the words and arrowheads. The travelling droplet follows the circle and remains upright. Reduced motion shows the static labelled loop. The accessible description identifies the source and destination of each caption.
 
 #### C5 · Join panel + footer in deep water
+
 - **Files:** `HomePage.astro` (`.join`), `src/components/widgets/CallToAction.astro` (About/Projects CTAs), `Footer.astro`, `src/navigation.ts`
 - **Change:** Join/CTA becomes a deep panel (`var(--grad-deep)`, radius 1.5rem, text `#EAF2FF` / `#B9C8DE`) with `<RisingDroplets />` behind the text and a slow idle ring around the button (`.ring-cta`, see B4 code). `<WaveEdge />` sits directly above the footer; render `<Footer theme="dark" />` (the prop already exists) so the logo shows its current dark-mode version, unchanged; footer background `--deep-900`, text `#C9D6EA`, links `#A9B9D1`. Add the GitHub org link next to X in `socialLinks`.
 - **Done when:** panel text ≥ 4.5:1; the wave loops without a seam; footer edges match A2; no edits to the logo.
 
 #### C6 · About: Training Camp route + hero height
+
 - **Files:** `src/pages/en/about.astro`, `/cn`, `src/components/widgets/Steps.astro` / `src/components/ui/Timeline.astro` as needed
 - **Change:** draw Upstream Training Camp as a river climbing a mountain: Base Camp (river mouth) → Ascend Camp → Summit Camp (the spring, with the brand droplet). Dashes flow down; a droplet climbs up. Stage descriptions come from camp.upstreamlabs.org (none are invented here). Below 600px hide the SVG labels and show the three names as an HTML row. Make the About hero height follow its content.
 - **Code:**
@@ -504,27 +518,30 @@ export async function getStars(repo: string, fallback = 0) {
 - **Done when:** no first screen is more than ~20% empty; labels readable at every width.
 
 #### C7 · Projects page
+
 - **Files:** `src/pages/en/projects.astro`, `/cn`
 - **Change:** use C3 cards; add filter chips All / Infrastructure / Applications with counts (`<button aria-pressed>`); replace the underlined "Featured projects" links with logo chips.
 - **Done when:** filters work by keyboard; counts match `portfolio.ts`.
 
 #### C8 · Mobile header
+
 - **Files:** `HeaderNew.astro`, `HomePage.astro`
 - **Change:** menu button becomes a 44px ghost button (transparent, 1.5px border, two-line icon); metrics in two columns. Logo untouched.
 - **Done when:** at 375px the menu button no longer outweighs the logo; the two stats sit side by side.
 
 #### C9 · Nav labels and links
+
 - **Files:** `src/navigation.ts`, `HomePage.astro`
 - **Change:** one name for the camp link: EN "Upstream Training Camp", CN "Upstream 训练营" in both header dropdown and footer (today: "Upstream 2025" / "源起之道" / "Upstream 训练营" — confirm the final names with the team).
 - **Done when:** header and footer, EN and CN, name the camp the same way.
 
 ### Phase D — polish (P2)
 
-| ID | Change | Files | Done when |
-|---|---|---|---|
-| D1 | Remove the unused Noto Serif SC Google Fonts stylesheet and the Inter import; add CJK fallbacks: `'Manrope Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif` | `src/layouts/Layout.astro` / `CommonMeta`, `tailwind.css` | No request to fonts.googleapis.com; CN pages use a CJK sans |
-| D2 | English h1 `letter-spacing: -0.058em` → `-0.04em` (CN keeps −0.025em) | `HomePage.astro` | No touching letters in "Flows" |
-| D3 | Motion audit: every keyframe behind `no-preference`; every loop carries `data-water-loop` | all water components | OS reduced motion: nothing moves; CLS unchanged |
+| ID  | Change                                                                                                                                                                                                                            | Files                                                     | Done when                                                   |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| D1  | Remove the unused Noto Serif SC Google Fonts stylesheet and the Inter import; add CJK fallbacks: `'Manrope Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif` | `src/layouts/Layout.astro` / `CommonMeta`, `tailwind.css` | No request to fonts.googleapis.com; CN pages use a CJK sans |
+| D2  | English h1 `letter-spacing: -0.058em` → `-0.04em` (CN keeps −0.025em)                                                                                                                                                             | `HomePage.astro`                                          | No touching letters in "Flows"                              |
+| D3  | Motion audit: every keyframe behind `no-preference`; every loop carries `data-water-loop`                                                                                                                                         | all water components                                      | OS reduced motion: nothing moves; CLS unchanged             |
 
 ---
 

@@ -5,7 +5,9 @@ import FeatureItem from '~/components/ui/FeatureItem.astro';
 import { twMerge } from 'tailwind-merge';
 import type { Features } from '~/types';
 
-interface Props extends Features { boxed?: boolean }
+interface Props extends Features {
+  boxed?: boolean;
+}
 
 const {
   title = await Astro.slots.render('title'),
@@ -32,21 +34,36 @@ const columnClasses: Record<number, string> = {
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl ${classes.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes.headline as Record<string, string>} />
   {visual && <div class="mb-10 md:mb-16" set:html={visual} />}
-  {items.length > 0 && (
-    <div class={twMerge('grid gap-x-12 gap-y-9 lg:gap-x-16 lg:gap-y-12', columnClasses[columns], boxed && 'boxed-grid', itemClasses?.container)}>
-      {items.map(async (item) => item.id && Astro.slots.has(item.id) ? (
-        <div class="min-w-0">
-          <FeatureItem {item} {defaultIcon} classes={itemClasses} />
-          <Fragment set:html={await Astro.slots.render(item.id)} />
-        </div>
-      ) : <FeatureItem {item} {defaultIcon} classes={itemClasses} />)}
-    </div>
-  )}
+  {
+    items.length > 0 && (
+      <div
+        class={twMerge(
+          'grid gap-x-12 gap-y-9 lg:gap-x-16 lg:gap-y-12',
+          columnClasses[columns],
+          boxed && 'boxed-grid',
+          itemClasses?.container
+        )}
+      >
+        {items.map(async (item) =>
+          item.id && Astro.slots.has(item.id) ? (
+            <div class="min-w-0">
+              <FeatureItem {item} {defaultIcon} classes={itemClasses} />
+              <Fragment set:html={await Astro.slots.render(item.id)} />
+            </div>
+          ) : (
+            <FeatureItem {item} {defaultIcon} classes={itemClasses} />
+          )
+        )}
+      </div>
+    )
+  }
   <slot />
 </WidgetWrapper>
 
 <style>
-  .boxed-grid { gap: 1rem; }
+  .boxed-grid {
+    gap: 1rem;
+  }
   .boxed-grid :global(.feature) {
     padding: clamp(1.125rem, 2vw, 1.5rem);
     border: 1px solid rgb(37 99 235 / 16%);
@@ -57,5 +74,8 @@ const columnClasses: Record<number, string> = {
     border-color: rgb(148 163 184 / 24%);
     background: rgb(255 255 255 / 4%);
   }
-  .boxed-grid :global(article > header) { flex-direction: column; align-items: flex-start; }
+  .boxed-grid :global(article > header) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 </style>

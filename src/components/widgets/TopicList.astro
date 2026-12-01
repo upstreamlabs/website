@@ -2,7 +2,13 @@
 import { Icon } from 'astro-icon/components';
 import type { Item } from '~/types';
 
-interface Props { id: string; title: string; subtitle?: string; tagline?: string; items: Item[] }
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  tagline?: string;
+  items: Item[];
+}
 const { id, title, subtitle, tagline, items } = Astro.props;
 ---
 
@@ -13,35 +19,94 @@ const { id, title, subtitle, tagline, items } = Astro.props;
     {subtitle && <p class="intro">{subtitle}</p>}
   </header>
   <div>
-    {items.map(({ title, description, icon }, i) => (
-      <details name={id} open={i === 0}>
-        <summary>
-          {icon && <Icon name={icon} class="topic-icon" aria-hidden="true" />}
-          {title}
-          <Icon name="tabler:chevron-down" class="chevron" aria-hidden="true" />
-        </summary>
-        <p class="answer" set:html={description} />
-      </details>
-    ))}
+    {
+      items.map(({ title, description, icon }, i) => (
+        <details name={id} open={i === 0}>
+          <summary>
+            {icon && <Icon name={icon} class="topic-icon" aria-hidden="true" />}
+            {title}
+            <Icon name="tabler:chevron-down" class="chevron" aria-hidden="true" />
+          </summary>
+          <p class="answer" set:html={description} />
+        </details>
+      ))
+    }
   </div>
 </section>
 
 <style>
-  .topics { display: grid; gap: 1.5rem; padding-block: var(--section-padding); }
-  .eyebrow { margin-bottom: .7rem; color: var(--aw-color-primary); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  h2 { font: 670 clamp(1.7rem,3vw,2.4rem)/1.15 var(--aw-font-heading); letter-spacing: -.035em; text-wrap: balance; }
-  .intro, .answer { color: var(--aw-color-text-muted); line-height: 1.65; }
-  .intro { margin-top: .8rem; max-width: 38ch; }
-  details { border-top: 1px solid color-mix(in srgb,currentColor 17%,transparent); }
-  details:last-child { border-bottom: 1px solid color-mix(in srgb,currentColor 17%,transparent); }
-  summary { display: flex; align-items: center; gap: .7rem; min-height: 48px; padding: .85rem .15rem; cursor: pointer; font-weight: 650; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline: 2px solid var(--aw-color-primary); outline-offset: 2px; }
-  .topic-icon, .chevron { flex: none; width: 1.1rem; height: 1.1rem; color: var(--aw-color-primary); }
-  .chevron { margin-inline-start: auto; }
-  [open] > summary .chevron { transform: rotate(180deg); }
-  .answer { max-width: 59ch; padding: 0 .15rem 1.15rem; }
+  .topics {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: var(--section-padding);
+  }
+  .eyebrow {
+    margin-bottom: 0.7rem;
+    color: var(--aw-color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h2 {
+    font: 670 clamp(1.7rem, 3vw, 2.4rem) / 1.15 var(--aw-font-heading);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .intro,
+  .answer {
+    color: var(--aw-color-text-muted);
+    line-height: 1.65;
+  }
+  .intro {
+    margin-top: 0.8rem;
+    max-width: 38ch;
+  }
+  details {
+    border-top: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+  }
+  details:last-child {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 48px;
+    padding: 0.85rem 0.15rem;
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--aw-color-primary);
+    outline-offset: 2px;
+  }
+  .topic-icon,
+  .chevron {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--aw-color-primary);
+  }
+  .chevron {
+    margin-inline-start: auto;
+  }
+  [open] > summary .chevron {
+    transform: rotate(180deg);
+  }
+  .answer {
+    max-width: 59ch;
+    padding: 0 0.15rem 1.15rem;
+  }
   @media (min-width: 48rem) {
-    .topics { grid-template-columns: minmax(0,.85fr) minmax(0,1.4fr); gap: clamp(2rem,6vw,5rem); align-items: start; }
+    .topics {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: start;
+    }
   }
 </style>

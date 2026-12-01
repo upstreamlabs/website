@@ -7,10 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is the Upstream Labs website, built on the AstroWind template - an Astro 5 site using Tailwind CSS. Upstream Labs is devoted to building sustainable open-source ecosystems through training, mentorship, and funding.
 
 ### Key Programs
+
 - **Upstream 2025** (源起之道) - Flagship training program: https://camp.upstreamlabs.org
 - **GOBI Conference** - Global Open Source Business Innovation: https://gobi.upstreamlabs.org
 
 ### Social Links
+
 - X (Twitter): https://x.com/UpstreamLabs_X
 
 ## Commands
@@ -40,6 +42,7 @@ The site uses a YAML-based configuration loaded via a custom Astro integration:
 ### Path Aliases
 
 Use `~/` to import from `src/`:
+
 ```typescript
 import { something } from '~/utils/permalinks';
 ```
@@ -54,6 +57,7 @@ import { something } from '~/utils/permalinks';
 ### Site Structure
 
 Pages (in both `/en/` and `/cn/`):
+
 - `index.astro` - Homepage
 - `about.astro` - About Upstream Labs
 - `contact.astro` - Contact information
@@ -78,6 +82,7 @@ Pages (in both `/en/` and `/cn/`):
 ### Tailwind Theme
 
 Custom theme variables via CSS custom properties:
+
 - Colors: `azure`, `aqua`, `gold`, `ink` (brand colors)
 - Section backgrounds: `section-bg-azure-glow`, `section-bg-gold-accent`
 - Gradients: `hero-gradient`, `cta-gradient`
@@ -88,9 +93,11 @@ Custom theme variables via CSS custom properties:
 This site uses Astro's View Transitions (`ClientRouter`). **This affects how scripts work:**
 
 ### The Problem
+
 When users navigate between pages, the DOM is swapped but inline scripts may not re-run. Event listeners attached to elements become orphaned.
 
 ### The Solution Pattern
+
 For any script that attaches event listeners to DOM elements:
 
 ```javascript
@@ -123,38 +130,45 @@ For any script that attaches event listeners to DOM elements:
 ```
 
 ### Key Rules
+
 1. **Use `onclick`/`onchange` properties** instead of `addEventListener` for element-specific handlers (avoids stacking listeners)
 2. **Always handle `astro:after-swap`** for any script that needs to run on every page
 3. **Use a guard flag** (`window._featureInitialized`) for one-time global listeners
 4. **Query elements fresh** in the per-page function (don't cache references at top level)
 
 ### Existing Scripts
+
 - `BasicScripts.astro` - Handles theme toggle, scroll behavior (uses `window.onload` + `astro:after-swap`)
 - `HeaderNew.astro` - Handles mobile nav, scroll detection (uses the pattern above)
 
 ## Common Pitfalls & Best Practices
 
 ### CSS Scoping
+
 - Astro scopes `<style>` blocks to the component using `data-astro-cid-*` attributes
 - **Child component elements won't match scoped selectors** - use `:global(.class)` to style them
 - Example: Styling a button from `ToggleTheme.astro` inside `HeaderNew.astro` requires `:global(.theme-toggle-btn)`
 
 ### Z-Index Stacking
+
 - Header (`.main-nav-bar`): `z-index: 40`
 - Hero sections: `z-index: 0` (use `z-0` class)
 - Overlays that shouldn't block clicks: add `pointer-events: none`
 
 ### Mobile Responsiveness
+
 - Hero components need `pt-10` on mobile to clear the fixed header
 - Desktop uses `md:pt-[76px]` or `md:pt-[120px]` depending on hero type
 - Always test navigation and interactive elements on mobile viewport
 
 ### Image Handling
+
 - Use local images from `src/assets/images/` instead of external URLs (Unsplash, etc.)
 - Import images in frontmatter: `import heroImage from '~/assets/images/hero.jpg'`
 - Use consistent border-radius: `rounded-2xl` for hero/content images
 
 ### Dark Mode
+
 - Theme toggle saves to `localStorage.theme`
 - Use `:global(.dark)` prefix for dark mode CSS in scoped styles
 - Test both light and dark modes when making visual changes

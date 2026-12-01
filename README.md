@@ -54,6 +54,7 @@ npm run preview
 - **Chinese**: `/cn/` - Language prefix
 
 Examples:
+
 - Homepage: `/` (English), `/cn/` (Chinese)
 - About: `/about/` (English), `/cn/about/` (Chinese)
 - Contact: `/contact/` (English), `/cn/contact/` (Chinese)
@@ -119,6 +120,7 @@ Examples:
 Edit JSON files in `src/i18n/locales/{en,zh}/`:
 
 **English** (`src/i18n/locales/en/common.json`):
+
 ```json
 {
   "action": {
@@ -128,6 +130,7 @@ Edit JSON files in `src/i18n/locales/{en,zh}/`:
 ```
 
 **Chinese** (`src/i18n/locales/zh/common.json`):
+
 ```json
 {
   "action": {
@@ -166,16 +169,19 @@ const { t } = await useTranslations(currentLang);
 To add a new bilingual page:
 
 1. **Create English version** in `src/pages/`
+
    ```bash
    touch src/pages/services.astro
    ```
 
 2. **Create Chinese version** in `src/pages/zh/`
+
    ```bash
    touch src/pages/zh/services.astro
    ```
 
 3. **Use translations** in both files
+
    ```astro
    ---
    import { useTranslations } from '~/i18n';
@@ -205,6 +211,7 @@ Translation files are organized by namespace:
 ## Development Workflow
 
 ### Stage 1 (Current)
+
 - ✅ Bilingual infrastructure
 - ✅ Route-based language switching
 - ✅ Translation system
@@ -213,6 +220,7 @@ Translation files are organized by namespace:
 - ✅ Basic pages (home, about, contact)
 
 ### Stage 2 (Next)
+
 - Content translation (real Upstream Labs content)
 - Custom branding (colors, fonts, logo)
 - Additional pages
@@ -244,6 +252,7 @@ npm run fix
 ### Site Configuration
 
 Edit `src/config.yaml` to update:
+
 - Site name and URL
 - Metadata (title, description)
 - Social media handles
@@ -266,6 +275,7 @@ i18n: {
 ```
 
 **Important Settings:**
+
 - `prefixDefaultLocale: false` - English uses root URLs without `/en/` prefix
 - `redirectToDefaultLocale: false` - Prevents automatic redirects based on browser language
 - Edit to add new languages, change default language, or modify routing behavior

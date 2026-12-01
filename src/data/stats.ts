@@ -8,7 +8,11 @@ export function getStats(locale: 'en' | 'cn', compact: boolean) {
   if (compact) {
     const portfolio = getPortfolio(locale);
     return [
-      { value: portfolio.infrastructure.length + portfolio.applications.length, suffix: '', label: cn ? '个开源项目' : 'Open-source projects' },
+      {
+        value: portfolio.infrastructure.length + portfolio.applications.length,
+        suffix: '',
+        label: cn ? '个开源项目' : 'Open-source projects',
+      },
       { ...stars, label: cn ? '累计 GitHub Stars' : 'Combined GitHub stars' },
     ];
   }

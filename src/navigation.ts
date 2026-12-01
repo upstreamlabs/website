@@ -1,4 +1,4 @@
-export const campName = (locale: string) => locale === 'cn' ? 'Upstream 训练营' : 'Upstream Training Camp';
+export const campName = (locale: string) => (locale === 'cn' ? 'Upstream 训练营' : 'Upstream Training Camp');
 export const githubOrgUrl = 'https://github.com/upstreamlabs';
 export const campUrl = 'https://camp.upstreamlabs.org';
 
@@ -64,11 +64,11 @@ export const getFooterData = (locale: string = 'en') => ({
         },
         {
           text: campName(locale),
-          href: campUrl
+          href: campUrl,
         },
         {
           text: locale === 'cn' ? 'GOBI 大会' : 'GOBI Conference',
-          href: 'https://gobi.upstreamlabs.org'
+          href: 'https://gobi.upstreamlabs.org',
         },
       ],
     },

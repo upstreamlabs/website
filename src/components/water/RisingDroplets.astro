@@ -22,7 +22,7 @@ const drops = Array.from({ length }, () => ({
 ---
 
 <div class="rising-droplets" aria-hidden="true" data-water-loop>
-  {drops.map((style) => <i style={style}></i>)}
+  {drops.map((style) => <i style={style} />)}
 </div>
 
 <style>
@@ -46,13 +46,27 @@ const drops = Array.from({ length }, () => ({
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    i { animation: droplet-rise var(--duration) linear var(--delay) infinite; }
+    i {
+      animation: droplet-rise var(--duration) linear var(--delay) infinite;
+    }
     @keyframes droplet-rise {
-      0% { transform: translate(0, 0); opacity: 0; }
-      12% { opacity: 0.55; }
-      50% { transform: translate(var(--sway), -55cqh); }
-      85% { opacity: 0.3; }
-      100% { transform: translate(0, calc(-100cqh - 24px)); opacity: 0; }
+      0% {
+        transform: translate(0, 0);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.55;
+      }
+      50% {
+        transform: translate(var(--sway), -55cqh);
+      }
+      85% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translate(0, calc(-100cqh - 24px));
+        opacity: 0;
+      }
     }
   }
 </style>
