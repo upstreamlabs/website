@@ -454,50 +454,18 @@ export async function getStars(repo: string, fallback = 0) {
 - **Done when:** all logos sit in identical 52px tiles; the card and its GitHub link are both reachable by keyboard; star counts come from GitHub at build with a fallback.
 
 #### C4 · Mission as a water cycle
-- **Files:** `HomePage.astro` (`#mission`)
-- **Change:** Build ("the spring") → Connect ("the stream") → Sustain ("the return"), with a return path "all commits return upstream" back to Build; a droplet travels the loop. Arrow labels and stage names are *suggested copy*. The existing three descriptions stay in HTML under the drawing. Horizontal ≥ 640px, vertical below.
-- **Code:**
 
-```html
-<!-- HomePage.astro #mission: horizontal ≥640px -->
-<svg class="cycle" viewBox="0 0 960 300" role="img" aria-label="Water cycle: Build flows to Connect, Connect flows to Sustain, and all commits return from Sustain to Build">
-  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><path id="cdp" d="M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z"/></defs>
-  <g fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2">
-    <path class="flow" d="M204 112H424" marker-end="url(#ah)"/>
-    <path class="flow" d="M534 112H754" marker-end="url(#ah)"/>
-    <path class="flow" d="M810 166C810 248 700 262 480 262S150 248 150 172" marker-end="url(#ah)"/>
-  </g>
-  <text class="a" x="314" y="98" text-anchor="middle">projects meet people</text>
-  <text class="a" x="644" y="98" text-anchor="middle">people become partners</text>
-  <text class="a" x="480" y="290" text-anchor="middle">all commits return upstream</text>
-  <use href="#cdp" x="-9" y="-13.5" fill="#2563EB"><animateMotion dur="10s" repeatCount="indefinite" path="M150 112H810C810 248 700 262 480 262S150 248 150 112"/></use>
-  <circle cx="150" cy="112" r="52" fill="var(--node)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><text class="n" x="150" y="115" text-anchor="middle">Build</text><text class="t" x="150" y="134" text-anchor="middle">the spring</text><circle cx="480" cy="112" r="52" fill="var(--node)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><text class="n" x="480" y="115" text-anchor="middle">Connect</text><text class="t" x="480" y="134" text-anchor="middle">the stream</text><circle cx="810" cy="112" r="52" fill="var(--node)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><text class="n" x="810" y="115" text-anchor="middle">Sustain</text><text class="t" x="810" y="134" text-anchor="middle">the return</text>
-</svg>
+- **Files:** `src/components/water/MissionCycle.astro`, used by `HomePage.astro` in both locales.
+- Use the same circular diagram at all widths. Build sits at the top, Connect at the lower right and Sustain at the lower left. Three clockwise arrowed arcs connect the nodes. The existing stage descriptions remain in HTML beside or above the drawing.
+- Put each caption alongside its own arc. Set the lower caption just below the loop. Set it on two horizontal lines with these approved words:
 
-<!-- vertical <640px -->
-<svg class="cycle" viewBox="0 0 340 540" role="img" aria-label="Water cycle: Build flows to Connect, Connect flows to Sustain, and all commits return from Sustain to Build">
-  <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><path id="cdp2" d="M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z"/></defs>
-  <g fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2">
-    <path class="flow" d="M80 126V214" marker-end="url(#ah2)"/>
-    <path class="flow" d="M80 316V404" marker-end="url(#ah2)"/>
-    <path class="flow" d="M126 460C270 460 300 410 300 270S270 80 130 80" marker-end="url(#ah2)"/>
-  </g>
-  <text class="a" x="96" y="174">projects meet people</text>
-  <text class="a" x="96" y="364">people become partners</text>
-  <text class="a" transform="rotate(-90 328 270)" x="328" y="270" text-anchor="middle">all commits return upstream</text>
-  <use href="#cdp2" x="-9" y="-13.5" fill="#2563EB"><animateMotion dur="10s" repeatCount="indefinite" path="M80 80V460C270 460 300 410 300 270S270 80 80 80"/></use>
-  <circle cx="80" cy="80" r="46" fill="var(--node)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><text class="n" x="80" y="83" text-anchor="middle">Build</text><text class="t" x="80" y="102" text-anchor="middle">the spring</text><circle cx="80" cy="270" r="46" fill="var(--node)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><text class="n" x="80" y="273" text-anchor="middle">Connect</text><text class="t" x="80" y="292" text-anchor="middle">the stream</text><circle cx="80" cy="460" r="46" fill="var(--node)" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5"/><text class="n" x="80" y="463" text-anchor="middle">Sustain</text><text class="t" x="80" y="482" text-anchor="middle">the return</text>
-</svg>
+| Edge | English lines | Chinese lines |
+|---|---|---|
+| Build → Connect | projects reach / developers | 项目触达 / 开发者 |
+| Connect → Sustain | communities / become partners | 社区成为 / 伙伴 |
+| Sustain → Build | all commits / return upstream | 所有提交， / 回到源头 |
 
-/* CSS */
-.cycle .flow{stroke-dasharray:3 9}
-@media (prefers-reduced-motion: no-preference){.cycle .flow{animation:dash 1.4s linear infinite}}
-@keyframes dash{to{stroke-dashoffset:-12}}
-/* reduced motion: hide the <use> that carries <animateMotion> */
-```
-
-- **Variables in the snippet:** `--node` = node fill (light `#EFF6FF`, dark `#12213A`); `--muted` = `var(--aw-color-text-muted)`. Text classes: `.n` 19px/750 currentColor, `.t` 12.5px/600 muted, `.a` 13.5px/500 muted. Show `.cyH` above 640px and `.cyV` below.
-- **Done when:** labels never overlap from 360 to 1440px; travelling droplet hidden under reduced motion.
+- **Done when:** the caption is closer to its own arc than to either other arc, with clear space around the words and arrowheads. The travelling droplet follows the circle and remains upright. Reduced motion shows the static labelled loop. The accessible description identifies the source and destination of each caption.
 
 #### C5 · Join panel + footer in deep water
 - **Files:** `HomePage.astro` (`.join`), `src/components/widgets/CallToAction.astro` (About/Projects CTAs), `Footer.astro`, `src/navigation.ts`
@@ -572,7 +540,7 @@ export async function getStars(repo: string, fallback = 0) {
 
 ### Reading layout
 
-- Home pairs the mission diagram with its stage descriptions on desktop. The diagram selects its orientation from its own available width. In the vertical drawing the nodes are 88 units across and their centres are 200 units apart. All three connecting captions fit on single lines in both languages. The return path runs outside the captions.
+- Home pairs the circular mission diagram with its stage descriptions on desktop and stacks the two on phones.
 - About focus areas, Programs offerings and FAQ answers use native disclosures. The first topic is expanded on load. Contact actions and the full project directory remain directly available.
 - Legal pages keep the full text visible, with stable section anchors and a local table of contents.
 
