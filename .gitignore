@@ -25,3 +25,6 @@ pnpm-lock.yaml
 
 # Playwright MCP
 .playwright-mcp/
+
+# Local design-review builds
+/public/phase-*-preview/

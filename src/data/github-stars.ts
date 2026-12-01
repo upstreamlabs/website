@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 
-// GitHub API snapshot from the design review. Clean offline builds can use it too.
+// GitHub API fallback snapshot last refreshed on 2026-11-30.
 const snapshot: Record<string, number> = {
   'octos-org/octos': 770, 'hagency-org/hagency': 5, 'dora-rs/dora': 4116,
   'palpo-im/palpo': 147, 'makepad/makepad': 7628, 'OminiX-ai/OminiX-MLX': 65,
@@ -15,7 +15,7 @@ const cache = resolve('node_modules/.cache/upstream-stars');
 async function fetchStars(repo: string) {
   const file = resolve(cache, repo.replace('/', '--') + '.json');
   try {
-    const token = import.meta.env.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
+    const token = process.env.GITHUB_TOKEN || import.meta.env.GITHUB_TOKEN;
     const response = await fetch(`https://api.github.com/repos/${repo}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       signal: AbortSignal.timeout(3500),
