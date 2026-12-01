@@ -1,0 +1,55 @@
+---
+interface Props { names: string[]; locale: 'en' | 'cn' }
+const { names, locale } = Astro.props;
+const layouts = [
+  { id: 'wide', view: '0 0 960 245', centers: [[150,86],[480,86],[810,86]], paths: ['M206 86H421','M536 86H751','M810 142C810 196 718 217 480 217S150 196 150 144'] },
+  { id: 'narrow', view: '0 0 340 452', centers: [[85,66],[85,224],[85,384]], paths: ['M85 121V165','M85 279V325','M141 384C253 384 284 340 284 224S253 66 143 66'] },
+];
+const label = locale === 'cn' ? `${names.join('、')}，再回到${names[0]}。` : `${names.join(' → ')} → ${names[0]}`;
+---
+<!-- TODO (C4): publish the suggested water metaphors and arrow captions only after bilingual sign-off. -->
+<div class="mission-cycle" data-water-loop>
+  {layouts.map(({ id, view, centers, paths }) => (
+    <svg class={id} viewBox={view} role="img" aria-label={label}>
+      <defs><marker id={`cycle-tip-${id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor" /></marker></defs>
+      {paths.map(d => <path class="flow" d={d} marker-end={`url(#cycle-tip-${id})`} />)}
+      <g class="traveller" aria-hidden="true">
+        <path transform="translate(-8 -12) scale(.88)" fill="var(--aw-color-primary)" d="M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z" />
+      </g>
+      {centers.map(([x,y],i) => <g><circle cx={x} cy={y} r="52" /><text x={x} y={y} dy=".34em" text-anchor="middle">{names[i]}</text></g>)}
+    </svg>
+  ))}
+</div>
+<style>
+  .mission-cycle { margin-top: 1.5rem; color: var(--aw-color-text-heading); }
+  svg { display: block; width: 100%; height: auto; }
+  .wide { display: none; }
+  .narrow { max-height: 24rem; }
+  @media (min-width: 640px) { .wide { display: block; } .narrow { display: none; } }
+  .flow { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 3 8; stroke-linecap: round; }
+  circle { fill: var(--water-50); stroke: color-mix(in srgb, var(--aw-color-primary) 55%, transparent); stroke-width: 1.5; }
+  :global(.dark) circle { fill: var(--deep-800); }
+  text { fill: currentColor; font-size: 20px; font-weight: 750; }
+  .traveller { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .traveller { display: inline; }
+    .wide .traveller { animation: across-cycle 10s linear infinite; }
+    .narrow .traveller { animation: down-cycle 10s linear infinite; }
+    @keyframes across-cycle {
+      0%,100% { transform: translate(150px,86px); }
+      45% { transform: translate(810px,86px); } 50% { transform: translate(810px,142px); }
+      55% { transform: translate(794px,175px); } 61% { transform: translate(742px,199px); }
+      69% { transform: translate(625px,214px); } 76% { transform: translate(480px,217px); }
+      83% { transform: translate(307px,212px); } 89% { transform: translate(203px,194px); }
+      94% { transform: translate(159px,165px); } 97% { transform: translate(150px,142px); }
+    }
+    @keyframes down-cycle {
+      0%,100% { transform: translate(85px,66px); } 40% { transform: translate(85px,384px); }
+      47% { transform: translate(141px,384px); } 54% { transform: translate(218px,373px); }
+      60% { transform: translate(264px,339px); } 67% { transform: translate(281px,280px); }
+      72% { transform: translate(284px,224px); } 78% { transform: translate(281px,163px); }
+      84% { transform: translate(258px,104px); } 90% { transform: translate(212px,77px); }
+      95% { transform: translate(143px,66px); }
+    }
+  }
+</style>

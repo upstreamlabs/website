@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import MissionCycle from '~/components/water/MissionCycle.astro';
 import Droplet from '~/components/water/Droplet.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import HeroProjects from '~/components/widgets/HeroProjects.astro';
@@ -76,6 +77,7 @@ const groups = [
 
   <section id="mission" class="mission" aria-labelledby="mission-heading">
     <h2 id="mission-heading">{copy.mission}</h2>
+    <MissionCycle {locale} names={copy.work.map(([name]) => name)} />
     <dl>{copy.work.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
   </section>
 
