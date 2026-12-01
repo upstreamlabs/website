@@ -1,7 +1,6 @@
 ---
 import HeroText from '~/components/widgets/HeroText.astro';
 import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
-import Stats from '~/components/widgets/Stats.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getPortfolio } from '~/data/portfolio';
 import Layout from '~/layouts/PageLayout.astro';
@@ -31,16 +30,7 @@ const metadata = {
     </nav>
   </HeroText>
 
-  <!-- Stats Widget ****************** -->
 
-  <Stats
-    stats={[
-      { title: 'GitHub Stars', amount: '15,000+' },
-      { title: 'Community Forks', amount: '1,200+' },
-      { title: 'Total Commits', amount: '12,000+' },
-      { title: 'Countries', amount: '30+' },
-    ]}
-  />
 
   <div class="py-10 md:py-16">
     <ProjectDirectory id="infrastructure" title="Infrastructure projects" items={portfolio.infrastructure} />

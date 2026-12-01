@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import Stats from '~/components/widgets/Stats.astro';
 import HeroProjects from '~/components/widgets/HeroProjects.astro';
 import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
 import { getPortfolio } from '~/data/portfolio';
@@ -13,7 +14,6 @@ const copy = {
     title: ['Where Innovation', 'Flows Open'],
     intro: 'Upstream Labs brings researchers, maintainers, and companies together to build open-source software that communities can rely on.',
     featured: 'Featured projects', browse: 'Explore the projects', join: 'Join our programs',
-    projects: 'Open-source projects', stars: 'Combined GitHub stars',
     infrastructure: 'More infrastructure projects', applications: 'More application projects', directory: 'View the full project directory',
     mission: 'How we support open source',
     work: [
@@ -28,7 +28,6 @@ const copy = {
     title: ['让创新', '开放流动'],
     intro: 'Upstream Labs 连接研究者、项目维护者和企业，一起开发社区能够长期依赖的开源软件。',
     featured: '近期重点项目', browse: '浏览项目', join: '加入我们的项目',
-    projects: '个开源项目', stars: '累计 GitHub Stars',
     infrastructure: '更多基础设施项目', applications: '更多应用项目', directory: '查看完整项目目录',
     mission: '我们如何支持开源',
     work: [
@@ -61,10 +60,7 @@ const groups = [
     </div>
     </div>
     <HeroProjects {locale} />
-    <dl class="metrics">
-      <div><dt>{copy.projects}</dt><dd>{portfolio.infrastructure.length + portfolio.applications.length}</dd></div>
-      <div><dt>{copy.stars}</dt><dd>15k+</dd></div>
-    </dl>
+    <Stats {locale} compact />
   </section>
 
   <div class="portfolio">
@@ -98,10 +94,6 @@ const groups = [
   .btn-primary, .inline-link { display: inline-flex; align-items: center; gap: 0.55rem; }
   .inline-link { min-height: 2.75rem; font-size: 0.94rem; font-weight: 650; color: var(--aw-color-primary); text-underline-offset: 0.25em; }
   .inline-link:hover, .inline-link:focus-visible { text-decoration: underline; }
-  .metrics { grid-area: metrics; display: flex; flex-wrap: wrap; gap: 1.3rem 2.8rem; margin-top: 0; }
-  .metrics div { display: grid; gap: 0.22rem; }
-  .metrics dd { grid-row: 1; font-size: 1.75rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.045em; }
-  .metrics dt { font-size: 0.875rem; }
   .directory-link { margin-top: 2rem; }
   .mission, .join { margin-top: var(--chapter-gap); scroll-margin-top: 7rem; }
   .mission h2, .join h2 { font: 650 clamp(2rem, 3.8vw, 3rem)/1.13 var(--aw-font-heading); letter-spacing: -0.045em; text-wrap: balance; }
