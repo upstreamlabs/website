@@ -267,3 +267,30 @@
 .dd *:first-child {
   margin-top: 0;
 }
+
+.project-surface {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--water-600) 17%, transparent);
+  border-radius: 1.15rem;
+  color: var(--aw-color-text-heading);
+  background: white;
+}
+.dark .project-surface { background: rgb(255 255 255 / 4%); border-color: rgb(148 163 184 / 25%); }
+.project-mark { display: grid; place-items: center; position: relative; }
+.project-mark img { height: 100%; width: 100%; object-fit: contain; }
+.dark [data-project='dora'] .project-mark img { filter: brightness(0) invert(1); }
+.project-surface:is(:hover, :focus-within) { border-color: var(--aw-color-primary); }
+.hero-tile:focus, .project-surface:focus-visible { outline: 3px solid var(--aw-color-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-surface { transition: transform 350ms var(--ease-rise); }
+  .project-surface:is(:hover, :focus-within) { transform: translateY(-3px); }
+  .project-mark::before, .project-mark::after {
+    content: ''; position: absolute; inset: 0; border: 1.5px solid var(--aw-color-primary);
+    border-radius: inherit; opacity: 0; pointer-events: none;
+  }
+  .hero-tile .project-mark { border-radius: 50%; }
+  .project-surface:is(:hover, :focus-within) .project-mark::before,
+  .project-surface:is(:hover, :focus-within) .project-mark::after { animation: project-ring 1.2s var(--ease-rise); }
+  .project-surface:is(:hover, :focus-within) .project-mark::after { animation-delay: .25s; }
+  @keyframes project-ring { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+}

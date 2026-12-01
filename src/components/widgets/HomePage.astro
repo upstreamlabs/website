@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import HeroProjects from '~/components/widgets/HeroProjects.astro';
 import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
 import { getPortfolio } from '~/data/portfolio';
 
@@ -51,14 +52,15 @@ const groups = [
     <div>
       <p class="focus">{copy.focus}</p>
       <h1 id="home-title">{copy.title[0]}<span class="text-gradient">{copy.title[1]}</span></h1>
-    </div>
-    <div class="intro-copy">
+      <div class="intro-copy">
       <p>{copy.intro}</p>
       <div class="actions">
         <a class="btn-primary" href="#latest-projects">{copy.browse}<Icon name="tabler:arrow-down" aria-hidden="true" class="size-4" /></a>
         <a class="inline-link" href={`/${locale}/contact/`}>{copy.join}</a>
       </div>
     </div>
+    </div>
+    <HeroProjects {locale} />
     <dl class="metrics">
       <div><dt>{copy.projects}</dt><dd>{portfolio.infrastructure.length + portfolio.applications.length}</dd></div>
       <div><dt>{copy.stars}</dt><dd>15k+</dd></div>
@@ -85,7 +87,7 @@ const groups = [
 
 <style>
   .home { --chapter-gap: clamp(4.5rem, 9vw, 8rem); }
-  .intro { padding-block: clamp(8.75rem, 15vw, 13rem) var(--chapter-gap); }
+  .intro { display: grid; grid-template-areas: 'copy' 'tiles' 'metrics'; row-gap: 1.8rem; padding-block: clamp(8.75rem, 15vw, 13rem) var(--chapter-gap); }
   .focus { margin-bottom: 1.3rem; font-size: 0.82rem; font-weight: 700; color: var(--aw-color-primary); letter-spacing: 0.07em; text-transform: uppercase; }
   h1 { color: var(--aw-color-text-heading); font: 720 clamp(2.8rem, 6vw, 5rem)/1.02 var(--aw-font-heading); letter-spacing: -0.058em; }
   h1 span { display: block; width: fit-content; }
@@ -96,7 +98,7 @@ const groups = [
   .btn-primary, .inline-link { display: inline-flex; align-items: center; gap: 0.55rem; }
   .inline-link { min-height: 2.75rem; font-size: 0.94rem; font-weight: 650; color: var(--aw-color-primary); text-underline-offset: 0.25em; }
   .inline-link:hover, .inline-link:focus-visible { text-decoration: underline; }
-  .metrics { display: flex; flex-wrap: wrap; gap: 1.3rem 2.8rem; margin-top: clamp(2rem, 4vw, 3.2rem); }
+  .metrics { grid-area: metrics; display: flex; flex-wrap: wrap; gap: 1.3rem 2.8rem; margin-top: 0; }
   .metrics div { display: grid; gap: 0.22rem; }
   .metrics dd { grid-row: 1; font-size: 1.75rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.045em; }
   .metrics dt { font-size: 0.875rem; }
@@ -112,8 +114,8 @@ const groups = [
     .mission dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 58rem) {
-    .intro { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: clamp(2.5rem, 6vw, 6rem); }
+    .intro { grid-template: 'copy tiles' auto 'metrics tiles' auto / minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(2rem, 4vw, 4rem); }
     .intro-copy { margin-top: 1.5rem; }
-    .metrics { grid-column: 1 / -1; }
+
   }
 </style>

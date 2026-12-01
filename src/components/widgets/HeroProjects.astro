@@ -1,0 +1,26 @@
+---
+import { getPortfolio } from '~/data/portfolio';
+interface Props { locale: 'en' | 'cn' }
+const { locale } = Astro.props;
+const { featured } = getPortfolio(locale);
+const labels = locale === 'cn' ? { infrastructure: '基础设施', application: '应用' } : { infrastructure: 'Infrastructure', application: 'Application' };
+---
+
+<ul class="hero-projects" role="list" aria-label={locale === 'cn' ? '近期重点项目' : 'Featured projects'}>
+  {featured.map(({ id, title, category, image }) => (
+    <li>
+      <a class="project-surface hero-tile" href={`#${id}`} data-project={id}>
+        <span class="project-mark"><img src={image.src} alt="" width="48" height="48" decoding="async" /></span>
+        <strong>{title}</strong><small>{labels[category]}</small>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .hero-projects { grid-area: tiles; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.4rem, 1vw, .8rem); width: 100%; max-width: 32rem; justify-self: center; }
+  .hero-tile { display: grid; align-content: center; justify-items: center; gap: .18rem; aspect-ratio: 1; padding: .3rem; text-align: center; line-height: 1.3; }
+  .project-mark { width: clamp(1.8rem, 5vw, 3rem); height: clamp(1.8rem, 5vw, 3rem); margin-bottom: .25rem; }
+  strong { font-size: clamp(.8rem, 1.3vw, .98rem); }
+  small { color: var(--aw-color-text-muted); font-size: .75rem; }
+</style>
