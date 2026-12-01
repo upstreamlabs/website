@@ -7,6 +7,11 @@ const hex = (h: string): RGB => {
 const mix = (a: RGB, b: RGB, k: number) =>
   a.map((v, i) => Math.round(v + (b[i] - v) * k)) as RGB;
 
+const smoothstep = (value: number) => {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
+};
+
 export function mountRiver(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -22,38 +27,54 @@ export function mountRiver(canvas: HTMLCanvasElement) {
     source = hex(cs.getPropertyValue('--river-source'));
     bank = cs.getPropertyValue('--river-bank').trim();
   };
-  const center = (y: number, t: number) =>
-    W * 0.5 + W * 0.17 * Math.sin(y * 0.012 + t * 0.25) + W * 0.07 * Math.sin(y * 0.031 - t * 0.4);
+  // The channel sweeps across the lower hero, with a tributary entering from the right.
+  const center = (v: number, t: number) => W * (
+    0.83 - 0.42 * v + 0.14 * Math.sin(v * 6.28 - 0.75)
+    + 0.048 * Math.sin(v * 9 + 0.7 + t * 0.32) + 0.025 * Math.sin(v * 6 - t * 0.26)
+  );
 
   const draw = (t: number) => {
     ctx.clearRect(0, 0, W, H);
-    const g = Math.max(6.5, W / 30);
-    for (let y = g / 2; y < H; y += g) {
-      const v = y / H, cx = center(y, t), wid = W * (0.06 + 0.13 * v);
-      const jn = 0.48, tw = W * 0.05;
-      const tcx = v > jn ? cx + (W * 0.08 - cx) * Math.pow((v - jn) / (1 - jn), 1.4) : null;
-      for (let x = g / 2; x < W; x += g) {
-        const d = (x - cx) / wid;
-        let ins = Math.max(0, 1 - d * d);
-        if (tcx !== null) {
-          const d2 = (x - tcx) / tw;
-          ins = Math.max(ins, Math.max(0, 1 - d2 * d2) * 0.85);
-        }
-        const near = tcx !== null && Math.abs(x - tcx) < Math.abs(x - cx) ? tcx : cx;
-        const wave = 0.5 + 0.5 * Math.sin(y * 0.085 + t * 3.2 - Math.abs(x - near) * 0.06);
-        const I = ins * (0.3 + 0.7 * wave);
+    const pitch = Math.max(8, W / 96, H / 74);
+    for (let y = pitch; y < H - pitch; y += pitch) {
+      const v = y / H;
+      const mainX = center(v, t);
+      const mainWidth = Math.max(4 * pitch, W * (0.035 + 0.13 * v));
+      const join = Math.max(0, (v - 0.48) / 0.52);
+      const branchX = mainX + W * 0.56 * join ** 1.35;
+      const branchWidth = mainWidth * (0.28 + 0.12 * join);
+      const color = mix(deep, source, 1 - v);
+      const water = `rgb(${color.join(',')})`;
+
+      // A transparent margin plus a gradual loss of both ink and dot size
+      // lets individual dots disappear before any side of the canvas.
+      const verticalFade = smoothstep((v - 0.08) / 0.17)
+        * smoothstep((H - pitch - y) / (H * 0.23));
+      const bankWidth = mainWidth + 4 * pitch;
+      const startX = Math.max(pitch, Math.floor((mainX - bankWidth) / pitch) * pitch);
+      const endX = Math.min(W - pitch, Math.max(mainX + bankWidth, branchX + branchWidth + 4 * pitch));
+      for (let x = startX; x < endX; x += pitch) {
+        const mainDistance = Math.abs(x - mainX);
+        const branchDistance = Math.abs(x - branchX);
+        const main = 1 - (mainDistance / mainWidth) ** 2;
+        const branch = join > 0 ? 0.82 * (1 - (branchDistance / branchWidth) ** 2) : 0;
+        const strength = Math.max(0, main, branch);
+        const bankDistance = Math.min(mainDistance - mainWidth, join > 0 ? branchDistance - branchWidth : Infinity);
+        const bankFade = smoothstep(1 - bankDistance / (4 * pitch));
+        if (!bankFade) continue;
+
+        const fade = verticalFade * smoothstep((Math.min(x, W - x) - pitch) / (W * 0.08));
+        const distance = branch > main && branch > 0 ? branchDistance : mainDistance;
+        const crest = 0.5 + 0.5 * Math.cos(y / pitch * 0.62 - distance / pitch * 0.32 + t * 2.8);
+        const ink = strength * (0.27 + 0.73 * crest);
+        ctx.fillStyle = ink > 0.02 ? water : bank;
+        ctx.globalAlpha = fade * bankFade * (ink > 0.02 ? 0.28 + 0.67 * ink : 1);
         ctx.beginPath();
-        if (I < 0.03) {
-          ctx.fillStyle = bank;
-          ctx.arc(x, y, 0.8, 0, Math.PI * 2);
-        } else {
-          const c = mix(deep, source, 1 - v);
-          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.35 + 0.6 * I})`;
-          ctx.arc(x, y, 0.7 + g * 0.44 * I, 0, Math.PI * 2);
-        }
+        ctx.arc(x, y, (0.75 + pitch * 0.44 * ink) * Math.sqrt(fade), 0, Math.PI * 2);
         ctx.fill();
       }
     }
+    ctx.globalAlpha = 1;
   };
 
   const resize = () => {

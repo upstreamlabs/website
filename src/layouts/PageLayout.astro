@@ -9,9 +9,10 @@ import type { MetaData } from '~/types';
 
 export interface Props {
   metadata?: MetaData;
+  fullWidth?: boolean;
 }
 
-const { metadata } = Astro.props;
+const { metadata, fullWidth = false } = Astro.props;
 
 // Detect locale from URL
 const pathname = Astro.url.pathname;
@@ -25,7 +26,7 @@ const footerData = getFooterData(locale);
   <slot name="header">
     <HeaderNew {...headerData} />
   </slot>
-  <main class="reading-width">
+  <main class:list={[!fullWidth && 'reading-width']}>
     <slot />
   </main>
   <slot name="footer">

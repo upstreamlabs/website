@@ -50,7 +50,8 @@ const groups = [
 
 <div class="home">
   <section class="intro" aria-labelledby="home-title">
-    <div>
+    <HeroRiver />
+    <div class="reading-width hero-content">
       <p class="focus">{copy.focus}</p>
       <h1 id="home-title">{copy.title[0]}<span class="text-gradient" data-water-loop>{copy.title[1]}</span></h1>
       <div class="intro-copy">
@@ -59,12 +60,11 @@ const groups = [
           {copy.browse}<Icon name="tabler:arrow-down" aria-hidden="true" class="size-4" />
         </a>
       </div>
+      <div class="hero-metrics"><Stats {locale} compact /></div>
     </div>
-    <Stats {locale} compact />
-    <HeroRiver />
   </section>
 
-  <div class="portfolio">
+  <div class="portfolio reading-width">
     <ProjectDirectory id="latest-projects" title={copy.featured} featured items={portfolio.featured} />
     {groups.map(({ id, title, items }) => (
       <section class="more-projects" aria-labelledby={id}>
@@ -75,13 +75,13 @@ const groups = [
     <a class="inline-link directory-link" href={`/${locale}/projects/`}>{copy.directory}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a>
   </div>
 
-  <section id="mission" class="mission" aria-labelledby="mission-heading">
+  <section id="mission" class="mission reading-width" aria-labelledby="mission-heading">
     <h2 id="mission-heading">{copy.mission}</h2>
     <MissionCycle {locale} names={copy.work.map(([name]) => name)} />
     <dl>{copy.work.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
   </section>
 
-  <section class="join" aria-labelledby="join-heading">
+  <section class="join reading-width" aria-labelledby="join-heading">
     <JoinPanel>
     <div class="join-row"><div><h2 id="join-heading">{copy.contact}</h2><p>{copy.invitation}</p></div>
     <span class="ring-cta" data-water-loop><a class="btn-primary" href={`/${locale}/contact/`}>{copy.action}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a></span></div>
@@ -91,14 +91,24 @@ const groups = [
 
 <style>
   .home { --chapter-gap: clamp(4.5rem, 9vw, 8rem); }
-  .intro { display: grid; grid-template-areas: 'copy' 'metrics' 'river'; row-gap: 1.8rem; padding-block: clamp(8.75rem, 15vw, 13rem) var(--chapter-gap); }
-  .focus { margin-bottom: 1.3rem; font-size: 0.82rem; font-weight: 700; color: var(--aw-color-primary); letter-spacing: 0.07em; text-transform: uppercase; }
-  h1 { color: var(--aw-color-text-heading); font: 720 clamp(2.8rem, 6vw, 5rem)/1.02 var(--aw-font-heading); letter-spacing: -0.04em; }
+  .intro {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(37rem, 85svh, 49rem);
+    padding-block: clamp(8rem, 12vw, 11rem) clamp(5.5rem, 9vw, 9rem);
+  }
+  .hero-content { position: relative; }
+  .focus { margin-bottom: clamp(1rem, 2vw, 1.6rem); font-size: 0.82rem; font-weight: 700; color: var(--aw-color-primary); letter-spacing: 0.07em; text-transform: uppercase; }
+  h1 { color: var(--aw-color-text-heading); font: 720 clamp(1.75rem, 10vw, 5.4rem)/1.03 var(--aw-font-heading); letter-spacing: -0.04em; }
   h1 span { display: block; width: fit-content; }
   :global(html[lang^='zh']) h1 { letter-spacing: -0.025em; line-height: 1.13; }
-  .intro-copy { margin-top: 1.65rem; max-width: 38rem; }
+  .intro-copy { margin-top: clamp(1.4rem, 2.3vw, 2rem); max-width: 34rem; }
   .intro-copy p { color: var(--aw-color-text-default); font-size: clamp(1.06rem, 1.55vw, 1.3rem); line-height: 1.65; text-wrap: pretty; }
   .browse { margin-top: 1.6rem; }
+  .hero-metrics { margin-top: clamp(1.8rem, 3vw, 2.75rem); max-width: 26rem; }
+  .hero-metrics :global(dl) { align-items: start; }
   .btn-primary, .inline-link { display: inline-flex; align-items: center; gap: 0.55rem; }
   .inline-link { min-height: 2.75rem; font-size: 0.94rem; font-weight: 650; color: var(--aw-color-primary); text-underline-offset: 0.25em; }
   .inline-link:hover, .inline-link:focus-visible { text-decoration: underline; }
@@ -123,9 +133,7 @@ const groups = [
   @media (min-width: 48rem) {
     .mission dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (min-width: 58rem) {
-    .intro { grid-template: 'copy river' auto 'metrics river' auto / minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(2rem, 4vw, 4rem); }
-    .intro-copy { margin-top: 1.5rem; }
-
+  @media (min-width: 40rem) {
+    h1 { font-size: clamp(3.9rem, 6.4vw, 5.4rem); }
   }
 </style>

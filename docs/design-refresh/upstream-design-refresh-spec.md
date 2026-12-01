@@ -78,7 +78,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 | Section | Motif | Ticket |
 |---|---|---|
 | Header | Logo stays exactly as it is; a small droplet marks the current page | B2 |
-| Hero | A decorative halftone river fills the right column; "Flows Open" blue → teal | C1, A3 |
+| Hero | A decorative halftone river spans the hero background; "Flows Open" blue → teal | C1, A3 |
 | Metrics | One stats set, counts up once | C2 |
 | Projects | Six cards with ripple on the logo tile; other six as chips | C3 |
 | Mission | Build → Connect → Sustain as a water cycle | C4 |
@@ -343,13 +343,14 @@ const drops = Array.from({ length: count }, () => ({
 
 ### Phase C — pages (P1–P2)
 
-#### C1 · Halftone river in the Home hero (C1c)
+#### C1 · Full-width halftone river behind the Home hero (C1d)
 
-The right column contains a decorative grid of dots forming a winding river. It narrows to a teal source at the top. A tributary joins at 48% of the canvas height, and chevrons ripple upstream. The existing “Explore the projects” button links to Featured projects below.
+A broad current winds from the lower hero to a narrow teal source. A tributary meets the main channel around mid-height. Rows of dots form chevrons that travel upstream. The existing “Explore the projects” button links to Featured projects below.
 
-- **Implementation.** `src/components/widgets/HeroRiver.astro` mounts the transparent, radially masked canvas. `src/scripts/hero-river.ts` draws it using the C1c dot, tributary and wave equations. `HomePage.astro` uses the same component in both locales.
-- **Layout.** At 58rem and above, center the river vertically beside the eyebrow, headline, introduction, button and metrics. Use a 4:5 aspect ratio with a height cap of 70vh or 560px, whichever is smaller. Below 58rem, place the full-width river after the metrics at 280px tall.
-- **Appearance.** Use blue-to-teal dots and muted bank dots. Light mode uses `#2563EB` and `#0FB79A`, dark mode uses `#60A5FA` and `#34D399`. The radial mask fades into the page. The canvas has no text, controls, links, border or card.
+- **Implementation.** `HeroRiver.astro` places a transparent, decorative canvas behind the shared Home content. `hero-river.ts` sizes the channel and its two bends to the canvas and spaces the dot grid for the available width and height.
+- **Layout.** At all widths the canvas covers the entire hero. Align the foreground with Featured projects. Set “Where Innovation” / “Flows Open” and “让创新” / “开放流动” on two lines. Give the introduction its own reading measure, followed by the button and the compact two-column metrics.
+- **Appearance.** Preserve the light and dark river palettes. Keep the current faint beneath the copy. Reduce dot opacity and radius near the edges, leaving a fully transparent margin before the final row so the current dissolves into the page.
+
 - **Lifecycle and accessibility.** Hide the river from assistive technology. Run one animation loop while motion is allowed, the canvas is in view and the tab is visible. Draw the time-zero frame for reduced motion. Redraw on resize and theme changes. Dispose of observers, listeners and pending frames before each ClientRouter swap.
 - **Done when.** Check 375, 768, 1024 and 1440px in both themes and locales. Verify motion preferences, pause and resume, theme changes and navigation away and back. Run Lighthouse on Home for accessibility, CLS and TBT, and check the protected logo and favicon paths.
 
