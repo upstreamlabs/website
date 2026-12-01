@@ -2,6 +2,8 @@
 const projects = [
   {
     title: 'Octos',
+    repo: 'octos-org/octos',
+    tags: { en: ['Rust', 'AI agents'], cn: ['Rust', 'AI 智能体'] },
     category: 'infrastructure',
     logo: 'octos.svg',
     github: 'https://github.com/octos-org',
@@ -15,6 +17,8 @@ const projects = [
   },
   {
     title: 'Hagency',
+    repo: 'hagency-org/hagency',
+    tags: { en: ['Matrix', 'Collaboration'], cn: ['Matrix', '协作'] },
     category: 'application',
     logo: 'hagency.svg',
     github: 'https://github.com/hagency-org',
@@ -28,6 +32,8 @@ const projects = [
   },
   {
     title: 'Dora',
+    repo: 'dora-rs/dora',
+    tags: { en: ['Robotics', 'Rust', 'ROS 2'], cn: ['机器人', 'Rust', 'ROS 2'] },
     category: 'infrastructure',
     logo: 'dora.png',
     github: 'https://github.com/dora-rs/dora',
@@ -41,6 +47,8 @@ const projects = [
   },
   {
     title: 'Palpo',
+    repo: 'palpo-im/palpo',
+    tags: { en: ['Matrix', 'Rust', 'PostgreSQL'], cn: ['Matrix', 'Rust', 'PostgreSQL'] },
     category: 'application',
     logo: 'palpo.png',
     github: 'https://github.com/palpo-im/palpo',
@@ -54,6 +62,8 @@ const projects = [
   },
   {
     title: 'Makepad',
+    repo: 'makepad/makepad',
+    tags: { en: ['Rust', 'GPU'], cn: ['Rust', 'GPU'] },
     category: 'infrastructure',
     logo: 'makepad.png',
     github: 'https://github.com/makepad/makepad',
@@ -67,6 +77,8 @@ const projects = [
   },
   {
     title: 'OminiX',
+    repo: 'OminiX-ai/OminiX-MLX',
+    tags: { en: ['MLX', 'Apple Silicon'], cn: ['MLX', 'Apple 芯片'] },
     category: 'infrastructure',
     logo: 'ominix.svg',
     github: 'https://github.com/OminiX-ai',
@@ -80,6 +92,8 @@ const projects = [
   },
   {
     title: 'Robrix',
+    repo: 'project-robius/robrix',
+    tags: { en: ['Matrix', 'Encryption'], cn: ['Matrix', '加密'] },
     category: 'application',
     logo: 'robrix.png',
     github: 'https://github.com/project-robius/robrix',
@@ -93,6 +107,8 @@ const projects = [
   },
   {
     title: 'MoFA',
+    repo: 'mofa-org/mofa',
+    tags: { en: ['Rust', 'AI agents'], cn: ['Rust', 'AI 智能体'] },
     category: 'application',
     logo: 'mofa.png',
     github: 'https://github.com/mofa-org/mofa',
@@ -106,6 +122,8 @@ const projects = [
   },
   {
     title: 'Project Robius',
+    repo: 'project-robius/robius',
+    tags: { en: ['Rust', 'Android'], cn: ['Rust', 'Android'] },
     category: 'infrastructure',
     logo: 'robius.png',
     github: 'https://github.com/project-robius',
@@ -119,9 +137,11 @@ const projects = [
   },
   {
     title: 'Rapier',
+    repo: 'dimforge/rapier',
+    tags: { en: ['Rust', 'Physics'], cn: ['Rust', '物理仿真'] },
     category: 'infrastructure',
-    // Full lockup from dimforge/rapier, website/static/img/rapier_logo_color.svg.
-    logo: 'rapier-wordmark.svg',
+    // Square mark from dimforge/rapier, website/static/img/favicon.png.
+    logo: 'rapier.png',
     github: 'https://github.com/dimforge/rapier',
     website: 'https://rapier.rs/',
     summary: {
@@ -133,6 +153,8 @@ const projects = [
   },
   {
     title: 'Moly',
+    repo: 'moly-ai/moly-ai',
+    tags: { en: ['Local AI', 'Makepad'], cn: ['本地 AI', 'Makepad'] },
     category: 'application',
     logo: 'moly.webp',
     github: 'https://github.com/moly-ai/moly-ai',
@@ -146,6 +168,8 @@ const projects = [
   },
   {
     title: 'Moxin LLM',
+    repo: 'moxin-org/Moxin-LLM',
+    tags: { en: ['Language models', 'Training'], cn: ['语言模型', '训练'] },
     category: 'application',
     logo: 'moxin.png',
     github: 'https://github.com/moxin-org/Moxin-LLM',
@@ -160,9 +184,9 @@ const projects = [
 ] as const;
 
 export function getPortfolio(locale: 'en' | 'cn') {
-  const cards = projects.map(({ title, category, logo, github, website, summary, en, cn }) => ({
+  const cards = projects.map(({ title, category, repo, tags, logo, github, website, summary, en, cn }) => ({
     title,
-    category,
+    category, repo, github, website, tags: tags[locale],
     id: title.toLowerCase().replaceAll(' ', '-'),
     description: locale === 'cn' ? cn : en,
     summary: summary[locale],
@@ -179,5 +203,7 @@ export function getPortfolio(locale: 'en' | 'cn') {
   });
 
   const featured = cards.slice(0, 6);
-  return { featured, ...byCategory(cards), more: byCategory(cards.slice(featured.length)) };
+  return { cards, featured, ...byCategory(cards), more: byCategory(cards.slice(featured.length)) };
 }
+
+export type PortfolioProject = ReturnType<typeof getPortfolio>['cards'][number];

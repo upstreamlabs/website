@@ -11,20 +11,19 @@ interface Props {
 
 const { item, defaultIcon, classes = {} } = Astro.props;
 const { id, href, title, description, icon = defaultIcon, image, links, callToAction, classes: itemClasses = {} } = item;
-const project = Boolean(image && links?.length);
 const actionTarget = callToAction?.target ?? (String(callToAction?.href ?? '').startsWith('http') ? '_blank' : undefined);
 ---
 
-<article id={id} class={twMerge('feature', href && 'linked-feature', project && 'project', classes.panel, itemClasses.panel)}>
+<article id={id} class={twMerge('feature', href && 'linked-feature', classes.panel, itemClasses.panel)}>
   <header>
     {image ? (
-      <span class="project-mark" data-project={id}>
+      <span class="feature-image">
         <img src={image.src} alt={image.alt ?? ''} loading="lazy" decoding="async" />
       </span>
     ) : icon && (
       <Icon name={icon} aria-hidden="true" class={twMerge('size-6 shrink-0 text-secondary dark:text-azure-300', classes.icon, itemClasses.icon)} />
     )}
-    {title && <h3 class={twMerge(id === 'rapier' && 'sr-only', classes.title, itemClasses.title)}>
+    {title && <h3 class={twMerge(classes.title, itemClasses.title)}>
       {href ? <a class="card-link" href={href}>{title}</a> : title}
     </h3>}
   </header>
@@ -56,35 +55,10 @@ const actionTarget = callToAction?.target ?? (String(callToAction?.href ?? '').s
   h3 { color: var(--aw-color-text-heading); font-size: 1.35rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; }
   p { margin-top: 0.9rem; max-width: 61ch; color: rgb(65 80 102); line-height: 1.68; }
   :global(.dark) p { color: rgb(193 205 221); }
-  .project {
-    display: grid;
-    align-items: start;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.55rem;
-  }
-  .project header { min-height: 2.4rem; }
-  .project p { margin: 0; }
-  .project-mark { display: grid; place-items: center; flex: none; width: 2.65rem; height: 2.4rem; }
-  .project-mark img { width: 100%; height: 100%; object-fit: contain; }
-  .project-mark[data-project='octos'] img { transform: scale(1.2); }
-  :global(.dark) .project-mark[data-project='dora'] img { filter: brightness(0) invert(1); }
-  .project-mark[data-project='rapier'] { width: 8rem; height: 2.8rem; justify-items: start; }
-  .project-mark[data-project='rapier'] img { object-position: left center; }
-  :global(.dark) .project-mark[data-project='rapier'] img { filter: invert(1) hue-rotate(180deg); }
-  .project-links { display: flex; align-items: baseline; gap: 1.15rem; }
+  .feature-image { flex: none; width: 2.65rem; }
+  .feature-image img { width: 100%; object-fit: contain; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 1rem; }
   .feature-link {
     @apply inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-azure-700 underline underline-offset-4 decoration-azure-300/80 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-azure-300 dark:decoration-azure-400/50;
-  }
-  @media (max-width: 41.99rem) {
-    .project p, .project-links { margin-inline-start: 3.55rem; }
-  }
-  @media (min-width: 42rem) {
-    .project { grid-template-columns: minmax(11rem, 0.85fr) minmax(0, 1.8fr); column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: 0; }
-    .project-links { grid-column: 2; }
-    .project p { padding-top: 0.28rem; }
-  }
-  @media (min-width: 64rem) {
-    .project { grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1.85fr) auto; }
-    .project-links { grid-column: 3; align-self: start; }
   }
 </style>

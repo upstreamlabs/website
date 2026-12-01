@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import Droplet from '~/components/water/Droplet.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import HeroProjects from '~/components/widgets/HeroProjects.astro';
 import ProjectDirectory from '~/components/widgets/ProjectDirectory.astro';
@@ -40,7 +41,6 @@ const copy = {
 }[locale];
 
 const groups = [
-  { id: 'latest-projects', title: copy.featured, items: portfolio.featured },
   { id: 'infrastructure', title: copy.infrastructure, items: portfolio.more.infrastructure },
   { id: 'applications', title: copy.applications, items: portfolio.more.applications },
 ];
@@ -64,8 +64,12 @@ const groups = [
   </section>
 
   <div class="portfolio">
-    {groups.map(({ id, title, items }, index) => (
-      <ProjectDirectory {id} {title} featured={index === 0} items={items.map((item) => ({ ...item, description: item.summary }))} />
+    <ProjectDirectory id="latest-projects" title={copy.featured} featured items={portfolio.featured} />
+    {groups.map(({ id, title, items }) => (
+      <section class="more-projects" aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <ul role="list">{items.map(item => <li><a class="project-chip" href={`/${locale}/projects/#${item.id}`}><Droplet />{item.title}</a></li>)}</ul>
+      </section>
     ))}
     <a class="inline-link directory-link" href={`/${locale}/projects/`}>{copy.directory}<Icon name="tabler:arrow-right" aria-hidden="true" class="size-4" /></a>
   </div>
@@ -94,6 +98,10 @@ const groups = [
   .btn-primary, .inline-link { display: inline-flex; align-items: center; gap: 0.55rem; }
   .inline-link { min-height: 2.75rem; font-size: 0.94rem; font-weight: 650; color: var(--aw-color-primary); text-underline-offset: 0.25em; }
   .inline-link:hover, .inline-link:focus-visible { text-decoration: underline; }
+  .more-projects { margin-top: 2rem; }
+  .more-projects h2 { margin-bottom: .65rem; font-weight: 700; }
+  .more-projects ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .more-projects :global(svg) { width: .6rem; height: .9rem; color: var(--aw-color-primary); }
   .directory-link { margin-top: 2rem; }
   .mission, .join { margin-top: var(--chapter-gap); scroll-margin-top: 7rem; }
   .mission h2, .join h2 { font: 650 clamp(2rem, 3.8vw, 3rem)/1.13 var(--aw-font-heading); letter-spacing: -0.045em; text-wrap: balance; }

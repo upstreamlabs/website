@@ -1,34 +1,23 @@
 ---
-import FeatureItem from '~/components/ui/FeatureItem.astro';
-import type { Item } from '~/types';
-
-interface Props {
-  id: string;
-  title: string;
-  items: Item[];
-  featured?: boolean;
-}
-
+import ProjectCard from '~/components/ui/ProjectCard.astro';
+import type { PortfolioProject } from '~/data/portfolio';
+import { getStars } from '~/data/github-stars';
+interface Props { id: string; title: string; items: PortfolioProject[]; featured?: boolean }
 const { id, title, items, featured = false } = Astro.props;
+const counts = await Promise.all(items.map(item => getStars(item.repo)));
 ---
-
 <section {id} aria-labelledby={`${id}-heading`} class:list={['directory', { featured }]}>
   <h2 id={`${id}-heading`}>{title}</h2>
-  <ul role="list">
-    {items.map((item) => <li><FeatureItem {item} /></li>)}
+  <ul class="cards" role="list">
+    {items.map((project, i) => <li><ProjectCard {project} stars={counts[i]} compact={featured} /></li>)}
   </ul>
 </section>
-
 <style>
   .directory { scroll-margin-top: 7rem; }
-  .directory + .directory { margin-top: clamp(3.75rem, 7vw, 6.5rem); }
-  h2 {
-    margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
-    color: var(--aw-color-text-heading);
-    font: 650 clamp(1.5rem, 3vw, 2.15rem)/1.18 var(--aw-font-heading);
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
+  .directory + .directory { margin-top: clamp(2.75rem, 6vw, 5rem); }
+  h2 { margin-bottom: clamp(1.25rem, 3vw, 2rem); color: var(--aw-color-text-heading); font: 650 clamp(1.5rem, 3vw, 2.15rem)/1.18 var(--aw-font-heading); letter-spacing: -.035em; }
   .featured h2 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
-  ul { display: grid; gap: clamp(1.85rem, 3.8vw, 3rem); }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem),1fr)); }
+  .featured .cards { grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .featured .cards { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 </style>
