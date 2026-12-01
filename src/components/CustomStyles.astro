@@ -1,7 +1,10 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 ---
+
+<link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin="anonymous" />
 
 <style is:inline>
   :root {
@@ -31,6 +34,7 @@ import '@fontsource-variable/manrope';
     --grad-deep: linear-gradient(165deg, #0B2A5B, var(--deep-800) 45%, var(--deep-900));
     --ease-rise: cubic-bezier(.22, .61, .36, 1);
     --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --droplet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 27'%3E%3Cpath d='M0 18C0 22.971 4.029 27 9 27S18 22.971 18 18C18 9 9 0 9 0S0 9 0 18Z'/%3E%3C/svg%3E");
 
     /* Text Colors */
     --aw-color-text-heading: rgb(15 23 42);
