@@ -1,0 +1,40 @@
+<div class="hero-river" aria-hidden="true"><canvas></canvas></div>
+
+<script>
+  import { mountRiver } from '~/scripts/hero-river';
+
+  let stop: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => {
+    stop?.();
+    const canvas = document.querySelector<HTMLCanvasElement>('.hero-river canvas');
+    stop = canvas ? mountRiver(canvas) : undefined;
+  });
+  document.addEventListener('astro:before-swap', () => {
+    stop?.();
+    stop = undefined;
+  });
+</script>
+
+<style>
+  .hero-river {
+    --river-deep: #2563EB;
+    --river-source: #0FB79A;
+    --river-bank: rgba(148, 163, 184, .35);
+    grid-area: river;
+    align-self: center;
+    pointer-events: none;
+    width: 100%;
+    height: 280px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 55%, transparent 100%);
+  }
+  :global(.dark) .hero-river {
+    --river-deep: #60A5FA;
+    --river-source: #34D399;
+    --river-bank: rgba(148, 163, 184, .2);
+  }
+  .hero-river canvas { display: block; width: 100%; height: 100%; }
+  @media (min-width: 58rem) {
+    .hero-river { height: auto; aspect-ratio: 4 / 5; max-height: min(70vh, 560px); }
+  }
+</style>

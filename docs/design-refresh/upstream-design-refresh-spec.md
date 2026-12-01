@@ -78,7 +78,7 @@ Channel stroke = 18 units, droplet = 18×27, 9 units of air between droplet and 
 | Section | Motif | Ticket |
 |---|---|---|
 | Header | Logo stays exactly as it is; a small droplet marks the current page | B2 |
-| Hero | Three audience paths fill the right column; "Flows Open" blue → teal | C1, A3 |
+| Hero | A decorative halftone river fills the right column; "Flows Open" blue → teal | C1, A3 |
 | Metrics | One stats set, counts up once | C2 |
 | Projects | Six cards with ripple on the logo tile; other six as chips | C3 |
 | Mission | Build → Connect → Sustain as a water cycle | C4 |
@@ -343,21 +343,15 @@ const drops = Array.from({ length: count }, () => ({
 
 ### Phase C — pages (P1–P2)
 
-#### C1 · Home hero audience paths (C1b)
+#### C1 · Halftone river in the Home hero (C1c)
 
-The Home hero leads with the existing eyebrow, headline, introduction and “Explore the projects” button. The button links to the six Featured projects below. Remove the separate program link. Show one card of audience links beside the introduction at 58rem and above, vertically centered against the copy and metrics. Below 58rem the full-width card follows the button and precedes the metrics.
+The right column contains a decorative grid of dots forming a winding river. It narrows to a teal source at the top. A tributary joins at 48% of the canvas height, and chevrons ripple upstream. The existing “Explore the projects” button links to Featured projects below.
 
-| English title and subtitle | Chinese title and subtitle | Destination |
-| --- | --- | --- |
-| I maintain a project · Incubation and long-term support | 我在维护开源项目 · 孵化与长期支持 | Contact, `#incubation` in the current language |
-| I want to contribute · Upstream Training Camp | 我想参与贡献 · Upstream 训练营 | `https://camp.upstreamlabs.org`, with an up-right arrow and `rel="noopener"` |
-| My company wants to partner · Partnerships and sponsorship | 我的公司想合作 · 合作与赞助 | Contact, `#partnership` in the current language |
-
-- **Files:** `src/components/widgets/HomePage.astro` and `HeroPaths.astro`. Contact action targets are in `src/pages/en/contact.astro` and `src/pages/cn/contact.astro`. C9 supplies the camp name and URL.
-- **Card:** use the C3 card surface, border and corner radius in both themes. Label the navigation and the small caption above the card “Get involved” / “参与方式”. Use a list of three full-width links at least 64px tall, with a 1px divider between adjacent rows. Each row has an 8×12px gradient droplet using the B1 mask, a 1.05rem bold title, a muted 0.875rem subtitle and a trailing arrow.
-- **Interaction:** hover and keyboard focus tint the row with `--water-50` in light mode or `rgb(96 165 250 / .08)` in dark mode. Keyboard focus also outlines the row. Only the arrow shifts 3px right, inside `prefers-reduced-motion: no-preference`. The card is still at rest.
-- **Contact:** the incubation and partnership fragments land on the existing Program Applications and Partnership Opportunities cards. Display the six Contact action tiles without the introductory camp link or a visible “How can we help?” heading.
-- **Done when:** all three links work by keyboard in both locales, both fragments reveal the correct card, and the card fits without clipping at 375, 768, 1024 and 1440px in both themes. The Featured projects section remains intact.
+- **Implementation.** `src/components/widgets/HeroRiver.astro` mounts the transparent, radially masked canvas. `src/scripts/hero-river.ts` draws it using the C1c dot, tributary and wave equations. `HomePage.astro` uses the same component in both locales.
+- **Layout.** At 58rem and above, center the river vertically beside the eyebrow, headline, introduction, button and metrics. Use a 4:5 aspect ratio with a height cap of 70vh or 560px, whichever is smaller. Below 58rem, place the full-width river after the metrics at 280px tall.
+- **Appearance.** Use blue-to-teal dots and muted bank dots. Light mode uses `#2563EB` and `#0FB79A`, dark mode uses `#60A5FA` and `#34D399`. The radial mask fades into the page. The canvas has no text, controls, links, border or card.
+- **Lifecycle and accessibility.** Hide the river from assistive technology. Run one animation loop while motion is allowed, the canvas is in view and the tab is visible. Draw the time-zero frame for reduced motion. Redraw on resize and theme changes. Dispose of observers, listeners and pending frames before each ClientRouter swap.
+- **Done when.** Check 375, 768, 1024 and 1440px in both themes and locales. Verify motion preferences, pause and resume, theme changes and navigation away and back. Run Lighthouse on Home for accessibility, CLS and TBT, and check the protected logo and favicon paths.
 
 #### C2 · One stats set
 - **Files:** new `src/data/stats.ts` (values + "as of" date), `src/components/widgets/Stats.astro`, `HomePage.astro`, `src/pages/en/about.astro`, `src/pages/en/projects.astro` (+ `/cn`)
@@ -552,7 +546,7 @@ export async function getStars(repo: string, fallback = 0) {
 
 #### C9 · Nav labels and links
 - **Files:** `src/navigation.ts`, `HomePage.astro`
-- **Change:** one name for the camp link: EN "Upstream Training Camp", CN "Upstream 训练营" in both header dropdown and footer (today: "Upstream 2025" / "源起之道" / "Upstream 训练营" — confirm the final names with the team). C1b uses the same camp name and URL in the Home contributor row.
+- **Change:** one name for the camp link: EN "Upstream Training Camp", CN "Upstream 训练营" in both header dropdown and footer (today: "Upstream 2025" / "源起之道" / "Upstream 训练营" — confirm the final names with the team).
 - **Done when:** header and footer, EN and CN, name the camp the same way.
 
 ### Phase D — polish (P2)
