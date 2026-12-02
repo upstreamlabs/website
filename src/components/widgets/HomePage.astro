@@ -109,23 +109,28 @@ const copy = {
 </div>
 
 <style>
+  :global(html:has(main .home)) {
+    --reading-max: 1200px;
+    --reading-gutter: clamp(18px, 4vw, 56px);
+  }
   .home {
-    --chapter-gap: clamp(3.75rem, 7vw, 6.5rem);
+    --chapter-gap: clamp(44px, 5.6vw, 78px);
   }
   .intro {
     position: relative;
     isolation: isolate;
     display: grid;
     align-items: center;
-    min-height: min(82svh, 43rem);
-    padding-block: clamp(7.5rem, 10vw, 9.5rem) clamp(4.25rem, 7vw, 6.5rem);
+    min-height: 90vh;
+    min-height: 90svh;
+    padding-block: clamp(40px, 6vh, 76px) clamp(60px, 10vh, 116px);
   }
   .hero-content {
     position: relative;
   }
   .focus {
-    margin-bottom: clamp(1rem, 2vw, 1.6rem);
-    font-size: 0.82rem;
+    margin-bottom: clamp(18px, 2.3vh, 28px);
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--aw-color-primary);
     letter-spacing: 0.07em;
@@ -133,7 +138,7 @@ const copy = {
   }
   h1 {
     color: var(--aw-color-text-heading);
-    font: 720 clamp(1.75rem, 10vw, 5.4rem) / 1.03 var(--aw-font-heading);
+    font: 720 clamp(2.25rem, 5.4vw, min(4.65rem, 78px)) / 1.04 var(--aw-font-heading);
     letter-spacing: -0.04em;
   }
   h1 span {
@@ -145,8 +150,8 @@ const copy = {
     line-height: 1.13;
   }
   .intro-copy {
-    margin-top: clamp(1.4rem, 2.3vw, 2rem);
-    max-width: 34rem;
+    margin-top: clamp(20px, 2.6vh, 30px);
+    max-width: 54ch;
   }
   .intro-copy p {
     color: var(--aw-color-text-default);
@@ -158,11 +163,14 @@ const copy = {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    margin-top: 1.6rem;
+    margin-top: 24px;
+    min-height: 44px;
+    padding: 8px 20px;
+    font-size: 0.92rem;
   }
   .hero-metrics {
-    margin-top: clamp(1.8rem, 3vw, 2.75rem);
-    max-width: 26rem;
+    margin-top: clamp(28px, 4vh, 40px);
+    max-width: 350px;
   }
   .hero-metrics :global(dl) {
     align-items: start;
@@ -170,11 +178,10 @@ const copy = {
   .mission,
   .join {
     margin-top: var(--chapter-gap);
-    scroll-margin-top: 7rem;
   }
   .mission h2,
   .join h2 {
-    font: 650 clamp(2rem, 3.8vw, 3rem) / 1.13 var(--aw-font-heading);
+    font: 650 clamp(1.65rem, 2.45vw, 2.2rem) / 1.13 var(--aw-font-heading);
     letter-spacing: -0.045em;
     text-wrap: balance;
   }
@@ -192,6 +199,7 @@ const copy = {
   }
   .mission dd {
     margin-top: 0.3rem;
+    font-size: 0.9375rem;
   }
 
   .mission dt {
@@ -251,7 +259,7 @@ const copy = {
   @media (min-width: 48rem) {
     .mission {
       grid-template-columns: 1.08fr 1fr;
-      gap: 2rem clamp(2rem, 6vw, 5rem);
+      gap: 2rem clamp(20px, 5vw, 70px);
       align-items: center;
     }
     .mission h2,
@@ -263,9 +271,16 @@ const copy = {
       grid-row: 1 / span 2;
     }
   }
-  @media (min-width: 40rem) {
-    h1 {
-      font-size: clamp(3.5rem, 5.45vw, min(5rem, 82px));
+  @media (min-width: 96rem) {
+    .intro-copy p {
+      font-size: 19px;
+    }
+    .mission h2,
+    .join h2 {
+      font-size: 35px;
+    }
+    .mission dd {
+      font-size: 16px;
     }
   }
 </style>

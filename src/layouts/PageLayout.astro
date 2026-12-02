@@ -26,7 +26,7 @@ const footerData = getFooterData(locale);
   <slot name="header">
     <HeaderNew {...headerData} />
   </slot>
-  <main class:list={[!fullWidth && 'reading-width']}>
+  <main class:list={[!fullWidth && 'reading-width interior-page']}>
     <slot />
   </main>
   <slot name="footer">

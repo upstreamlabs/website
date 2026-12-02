@@ -1,9 +1,5 @@
 ---
 import { getLocalizedPath } from '~/i18n';
-/**
- * HeaderNew component adapted from beijing2025/origin2025
- * Auto-hide on scroll, transparent background, no underlines
- */
 import Logo from '~/components/Logo.astro';
 import { getHomePermalink, trimSlash } from '~/utils/permalinks';
 import { Icon } from 'astro-icon/components';
@@ -48,23 +44,7 @@ const navigation = links.map((link) => {
 });
 ---
 
-<header>
-  {
-    cta && (
-      <div class="floating-ticket-button">
-        <a
-          href={cta.link}
-          target={cta.openInNewTab ? '_blank' : '_self'}
-          rel={cta.openInNewTab ? 'noopener noreferrer' : ''}
-          data-ripple
-          class="floating-cta-btn"
-        >
-          {cta.text}
-        </a>
-      </div>
-    )
-  }
-
+<header class="site-header">
   <button
     type="button"
     class="hamburger"
@@ -148,7 +128,20 @@ const navigation = links.map((link) => {
           }
         </ul>
       </nav>
-      <div class="box-row box-row-btn" style="display: flex; gap: 1rem; align-items: center;">
+      <div class="box-row box-row-btn">
+        {
+          cta && (
+            <a
+              href={cta.link}
+              target={cta.openInNewTab ? '_blank' : '_self'}
+              rel={cta.openInNewTab ? 'noopener noreferrer' : undefined}
+              class="header-cta-btn"
+              data-ripple
+            >
+              {cta.text}
+            </a>
+          )
+        }
         <button
           type="button"
           class="theme-toggle-btn"
@@ -167,10 +160,7 @@ const navigation = links.map((link) => {
   </div>
 
   <div class="main-nav-bar">
-    <div class="overlay nav-fill"></div>
     <div class="row reading-width">
-      <div class="border-bottom"></div>
-
       <div class="logo">
         <a href={getHomePermalink()} aria-label="Go to homepage" class="logo-click">
           <Logo />
@@ -273,62 +263,25 @@ const navigation = links.map((link) => {
 </header>
 
 <style>
-  /* Order */
-  header {
-    order: 1;
-  }
-
-  main {
-    order: 2;
-  }
-
-  footer {
-    order: 3;
-  }
-
-  /* Main Navigation Bar */
-  .main-nav-bar {
-    position: fixed;
+  .site-header {
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100%;
-    padding-block: 2.5rem;
-    pointer-events: all;
-    transform: translateY(0%) rotate(0.001deg);
-    z-index: 40;
+    z-index: 50;
+    background: color-mix(in srgb, var(--aw-color-bg-page) 45%, white);
+    border-bottom: 1px solid color-mix(in srgb, var(--aw-color-text-heading) 14%, transparent);
+    box-shadow: 0 2px 10px rgb(15 23 42 / 4%);
   }
-
-  /* Auto-hide on scroll down */
-  :global(body[data-scrolling-started='true'][data-scrolling-direction='down']) .main-nav-bar {
-    transform: translateY(calc(-100% + -2px)) rotate(0.001deg);
+  :global(.dark) .site-header {
+    background: var(--deep-800);
   }
-
-  :global(body[data-scrolling-started='true']) .main-nav-bar:focus-within {
-    transform: none;
-    transition: none;
-  }
-
   .main-nav-bar .row {
+    min-height: calc(var(--site-nav-height) - 1px);
+    padding-block: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     position: relative;
     z-index: 1;
-  }
-
-  .main-nav-bar .border-bottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.15);
-    opacity: 0;
-  }
-
-  /* Show border when scrolled */
-  :global(body[data-scrolling-started='true']) .main-nav-bar .border-bottom {
-    opacity: 1;
   }
 
   .main-nav-bar nav {
@@ -338,7 +291,7 @@ const navigation = links.map((link) => {
   .main-nav-bar ul {
     display: flex;
     flex-direction: row;
-    gap: 2rem;
+    gap: clamp(20px, 2.2vw, 32px);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -375,25 +328,6 @@ const navigation = links.map((link) => {
     inset: -2px 0;
   }
 
-  /* Nav fill - fully transparent initially, gets background when scrolled */
-  .main-nav-bar .nav-fill {
-    position: absolute;
-    inset: 0;
-    background: transparent;
-    backdrop-filter: blur(0px);
-    pointer-events: none; /* Allow clicks to pass through to buttons */
-  }
-
-  /* Scrolled state - nav fill gets background */
-  :global(body[data-scrolling-started='true']) .main-nav-bar .nav-fill {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-  }
-
-  :global(.dark body[data-scrolling-started='true']) .main-nav-bar .nav-fill {
-    background: rgba(28, 29, 36, 0.95);
-  }
-
   /* Links - visible in both light and dark modes */
   .link {
     position: relative;
@@ -427,7 +361,8 @@ const navigation = links.map((link) => {
     min-width: 44px;
     min-height: 44px;
     justify-content: center;
-    font-size: 0.9rem;
+    font-size: min(16px, max(0.875rem, 1vw));
+    line-height: 1.3;
     font-weight: 500;
     color: var(--aw-color-text-heading);
   }
@@ -436,9 +371,9 @@ const navigation = links.map((link) => {
     content: '';
     position: absolute;
     left: 50%;
-    bottom: -0.2rem;
-    width: 0.5rem;
-    height: 0.75rem;
+    top: calc(50% + 0.65em + 4px);
+    width: 6px;
+    height: 9px;
     transform: translate(-50%, 4px) scale(0.2);
     transform-origin: 50% 100%;
     opacity: 0;
@@ -457,7 +392,7 @@ const navigation = links.map((link) => {
     color: var(--aw-color-primary);
   }
   .nav-link[aria-current='page']::after {
-    transform: translate(-50%, -2px) scale(1);
+    transform: translateX(-50%) scale(1);
     opacity: 1;
   }
   .nav-link:focus-visible {
@@ -467,12 +402,6 @@ const navigation = links.map((link) => {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .main-nav-bar {
-      transition: transform 0.4s ease;
-    }
-    .main-nav-bar .border-bottom {
-      transition: opacity 0.4s ease;
-    }
     :global(.theme-toggle-btn) {
       transition: opacity 0.2s ease;
     }
@@ -651,50 +580,12 @@ const navigation = links.map((link) => {
     flex-shrink: 0;
   }
 
-  /* Floating CTA button - appears when header hides on scroll */
-  .floating-ticket-button {
-    position: fixed;
-    top: 0.875rem;
-    right: var(--reading-edge);
-    z-index: 41;
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-10px);
-    pointer-events: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .floating-ticket-button {
-      transition:
-        opacity 0.3s ease,
-        transform 0.3s ease;
-    }
-  }
-
-  /* Show floating button when header is hidden */
-  :global(body[data-scrolling-started='true'][data-scrolling-direction='down']) .floating-ticket-button {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: all;
-  }
-
-  /* Hide floating button when header is visible */
-  :global(body[data-scrolling-started='false']) .floating-ticket-button,
-  :global(body[data-scrolling-direction='up']) .floating-ticket-button {
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-10px);
-    pointer-events: none;
-  }
-
-  .floating-cta-btn,
   .header-cta-btn {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
     justify-content: center;
-    padding: 0.625rem 1.5rem;
+    padding: 7px 20px;
     border: 1px solid transparent;
     border-radius: 9999px;
     background: var(--grad-button);
@@ -706,17 +597,14 @@ const navigation = links.map((link) => {
     box-shadow: 0 2px 12px rgba(43, 116, 255, 0.25);
   }
 
-  .floating-cta-btn:is(:hover, :focus-visible),
   .header-cta-btn:is(:hover, :focus-visible) {
     box-shadow: 0 4px 16px rgba(43, 116, 255, 0.35);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .floating-cta-btn,
     .header-cta-btn {
       transition: transform 0.2s ease;
     }
-    .floating-cta-btn:is(:hover, :focus-visible),
     .header-cta-btn:is(:hover, :focus-visible) {
       transform: translateY(-1px);
     }
@@ -725,23 +613,19 @@ const navigation = links.map((link) => {
   /* Mobile Navigation */
   @media (max-width: 930px) {
     .main-nav-bar nav {
-      opacity: 0;
-      visibility: hidden;
+      display: none;
     }
 
     .main-nav-bar .header-right {
       display: none;
     }
 
-    .main-nav-bar .border-bottom {
-      bottom: 0;
-    }
-
     .hamburger {
       display: grid;
       place-items: center;
       position: absolute;
-      top: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
       right: var(--reading-edge);
       width: 44px;
       height: 44px;
@@ -781,6 +665,7 @@ const navigation = links.map((link) => {
       display: flex;
       position: absolute;
       inset: 0;
+      height: 100dvh;
       pointer-events: none;
       align-items: flex-start;
       z-index: 45;
@@ -805,8 +690,9 @@ const navigation = links.map((link) => {
       flex-direction: column;
       align-items: center;
       background: rgba(255, 255, 255, 0.98);
-      padding: 120px 2rem 80px;
-      gap: 2rem;
+      padding: 20px 24px 32px;
+      gap: 16px;
+      overscroll-behavior: contain;
       transform: translateY(-100%);
       max-height: 100dvh;
       overflow-y: auto;
@@ -846,11 +732,12 @@ const navigation = links.map((link) => {
 
     .mobile-nav-box .link a,
     .mobile-nav-box .link button {
-      padding: 1rem 0;
+      padding: 8px 0;
     }
 
-    .mobile-nav-box .nav-link > span {
-      font-size: 1.5rem;
+    .mobile-nav-box .box-row-nav .nav-link {
+      min-height: 50px;
+      font-size: 1.05rem;
     }
     .mobile-nav:not(.is-active) .box-row-nav,
     .mobile-nav:not(.is-active) .box-row-nav .dropdown-menu {
@@ -909,7 +796,9 @@ const navigation = links.map((link) => {
 
     .box-row-btn {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 1rem;
     }
   }
@@ -937,93 +826,35 @@ const navigation = links.map((link) => {
   }
 </style>
 
-<script is:inline>
-  (function () {
-    // Prevent duplicate initialization
-    if (window._headerInitialized) return;
-    window._headerInitialized = true;
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const toggle = header?.querySelector<HTMLButtonElement>('.hamburger');
+    const menu = header?.querySelector<HTMLElement>('.mobile-nav');
+    if (!header || !toggle || !menu || header.dataset.menuReady) return;
+    header.dataset.menuReady = 'true';
 
-    // Scroll detection for auto-hide behavior
-    let lastScrollTop = 0;
-    const threshold = 60;
-    let ticking = false;
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.classList.toggle('is-active', open);
+      menu.classList.toggle('is-active', open);
+      menu.inert = !open;
+    };
 
-    function updateScrollState() {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-      // Update scrolling started
-      if (scrollTop > threshold) {
-        document.body.dataset.scrollingStarted = 'true';
-      } else {
-        document.body.dataset.scrollingStarted = 'false';
+    toggle.onclick = () => setOpen(menu.inert);
+    menu.onclick = (event) => {
+      if (event.target instanceof Element && event.target.closest('a, [data-navigation-toggle="close"]'))
+        setOpen(false);
+    };
+    header.onkeydown = (event) => {
+      if (event.key === 'Escape' && !menu.inert) {
+        setOpen(false);
+        toggle.focus();
       }
-
-      // Update scroll direction
-      if (scrollTop > lastScrollTop) {
-        document.body.dataset.scrollingDirection = 'down';
-      } else if (scrollTop < lastScrollTop) {
-        document.body.dataset.scrollingDirection = 'up';
-      }
-
-      lastScrollTop = scrollTop;
-      ticking = false;
-    }
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateScrollState);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
-  })();
-
-  // Initialize header functionality (runs on each page load/navigation)
-  function initHeader() {
-    // Initialize body data attributes
-    document.body.dataset.scrollingStarted = 'false';
-    document.body.dataset.scrollingDirection = 'down';
-    document.body.dataset.navigationStatus = 'not-active';
-
-    const hamburger = document.querySelector('.hamburger');
-    const mobileNav = document.querySelector('.mobile-nav');
-
-    if (hamburger && mobileNav) {
-      const setOpen = (open) => {
-        document.body.dataset.navigationStatus = open ? 'active' : 'not-active';
-        hamburger.setAttribute('aria-expanded', String(open));
-        hamburger.classList.toggle('is-active', open);
-        mobileNav.classList.toggle('is-active', open);
-        mobileNav.inert = !open;
-      };
-      hamburger.onclick = () => setOpen(hamburger.getAttribute('aria-expanded') !== 'true');
-      mobileNav.onclick = (event) => {
-        if (event.target.closest('a, [data-navigation-toggle="close"]')) setOpen(false);
-      };
-      const header = hamburger.closest('header');
-      header.onkeydown = (event) => {
-        if (event.key === 'Escape' && !mobileNav.inert) {
-          setOpen(false);
-          hamburger.focus();
-        }
-      };
-      header.onfocusout = (event) => {
-        if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
-      };
-      setOpen(false);
-    }
-
-    // Initial scroll state check
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    document.body.dataset.scrollingStarted = scrollTop > 60 ? 'true' : 'false';
-  }
-
-  // Run on initial load
-  initHeader();
-
-  // Re-run after View Transitions navigation
-  document.addEventListener('astro:after-swap', initHeader);
+    };
+    header.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+    setOpen(false);
+  });
 </script>

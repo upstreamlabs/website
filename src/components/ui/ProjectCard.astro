@@ -11,7 +11,7 @@ const starLabel =
   stars === undefined ? '' : new Intl.NumberFormat(Astro.url.pathname.startsWith('/cn') ? 'zh-CN' : 'en').format(stars);
 ---
 
-<article id={p.id} class="pcard project-surface" data-project={p.id}>
+<article id={p.id} class:list={['pcard project-surface', { compact }]} data-project={p.id}>
   <header>
     <span class="project-mark"><img src={p.image.src} alt="" width="34" height="34" decoding="async" /></span>
     <h3><a class="card-link" href={p.website} target="_blank" rel="noopener noreferrer">{p.title}</a></h3>
@@ -39,7 +39,6 @@ const starLabel =
     grid-template-rows: auto 1fr auto auto;
     gap: 0.7rem;
     padding: clamp(1rem, 2vw, 1.4rem);
-    scroll-margin-top: 7rem;
   }
   header {
     display: flex;
@@ -71,7 +70,7 @@ const starLabel =
     outline-offset: 3px;
   }
   h3 {
-    font-size: 1.35rem;
+    font-size: var(--inner-card-title);
     line-height: 1.25;
     font-weight: 720;
   }
@@ -112,5 +111,42 @@ const starLabel =
   .card-foot a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
+  }
+  .compact {
+    padding: clamp(20px, 1.85vw, 28px);
+    gap: 15px;
+    border-radius: 18px;
+  }
+  .compact header {
+    gap: 12px;
+  }
+  .compact h3 {
+    font-size: min(21px, max(1.125rem, 1.45vw));
+  }
+  .compact p {
+    font-size: min(17px, max(1rem, 1.05vw));
+    line-height: 1.7;
+  }
+  .compact .project-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .compact .project-mark img {
+    width: 25px;
+    height: 25px;
+  }
+  .compact .card-link::after {
+    border-radius: 18px;
+  }
+  .compact .card-foot {
+    padding-top: 4px;
+    font-size: 14px;
+  }
+  .compact .tags {
+    gap: 7px;
+  }
+  .compact .tags li {
+    font-size: 13px;
   }
 </style>

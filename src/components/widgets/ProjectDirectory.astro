@@ -24,16 +24,13 @@ const counts = await Promise.all(items.map((item) => getStars(item.repo)));
   </ul>
 </section>
 <style>
-  .directory {
-    scroll-margin-top: 7rem;
-  }
   .directory + .directory {
     margin-top: clamp(2.75rem, 6vw, 5rem);
   }
   h2 {
     margin-bottom: clamp(1.25rem, 3vw, 2rem);
     color: var(--aw-color-text-heading);
-    font: 650 clamp(1.5rem, 3vw, 2.15rem) / 1.18 var(--aw-font-heading);
+    font: 650 clamp(1.45rem, 2.5vw, min(2rem, 36px)) / 1.18 var(--aw-font-heading);
     letter-spacing: -0.035em;
   }
   .cards {

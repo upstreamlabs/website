@@ -99,7 +99,7 @@ const imageSource =
 
 <style>
   .compact-content {
-    padding-block: clamp(6.5rem, 9vw, 8rem) 1rem;
+    padding-block: var(--inner-top-gap) 1rem;
   }
   .compact-hero .hero-subtitle {
     margin-bottom: 0;
@@ -128,7 +128,7 @@ const imageSource =
 
   /* Hero title */
   .hero-title {
-    font-size: clamp(2rem, 6vw, 4rem);
+    font-size: var(--inner-title-size);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.04em;
@@ -142,7 +142,7 @@ const imageSource =
 
   /* Hero subtitle */
   .hero-subtitle {
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: var(--inner-lead-size);
     color: var(--aw-color-text-muted);
     margin-bottom: 2rem;
     line-height: 1.6;

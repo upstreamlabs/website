@@ -21,7 +21,16 @@
   --canvas-warm: rgb(187 115 71 / 0.07);
 }
 
+/* Reserve the visible masthead for in-page links and keyboard focus. */
+html:has(.site-header) {
+  scroll-padding-top: calc(var(--site-nav-height) + 16px);
+}
 :root {
+  --site-nav-height: clamp(72px, 5.5vw, 86px);
+  --inner-top-gap: clamp(24px, 2.3vw, 38px);
+  --inner-title-size: clamp(1.9rem, 4vw, min(3.35rem, 60px));
+  --inner-lead-size: min(19px, max(1rem, 1.3vw));
+  --inner-card-title: min(22px, max(1.18rem, 1.4vw));
   --reading-gutter: clamp(1.5rem, 5vw, 4.5rem);
   --reading-max: min(64rem, 1088px);
   --section-padding: clamp(2.25rem, 4.5vw, 3.75rem);
@@ -35,14 +44,35 @@
 }
 
 .legal-document {
-  padding-block: clamp(7.5rem, 11vw, 10rem) var(--section-padding);
+  padding-block: var(--inner-top-gap) var(--section-padding);
 }
 .legal-document .prose {
   max-width: 66ch;
   line-height: 1.75;
 }
-.legal-document .prose h2 {
-  scroll-margin-top: 7rem;
+.interior-page {
+  font-size: min(1rem, 18px);
+}
+.interior-page h2.font-heading {
+  font-size: clamp(1.6rem, 2.6vw, min(2rem, 38px));
+}
+.interior-page h3.text-2xl {
+  font-size: clamp(1.35rem, 2vw, 27px);
+}
+.interior-page h3.text-xl {
+  font-size: min(1.18rem, 22px);
+}
+.interior-page p.text-lg {
+  font-size: min(1.0625rem, 19px);
+}
+.interior-page p.text-xl {
+  font-size: min(1.15rem, 21px);
+}
+.interior-page .legal-document > header h1 {
+  font-size: clamp(1.9rem, 3.4vw, min(2.75rem, 50px));
+}
+.interior-page .legal-document .prose {
+  font-size: min(1rem, 18px);
 }
 .legal-document legal-contents {
   border-block: 1px solid color-mix(in srgb, currentColor 18%, transparent);
@@ -62,9 +92,9 @@
   }
   .legal-document legal-contents {
     position: sticky;
-    top: 7rem;
+    top: calc(var(--site-nav-height) + 16px);
     align-self: start;
-    max-height: calc(100svh - 8rem);
+    max-height: calc(100svh - var(--site-nav-height) - 32px);
     overflow-y: auto;
   }
   .legal-document .prose {

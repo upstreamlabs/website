@@ -62,6 +62,17 @@ const fmt = new Intl.NumberFormat(locale === 'cn' ? 'zh-CN' : 'en');
   .compact dd {
     font-size: clamp(1.65rem, 3vw, 2rem);
   }
+  .compact dt {
+    font-size: 0.8125rem;
+  }
+  @media (min-width: 96rem) {
+    .compact dd {
+      font-size: 28px;
+    }
+    .compact dt {
+      font-size: 14px;
+    }
+  }
   .amount {
     position: relative;
     display: inline-block;

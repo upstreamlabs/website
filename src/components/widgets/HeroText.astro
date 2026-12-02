@@ -23,7 +23,7 @@ const {
 
 <section class="relative not-prose">
   <div class="relative">
-    <div class="pt-28 md:pt-32 pb-4">
+    <div class="pt-[var(--inner-top-gap)] pb-4">
       <div class="text-center max-w-5xl mx-auto">
         {
           tagline && (
@@ -36,13 +36,20 @@ const {
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200"
+              class="text-[length:var(--inner-title-size)] font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200"
               set:html={title}
             />
           )
         }
         <div class="max-w-[57ch] mx-auto">
-          {subtitle && <p class="text-lg leading-relaxed text-muted mb-6 dark:text-slate-300" set:html={subtitle} />}
+          {
+            subtitle && (
+              <p
+                class="text-[length:var(--inner-lead-size)] leading-relaxed text-muted mb-6 dark:text-slate-300"
+                set:html={subtitle}
+              />
+            )
+          }
           <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
             {
               callToAction && (

@@ -36,13 +36,17 @@ const image = Astro.props.image;
         {
           title && (
             <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200"
+              class="text-[length:var(--inner-title-size)] font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200"
               set:html={title}
             />
           )
         }
         <div class="max-w-3xl mx-auto">
-          {subtitle && <p class="text-xl text-muted mb-6 dark:text-slate-300" set:html={subtitle} />}
+          {
+            subtitle && (
+              <p class="text-[length:var(--inner-lead-size)] text-muted mb-6 dark:text-slate-300" set:html={subtitle} />
+            )
+          }
           {
             actions && (
               <div class="flex flex-wrap gap-4">
@@ -92,7 +96,7 @@ const image = Astro.props.image;
     display: grid;
     align-items: center;
     gap: 1.6rem;
-    padding-block: clamp(7.5rem, 11vw, 10rem) var(--section-padding);
+    padding-block: var(--inner-top-gap) var(--section-padding);
   }
   .program-intro :global(.program-photo) {
     aspect-ratio: 16/7;
