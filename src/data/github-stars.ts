@@ -2,9 +2,10 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 
-// GitHub API fallback snapshot last refreshed on 2026-11-30.
+// Fallback counts from 2026-11-30 unless noted otherwise.
 const snapshot: Record<string, number> = {
   'octos-org/octos': 770,
+  'OctoSense-org/OctoSense': 4, // Verified 2026-12-02 UTC.
   'hagency-org/hagency': 5,
   'dora-rs/dora': 4116,
   'palpo-im/palpo': 147,

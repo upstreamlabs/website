@@ -16,6 +16,21 @@ const projects = [
     cn: '可嵌入应用的 Rust 智能体运行时。开发者可以把模型接入 Slack 或飞书，为它配置工具，并决定哪些操作需要用户审批。',
   },
   {
+    title: 'OctoSense',
+    repo: 'OctoSense-org/OctoSense',
+    tags: { en: ['AI agents', 'Makepad'], cn: ['AI 智能体', 'Makepad'] },
+    category: 'application',
+    logo: 'octosense.svg',
+    github: 'https://github.com/OctoSense-org',
+    website: 'https://octosense.org/',
+    summary: {
+      en: 'A desktop shell and Android launcher that bring AI assistants into everyday apps.',
+      cn: '集成 AI 助手的桌面环境和 Android 启动器，可在日常应用中直接向助手提问。',
+    },
+    en: 'A desktop shell and Android launcher built with Makepad and powered by Octos. On desktop, you can let the Calendar assistant read your events and ask what’s on your schedule.',
+    cn: '基于 Makepad 和 Octos 构建的桌面环境和 Android 启动器。在桌面端，授权日历助手读取日程后，就可以问它今天有哪些安排。',
+  },
+  {
     title: 'Hagency',
     repo: 'hagency-org/hagency',
     tags: { en: ['Matrix', 'Collaboration'], cn: ['Matrix', '协作'] },
